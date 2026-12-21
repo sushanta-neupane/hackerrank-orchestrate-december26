@@ -4,9 +4,8 @@
 [![Dependencies: Zero (stdlib)](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen.svg)](code/requirements.txt)
 [![Tests: 22/22 passing](https://img.shields.io/badge/tests-22%2F22%20passing-brightgreen.svg)](tests/)
 [![Eval: 500/500 PASS](https://img.shields.io/badge/eval-500%2F500%20PASS-brightgreen.svg)](code/evaluation/evaluation.md)
-[![Rank: Top 100](https://img.shields.io/badge/HackerRank%20Orchestrate%20Dec%202026-Top%20100-orange.svg)](https://www.hackerrank.com/contests/hackerrank-orchestrate-december26/challenges/are-the-campaigns-working)
 
-Solution for **HackerRank Orchestrate — December 2026** (*"Are the Campaigns Working?"*), finishing in the **Top 100** out of 66,958 registered participants.
+Solution for **HackerRank Orchestrate — December 2026** (*"Are the Campaigns Working?"*).
 
 A zero-dependency Python decision system that allocates client marketing budgets across **30 campaigns and 500 requests** using **8 relational SQLite databases**, **30 campaign briefs**, and **88 media assets**.
 
