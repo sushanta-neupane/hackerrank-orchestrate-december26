@@ -1,0 +1,170 @@
+{
+  "case_id": "case_411",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20666.43,
+  "opened_source_ids": [
+    "ab-test_411",
+    "ad_171",
+    "ad_85",
+    "ad_86",
+    "arm_01",
+    "arm_02",
+    "campaign_19",
+    "case_411",
+    "delivery_637",
+    "delivery_638",
+    "outcome-report_1330",
+    "outcome-report_1332",
+    "scope_202",
+    "scope_203",
+    "secondary-report_731",
+    "secondary-report_732"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4905,
+    "completion_tokens": 596,
+    "total_tokens": 5501,
+    "estimated_cost_usd": 0.000729,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_411",
+    "allocations": [
+      {
+        "allocation_usd": 120,
+        "ad_variant_id": "ad_171",
+        "scope": {
+          "scope_id": "scope_202"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_202"
+        },
+        "spend_usd": 640.8,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 660
+        }
+      },
+      {
+        "ad_variant_id": "ad_171",
+        "scope": {
+          "scope_id": "scope_202"
+        },
+        "spend_usd": 640.8,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 726
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_171",
+        "reason": "This specific copy edit demonstrated a 50% reduction in cost_per_outcome in the controlled A/B test.",
+        "element": "opening line",
+        "proposed_change": "Apply the opening line 'Check delivery for your PIN code before browsing the first-order offer.' to other ad variants targeting new app shoppers.",
+        "reference": "ab-test_411",
+        "source_id": "ab-test_411"
+      }
+    ],
+    "comparisons": [
+      {
+        "varied": [
+          "opening line of ad copy"
+        ],
+        "status": "analyzed",
+        "finding": "The addition of the opening line 'Check delivery for your PIN code before browsing the first-order offer.' significantly improved performance, reducing cost_per_outcome from $7.63 (ad_85) to $3.81 (ad_171).",
+        "arms": [
+          "ad_85",
+          "ad_171"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label"
+        ],
+        "comparison_id": "ab-test_411"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "A/B test comparing ad_85 and ad_171 showed the effectiveness of the new opening line.",
+        "source_id": "ab-test_411"
+      },
+      {
+        "detail": "ad_171 achieved a cost_per_outcome of $3.81, well below the performance of ad_85.",
+        "source_id": "outcome-report_1332"
+      },
+      {
+        "source_id": "secondary-report_732",
+        "detail": "Both ads met the first_order_delivery_failure_rate guardrail of <= 10%."
+      }
+    ],
+    "rationale": "The creative edit in ad_171, which adds a proactive instruction to check PIN code delivery, successfully reduced the cost_per_outcome by 50% compared to the control (ad_85). Given this strong performance and compliance with the delivery failure guardrail, we allocate the full $120 budget to ad_171 in scope_202. This copy strategy should be repeated across other ad variants targeting new app shoppers to drive similar efficiency gains."
+  }
+}

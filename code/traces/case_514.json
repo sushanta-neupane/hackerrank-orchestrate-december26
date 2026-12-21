@@ -1,0 +1,162 @@
+{
+  "case_id": "case_514",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "provider": "gemini",
+  "model": "gemini-4-hydrogen",
+  "elapsed_ms": 26297.2,
+  "opened_source_ids": [
+    "ad-limit_401",
+    "ad-limit_403",
+    "ad_92",
+    "ad_93",
+    "campaign_20",
+    "case_514",
+    "delivery_1812",
+    "delivery_1813",
+    "outcome-report_3807",
+    "outcome-report_3809",
+    "scope_982",
+    "scope_983",
+    "secondary-report_1881",
+    "secondary-report_1882"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.25
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4560,
+    "completion_tokens": 678,
+    "total_tokens": 5573,
+    "estimated_cost_usd": 0.001091,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_514",
+    "allocations": [
+      {
+        "allocation_usd": 62,
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_983"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_982"
+        },
+        "spend_usd": 811.25,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 891
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_983"
+        },
+        "spend_usd": 811.25,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.64,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 942
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on retained_eligible_air_monarch_iv_order; budget $125, cutoff 2026-09-24, guardrail eligible_air_monarch_iv_return_rate <= 10%.",
+        "source_id": "case_514"
+      },
+      {
+        "source_id": "scope_982",
+        "detail": "Eligible placement in California. No scope spend cap."
+      },
+      {
+        "detail": "Eligible placement in New York. Spend cap $80.",
+        "source_id": "scope_983"
+      },
+      {
+        "source_id": "outcome-report_3807",
+        "detail": "Qualifying outcome report for ad_92 in scope_982: count=198."
+      },
+      {
+        "source_id": "secondary-report_1881",
+        "detail": "eligible_air_monarch_iv_return_rate was 66 of 891 over 7 days."
+      },
+      {
+        "source_id": "ad-limit_401",
+        "detail": "Ad limit $0 for ad_92 in scope_982: Updated operations approval for approved colorway and sizes available to ship. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_3809",
+        "detail": "Qualifying outcome report for ad_93 in scope_983: count=132."
+      },
+      {
+        "detail": "eligible_air_monarch_iv_return_rate was 72 of 942 over 7 days.",
+        "source_id": "secondary-report_1882"
+      },
+      {
+        "source_id": "ad-limit_403",
+        "detail": "Ad limit $62 for ad_93 in scope_983: Approved local backup capacity."
+      }
+    ],
+    "rationale": "Fund ad_93 in scope_983 at its $62 ad limit (ad-limit_403), as it has a confirmed cost_per_outcome of $6.15 and passes the <= 10% eligible_air_monarch_iv_return_rate guardrail at 7.64% (72/942). Although ad_92 in scope_982 has a lower cost_per_outcome of $4.10 and passes the return-rate guardrail at 7.41% (66/891), it is capped at $0 by ad-limit_401 due to local operations approval. With no other eligible placements, the remaining $63 of the $125 budget is left unallocated."
+  }
+}

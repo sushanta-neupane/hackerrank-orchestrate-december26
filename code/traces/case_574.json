@@ -1,0 +1,158 @@
+{
+  "case_id": "case_574",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20233.15,
+  "opened_source_ids": [
+    "ad-limit_447",
+    "ad-limit_449",
+    "ad_33",
+    "ad_34",
+    "campaign_07",
+    "case_574",
+    "delivery_1875",
+    "delivery_1876",
+    "outcome-report_3942",
+    "outcome-report_3944",
+    "scope_1027",
+    "scope_1028",
+    "secondary-report_1944",
+    "secondary-report_1945"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.18
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5194,
+    "completion_tokens": 1960,
+    "total_tokens": 7154,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_574",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1027"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1027"
+        },
+        "spend_usd": 618.48,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 5.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 280
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1028"
+        },
+        "spend_usd": 618.48,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 560
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_574",
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order; budget $150, cutoff 2026-05-14, guardrail eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1027",
+        "detail": "Eligible placement in Mumbai, facebook_feed. Spend cap $150."
+      },
+      {
+        "source_id": "ad-limit_447",
+        "detail": "Ad limit $150 for ad_33 in scope_1027: Updated operations approval for compatible case models in serviceable pin codes."
+      },
+      {
+        "source_id": "outcome-report_3942",
+        "detail": "Qualifying outcome report for ad_33 in scope_1027: 136 retained eligible Stack Leatherette orders (paid, fulfilled, kept after return window)."
+      },
+      {
+        "source_id": "secondary-report_1944",
+        "detail": "eligible_case_return_rate for ad_33: 16 of 280 = 5.71% (confirmed, meets <= 10% guardrail)."
+      },
+      {
+        "source_id": "outcome-report_3944",
+        "detail": "Qualifying outcome report for ad_34 in scope_1028: 88 retained eligible Stack Leatherette orders."
+      },
+      {
+        "source_id": "secondary-report_1945",
+        "detail": "eligible_case_return_rate for ad_34: 40 of 560 = 7.14% (confirmed, meets <= 10% guardrail)."
+      },
+      {
+        "source_id": "ad-limit_449",
+        "detail": "Ad limit $75 for ad_34 in scope_1028: Approved local backup capacity."
+      }
+    ],
+    "rationale": "ad_33 in scope_1027 (Mumbai) is the dominant placement: confirmed cost_per_outcome of $4.55 on 136 retained eligible Stack Leatherette orders and a 5.71% return rate, both well within the <= 10% guardrail. The full $150 budget fits exactly within its $150 ad-limit and scope cap, so all spend is allocated there. ad_34 in scope_1028 is also eligible but inferior on both metrics ($7.03 CPO, 7.14% return rate) and is further capped at $75, making it suboptimal for the remaining budget. No creative changes or A/B tests are warranted given the absence of controlled test evidence and the clear performance gap."
+  }
+}

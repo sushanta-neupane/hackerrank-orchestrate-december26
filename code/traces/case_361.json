@@ -1,0 +1,140 @@
+{
+  "case_id": "case_361",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 17815.69,
+  "opened_source_ids": [
+    "ad_85",
+    "ad_86",
+    "campaign_19",
+    "case_361",
+    "delivery_1095",
+    "delivery_1096",
+    "outcome-report_2276",
+    "outcome-report_2278",
+    "scope_513",
+    "scope_514",
+    "secondary-report_1164",
+    "secondary-report_1165"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4183,
+    "completion_tokens": 423,
+    "total_tokens": 4606,
+    "estimated_cost_usd": 0.000588,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_361",
+    "allocations": [
+      {
+        "allocation_usd": 120,
+        "scope": {
+          "scope_id": "scope_513"
+        },
+        "ad_variant_id": "ad_85"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_513"
+        },
+        "spend_usd": 708.62,
+        "qualifying_outcomes": 187,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 87,
+          "denominator": 870
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_513"
+        },
+        "spend_usd": 708.62,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 88,
+          "denominator": 1100
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_361",
+        "detail": "Objective cost_per_outcome on first_paid_delivered_eligible_app_order; budget $120, cutoff 2026-11-21, guardrail first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_513",
+        "detail": "Eligible placement in Hyderabad. Spend cap $120."
+      },
+      {
+        "source_id": "outcome-report_2276",
+        "detail": "Qualifying outcome report for ad_85 in scope_513: cost_per_outcome $3.79, first_order_delivery_failure_rate 10%."
+      },
+      {
+        "source_id": "outcome-report_2278",
+        "detail": "Qualifying outcome report for ad_86 in scope_513: cost_per_outcome $5.37, first_order_delivery_failure_rate 8%."
+      }
+    ],
+    "rationale": "Ad_85 is selected because it demonstrates a significantly lower cost_per_outcome ($3.79) compared to ad_86 ($5.37) while remaining within the 10% first_order_delivery_failure_rate guardrail. Both ads meet the secondary guardrail, but ad_85 provides superior efficiency for the primary objective. The full $120 budget is allocated to ad_85 in scope_513."
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "case_id": "case_575",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20409.89,
+  "opened_source_ids": [
+    "ad-limit_450",
+    "ad-limit_451",
+    "ad_33",
+    "ad_34",
+    "campaign_07",
+    "case_575",
+    "delivery_1877",
+    "delivery_1878",
+    "delivery_1879",
+    "outcome-report_3946",
+    "outcome-report_3948",
+    "outcome-report_3950",
+    "scope_1029",
+    "scope_1030",
+    "secondary-report_1946",
+    "secondary-report_1947",
+    "secondary-report_1948"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.2
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.06
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5561,
+    "completion_tokens": 2599,
+    "total_tokens": 8160,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_575",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1029"
+        },
+        "allocation_usd": 75
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1030"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 40.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1029"
+        },
+        "spend_usd": 521.36,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 376
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1029"
+        },
+        "spend_usd": 521.36,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 1060
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1030"
+        },
+        "spend_usd": 553.92,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 108,
+          "denominator": 1392
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_575",
+        "detail": "Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, guardrail eligible_case_return_rate <= 10%, cutoff 2026-05-14."
+      },
+      {
+        "source_id": "scope_1029",
+        "detail": "Mumbai instagram_feed, eligible, max_spend $75."
+      },
+      {
+        "source_id": "scope_1030",
+        "detail": "Delhi NCR instagram_feed, eligible, max_spend $35."
+      },
+      {
+        "source_id": "outcome-report_3946",
+        "detail": "ad_34 in scope_1029: 160 qualifying outcomes, CPO $3.26 (best in case)."
+      },
+      {
+        "source_id": "secondary-report_1946",
+        "detail": "ad_34 scope_1029 return rate 32/376 = 8.51%, passes <= 10%."
+      },
+      {
+        "source_id": "ad-limit_450",
+        "detail": "ad_34 in scope_1029 capped at $75 (placement approval)."
+      },
+      {
+        "source_id": "outcome-report_3948",
+        "detail": "ad_33 in scope_1029: 112 qualifying outcomes, CPO $4.66 (worse than ad_34)."
+      },
+      {
+        "source_id": "secondary-report_1947",
+        "detail": "ad_33 scope_1029 return rate 80/1060 = 7.55%, passes <= 10%."
+      },
+      {
+        "source_id": "outcome-report_3950",
+        "detail": "ad_34 in scope_1030: 88 qualifying outcomes, CPO $6.29."
+      },
+      {
+        "source_id": "secondary-report_1948",
+        "detail": "ad_34 scope_1030 return rate 108/1392 = 7.76%, passes <= 10%."
+      },
+      {
+        "source_id": "delivery_1877",
+        "detail": "ad_34 ran in scope_1029 on 2025-11-10, spent $521.36."
+      },
+      {
+        "source_id": "delivery_1879",
+        "detail": "ad_34 ran in scope_1030 on 2025-11-10, spent $553.92."
+      }
+    ],
+    "rationale": "Fund ad_34 in scope_1029 (Mumbai) at its $75 cap because it delivers the lowest CPO ($3.26) with a compliant return rate (8.51% ≤ 10%), and fund ad_34 in scope_1030 (Delhi NCR) at its $35 scope cap where delivery-level results confirm 88 retained eligible orders at $6.29 CPO and 7.76% return rate. ad_33 is excluded from scope_1029 because ad_34 dominates it on CPO ($3.26 vs $4.66) and the scope's $75 cap is fully consumed by ad_34. The remaining $40 is left unallocated as no additional eligible scope or ad-limit room exists."
+  }
+}

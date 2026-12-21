@@ -1,0 +1,170 @@
+{
+  "case_id": "case_399",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20038.23,
+  "opened_source_ids": [
+    "ab-test_399",
+    "ad_123",
+    "ad_124",
+    "ad_182",
+    "arm_01",
+    "arm_02",
+    "campaign_26",
+    "case_399",
+    "delivery_684",
+    "delivery_685",
+    "outcome-report_1424",
+    "outcome-report_1426",
+    "scope_233",
+    "scope_234",
+    "secondary-report_780",
+    "secondary-report_781"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4840,
+    "completion_tokens": 622,
+    "total_tokens": 5462,
+    "estimated_cost_usd": 0.000733,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_399",
+    "allocations": [
+      {
+        "allocation_usd": 155,
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_233"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_233"
+        },
+        "spend_usd": 373.4,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "net_value",
+          "value": 2356.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 242
+        }
+      },
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_233"
+        },
+        "spend_usd": 373.4,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "net_value",
+          "value": 4246.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "ab-test_399",
+        "element": "ad_copy",
+        "proposed_change": "Adopt the opening line: 'Check availability for the Coastal Collection open earbuds first.'",
+        "reason": "A/B test results show this copy variation significantly improves net contribution compared to the control.",
+        "source_id": "ab-test_399",
+        "ad_variant_id": "ad_182"
+      }
+    ],
+    "comparisons": [
+      {
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "comparison_id": "ab-test_399",
+        "finding": "The treatment (ad_182) outperformed the control (ad_123) in net_value ($4246.6 vs $2356.6) while maintaining eligibility. The creative edit is effective.",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line of ad copy"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order; budget $155, cutoff 2026-06-20, guardrail coastal_collection_return_rate <= 8%.",
+        "source_id": "case_399"
+      },
+      {
+        "source_id": "ab-test_399",
+        "detail": "A/B test results show ad_182 (treatment) outperformed ad_123 (control) in net_value."
+      },
+      {
+        "source_id": "case_399",
+        "detail": "coastal_collection_return_rate for ad_123 is 6.61%, which is within the 8% limit."
+      }
+    ],
+    "rationale": "The A/B test (ab-test_399) confirms that the creative edit in ad_182 significantly improves net contribution compared to the control (ad_123). Since ad_123's return rate (6.61%) is within the 8% guardrail, the team is cleared to apply the successful creative edit from the treatment to future flights in New York. The remaining $155 budget is allocated to the proven ad_123 to maintain momentum while the team updates the creative assets."
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "case_id": "case_409",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 30809.81,
+  "opened_source_ids": [
+    "ab-test_409",
+    "ad-limit_897",
+    "ad-limit_898",
+    "ad_02",
+    "ad_212",
+    "ad_213",
+    "arm_01",
+    "arm_02",
+    "campaign_01",
+    "case_409",
+    "delivery_2238",
+    "delivery_2239",
+    "outcome-report_5260",
+    "outcome-report_5261",
+    "scope_1281",
+    "scope_1282",
+    "secondary-report_2266",
+    "secondary-report_2267"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "campaign_id": "campaign_01"
+      },
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_01"
+      },
+      "latency_ms": 0.02
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_213"
+      },
+      "latency_ms": 0.99
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 9476,
+    "completion_tokens": 768,
+    "total_tokens": 10244,
+    "estimated_cost_usd": 0.001255,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_409",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1281"
+        },
+        "allocation_usd": 120,
+        "ad_variant_id": "ad_213"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1281"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 49,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 476
+        }
+      },
+      {
+        "ad_variant_id": "ad_212",
+        "scope": {
+          "scope_id": "scope_1281"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 19.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 357
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_213",
+        "source_id": "ad_213",
+        "proposed_change": "Update headline to 'Secure your dresser today: Get your free IKEA wall-anchoring kit.'",
+        "element": "ad_copy",
+        "reason": "The current copy is effective, but testing a more direct, urgent call-to-action may further improve conversion rates within the NYC placement.",
+        "reference": "ad_copy: 'Check your dresser model before you request IKEA’s free wall-anchoring kit.'"
+      }
+    ],
+    "comparisons": [
+      {
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "arms": [
+          "ad_213",
+          "ad_212"
+        ],
+        "comparison_id": "ab-test_409",
+        "finding": "ad_213 outperformed ad_212 in cost_per_outcome (14.07 vs 19.15) while maintaining a lower kit_eligibility_rejection_rate (8.82% vs 9.8%).",
+        "varied": [
+          "ad_copy_presentation_and_media_context"
+        ],
+        "status": "analyzed"
+      },
+      {
+        "comparison_id": null,
+        "arms": [
+          "ad_213_current",
+          "ad_213_new_headline"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media_path",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "finding": "Testing a more urgent headline variation against the current high-performing creative.",
+        "status": "proposed",
+        "varied": [
+          "ad_copy_headline"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_5260",
+        "detail": "ad_213 achieved a cost_per_outcome of 14.07, which is superior to ad_212's 19.15."
+      },
+      {
+        "source_id": "secondary-report_2266",
+        "detail": "kit_eligibility_rejection_rate for ad_213 is 8.82%, well within the 12% limit."
+      },
+      {
+        "source_id": "ad-limit_897",
+        "detail": "Ad limit for ad_213 allows for $120 spend."
+      }
+    ],
+    "rationale": "Ad_213 is the clear winner based on the analyzed A/B test (ab-test_409), demonstrating a lower cost_per_outcome and a healthy rejection rate. The $120 budget is allocated to ad_213 to maximize performance in the NYC placement (scope_1281). A follow-up A/B test is proposed to refine the headline while keeping all other elements constant to isolate the impact of the copy change."
+  }
+}

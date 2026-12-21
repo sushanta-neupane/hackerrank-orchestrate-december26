@@ -1,0 +1,207 @@
+{
+  "case_id": "case_376",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20518.86,
+  "opened_source_ids": [
+    "ab-test_376",
+    "ad-limit_843",
+    "ad-limit_844",
+    "ad_178",
+    "ad_204",
+    "ad_205",
+    "arm_01",
+    "arm_02",
+    "campaign_23",
+    "case_376",
+    "delivery_2212",
+    "delivery_2213",
+    "outcome-report_5242",
+    "outcome-report_5243",
+    "scope_1263",
+    "scope_1264",
+    "secondary-report_2242",
+    "secondary-report_2243",
+    "video-segment_579",
+    "video-segment_580",
+    "video-segment_581",
+    "video-segment_582",
+    "video-segment_583",
+    "video-segment_584"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6031,
+    "completion_tokens": 878,
+    "total_tokens": 6909,
+    "estimated_cost_usd": 0.000955,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_376",
+    "allocations": [
+      {
+        "allocation_usd": 140,
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1263"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1263"
+        },
+        "spend_usd": 362.2,
+        "qualifying_outcomes": 46,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 220
+        }
+      },
+      {
+        "ad_variant_id": "ad_204",
+        "scope": {
+          "scope_id": "scope_1263"
+        },
+        "spend_usd": 362.2,
+        "qualifying_outcomes": 34,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 275
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "ab-test_376",
+        "ad_variant_id": "ad_205",
+        "reference": "ab-test_376",
+        "reason": "The current 'Sign Up' CTA is performing well, but testing a more action-oriented CTA may improve the cost_per_outcome.",
+        "proposed_change": "Test 'Get Started' vs 'Sign Up' to further optimize conversion.",
+        "element": "CTA"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "ab-test_376",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination"
+        ],
+        "varied": [
+          "CTA",
+          "presentation"
+        ],
+        "finding": "ad_205 (arm_02) outperformed ad_204 (arm_01) with a lower cost_per_outcome (7.87 vs 10.65) and higher CTA engagement. The primary difference was the CTA (Sign Up vs Learn More) and presentation."
+      },
+      {
+        "arms": [
+          "ad_205",
+          "ad_205_variant_test"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "finding": "Proposed follow-up test to isolate the impact of the CTA change on conversion rate.",
+        "status": "proposed",
+        "held_fixed": [
+          "ad_copy",
+          "media_path",
+          "audience",
+          "placement",
+          "offer",
+          "destination"
+        ],
+        "comparison_id": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_376",
+        "detail": "Objective cost_per_outcome on first_completed_assigned_test_mode_checkout; budget $140, cutoff 2026-10-23, guardrail live_mode_misrouting_rate <= 2%."
+      },
+      {
+        "detail": "Eligible placement in US Eastern. Spend cap $140.",
+        "source_id": "scope_1263"
+      },
+      {
+        "source_id": "outcome-report_5242",
+        "detail": "Qualifying outcome report for ad_205 in scope_1263: count=46."
+      },
+      {
+        "source_id": "secondary-report_2242",
+        "detail": "live_mode_misrouting_rate was 0 of 220 over 3 days."
+      },
+      {
+        "source_id": "ab-test_376",
+        "detail": "A/B comparison (Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2213 and its ad ID.): varied=The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.; fixed=Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.."
+      }
+    ],
+    "rationale": "Ad_205 is the winning variant with a cost_per_outcome of 7.87, significantly outperforming ad_204 (10.65). Both variants maintained a 0% live_mode_misrouting_rate, well within the 2% guardrail. The $140 budget is allocated to ad_205 to continue driving test-mode checkouts in the US Eastern region. A follow-up A/B test is proposed to isolate the CTA's impact on conversion."
+  }
+}

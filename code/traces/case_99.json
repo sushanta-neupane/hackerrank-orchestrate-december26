@@ -1,0 +1,141 @@
+{
+  "case_id": "case_99",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 18666.36,
+  "opened_source_ids": [
+    "ad_67",
+    "ad_68",
+    "campaign_15",
+    "case_99",
+    "delivery_2001",
+    "delivery_2002",
+    "outcome-report_4204",
+    "outcome-report_4206",
+    "scope_1110",
+    "scope_1111",
+    "scope_1112",
+    "secondary-report_2065",
+    "secondary-report_2066"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4205,
+    "completion_tokens": 395,
+    "total_tokens": 4600,
+    "estimated_cost_usd": 0.000579,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_99",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "allocation_usd": 145,
+        "scope": {
+          "scope_id": "scope_1111"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "spend_usd": 1406.72,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 630
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "spend_usd": 1406.72,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 658
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Eligible placement in Greater London with max spend USD 145.",
+        "source_id": "scope_1111"
+      },
+      {
+        "detail": "ad_67 achieved a confirmed cost_per_outcome of USD 5.58 with 252 qualifying outcomes.",
+        "source_id": "outcome-report_4204"
+      },
+      {
+        "detail": "ad_67 maintained stock_related_cancellation_rate at 4.44% (28/630), comfortably below the 8% guardrail limit.",
+        "source_id": "secondary-report_2065"
+      },
+      {
+        "detail": "ad_68 had a higher cost_per_outcome of USD 7.18 and a higher cancellation rate of 6.38%.",
+        "source_id": "outcome-report_4206"
+      }
+    ],
+    "rationale": "Allocate the full $145 budget to ad_67 in scope_1111 because it delivered a superior cost per outcome ($5.58 vs $7.18) while safely meeting the stock-related cancellation rate guardrail (4.44% vs 6.38%). Past campaign deliveries such as delivery_2004 provide historical context, but current decision metrics confirm ad_67 is the optimal winner. No unallocated budget remains."
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "case_id": "case_454",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 30576.17,
+  "opened_source_ids": [
+    "ab-test_454",
+    "ad-limit_909",
+    "ad-limit_910",
+    "ad_214",
+    "ad_215",
+    "ad_40",
+    "arm_01",
+    "arm_02",
+    "campaign_08",
+    "case_454",
+    "delivery_2262",
+    "delivery_2263",
+    "outcome-report_5264",
+    "outcome-report_5265",
+    "scope_1299",
+    "scope_1300",
+    "secondary-report_2287",
+    "secondary-report_2288"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.19
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_215"
+      },
+      "latency_ms": 1.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 9338,
+    "completion_tokens": 770,
+    "total_tokens": 10108,
+    "estimated_cost_usd": 0.001242,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_454",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_215",
+        "allocation_usd": 155,
+        "scope": {
+          "scope_id": "scope_1299"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_214",
+        "scope": {
+          "scope_id": "scope_1299"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 74,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 504
+        }
+      },
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1299"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 536
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "campaign_08",
+        "ad_variant_id": "ad_215",
+        "reference": "ad_40",
+        "reason": "ad_215 is the current winner, but testing more specific value-proposition copy may further optimize the cost_per_outcome.",
+        "proposed_change": "Test ad_40 copy: 'Save on a new iPhone 18 Pro by trading in your current iPhone.'",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "ad_215 (arm_01) outperformed ad_214 (arm_02) with a lower cost_per_outcome ($7.04 vs $9.51) while maintaining an invalid_estimate_rate of 5.97% (below the 8% limit).",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "comparison_id": "ab-test_454",
+        "status": "analyzed",
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination"
+        ],
+        "varied": [
+          "ad_creative_presentation"
+        ]
+      },
+      {
+        "finding": "Proposing a test between the current high-performing ad_215 and ad_40 to evaluate if specific product-focused copy (ad_40) improves conversion over the generic trade-in estimate copy.",
+        "comparison_id": null,
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "arms": [
+          "ad_215",
+          "ad_40"
+        ],
+        "status": "proposed"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_5265",
+        "detail": "ad_215 outperformed ad_214 in cost_per_outcome ($7.04 vs $9.51) and met the invalid_estimate_rate guardrail (5.97% <= 8%)."
+      },
+      {
+        "source_id": "ad-limit_910",
+        "detail": "Ad limit for ad_215 confirms the light silver device hero requirement."
+      }
+    ],
+    "rationale": "Ad_215 is the clear winner based on the analyzed A/B test (ab-test_454), delivering a lower cost_per_outcome of $7.04 compared to ad_214's $9.51, while remaining well within the 8% invalid_estimate_rate guardrail. The media for ad_215 (iphone-trade-in-1446205074020714.jpg) matches the required light silver device hero specification. I am allocating the full $155 budget to ad_215 to maximize performance in the California scope. A follow-up test is proposed to compare the current copy against ad_40's value-focused messaging."
+  }
+}

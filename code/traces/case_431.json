@@ -1,0 +1,136 @@
+{
+  "case_id": "case_431",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20127.06,
+  "opened_source_ids": [
+    "ad_24",
+    "ad_25",
+    "campaign_05",
+    "case_431",
+    "delivery_1151",
+    "delivery_1152",
+    "outcome-report_2404",
+    "outcome-report_2405",
+    "scope_550",
+    "scope_551",
+    "secondary-report_2503",
+    "secondary-report_2504"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.11
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4347,
+    "completion_tokens": 317,
+    "total_tokens": 4664,
+    "estimated_cost_usd": 0.000562,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_431",
+    "allocations": [
+      {
+        "allocation_usd": 140,
+        "scope": {
+          "scope_id": "scope_550"
+        },
+        "ad_variant_id": "ad_24"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_550"
+        },
+        "spend_usd": 518.95,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "intended_audience_share_of_delivered_guides",
+          "value": 85.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 84.0,
+          "meets_limit": true,
+          "numerator": 108,
+          "denominator": 126
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_550"
+        },
+        "spend_usd": 518.95,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "intended_audience_share_of_delivered_guides",
+          "value": 78.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 84.0,
+          "meets_limit": false,
+          "numerator": 96,
+          "denominator": 122
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_24 meets the intended_audience_share_of_delivered_guides guardrail (85.71% >= 84%).",
+        "source_id": "secondary-report_2503"
+      },
+      {
+        "detail": "ad_25 fails the intended_audience_share_of_delivered_guides guardrail (78.69% < 84%).",
+        "source_id": "secondary-report_2504"
+      },
+      {
+        "detail": "Budget cap for scope_550 is $140.",
+        "source_id": "scope_550"
+      }
+    ],
+    "rationale": "Ad ad_24 is the only eligible candidate that meets the secondary guardrail requirement of an intended audience share of at least 84%. Ad ad_25 is disqualified due to its failure to meet this guardrail (78.69%). The full $140 budget is allocated to ad_24 to maximize confirmed intended-guide downloads within the US scope."
+  }
+}

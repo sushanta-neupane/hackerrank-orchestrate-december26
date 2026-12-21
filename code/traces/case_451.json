@@ -1,0 +1,146 @@
+{
+  "case_id": "case_451",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19324.74,
+  "opened_source_ids": [
+    "ad_50",
+    "ad_51",
+    "ad_53",
+    "campaign_11",
+    "case_451",
+    "delivery_2256",
+    "delivery_2257",
+    "outcome-report_4741",
+    "outcome-report_4743",
+    "scope_1294",
+    "scope_1295",
+    "secondary-report_2281",
+    "secondary-report_2282"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4343,
+    "completion_tokens": 456,
+    "total_tokens": 4799,
+    "estimated_cost_usd": 0.000617,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_451",
+    "allocations": [
+      {
+        "allocation_usd": 125,
+        "scope": {
+          "scope_id": "scope_1294"
+        },
+        "ad_variant_id": "ad_50"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1294"
+        },
+        "spend_usd": 719.12,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "net_value",
+          "value": 1568.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 416
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1294"
+        },
+        "spend_usd": 719.12,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "net_value",
+          "value": 1568.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 488
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "Campaign brief requires Cozy Cottage unboxing or gift-focused copy.",
+        "ad_variant_id": "ad_50",
+        "proposed_change": "Update copy to: 'Shopping for a Calico Critters fan? The Cozy Cottage is the perfect gift! Order now for guaranteed delivery.'",
+        "element": "ad_copy",
+        "reason": "The current copy is neutral; adding a delivery promise callout directly addresses the needs of late gift shoppers while maintaining the required Cozy Cottage focus.",
+        "source_id": "campaign_11"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective net_value on retained_eligible_playset_order; budget $125, cutoff 2026-12-18, guardrail late_gift_delivery_rate <= 8%.",
+        "source_id": "case_451"
+      },
+      {
+        "source_id": "scope_1294",
+        "detail": "Eligible placement in Northeast. Spend cap $125."
+      },
+      {
+        "detail": "ad_50 meets the late_gift_delivery_rate guardrail (5.77% <= 8%).",
+        "source_id": "secondary-report_2281"
+      }
+    ],
+    "rationale": "Ad 50 is funded for the Northeast scope because it features the required Cozy Cottage content and maintains a safe late_gift_delivery_rate of 5.77%. Ad 51 is excluded as it focuses on the Country Home, which does not meet the specific creative requirement for this placement review. A delivery promise callout is recommended for ad 50 to better convert late gift shoppers while adhering to the mandatory gift-focused copy guidelines."
+  }
+}

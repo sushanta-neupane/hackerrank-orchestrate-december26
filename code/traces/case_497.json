@@ -1,0 +1,156 @@
+{
+  "case_id": "case_497",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "elapsed_ms": 63782.31,
+  "opened_source_ids": [
+    "ad_113",
+    "ad_114",
+    "campaign_24",
+    "case_497",
+    "delivery_1198",
+    "delivery_1199",
+    "outcome-report_2506",
+    "outcome-report_2508",
+    "scope_581",
+    "scope_582",
+    "secondary-report_1267",
+    "secondary-report_1268"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.07
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4153,
+    "completion_tokens": 648,
+    "total_tokens": 4801,
+    "estimated_cost_usd": 0.001012,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_497",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "ad_variant_id": "ad_113",
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "spend_usd": 680.48,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 800
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "spend_usd": 680.48,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 500
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_497",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project; budget $145, cutoff 2026-02-08, guardrail post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "detail": "Eligible placement in Northeast. No scope spend cap.",
+        "source_id": "scope_581"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_113 in scope_581: count=152.",
+        "source_id": "outcome-report_2506"
+      },
+      {
+        "source_id": "secondary-report_1267",
+        "detail": "post_publish_verification_failure_rate was 80 of 800 over 3 days."
+      },
+      {
+        "detail": "ad_113 ran in scope_581 on 2025-09-25 and spent $680.48.",
+        "source_id": "delivery_1198"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_114 in scope_581: count=112.",
+        "source_id": "outcome-report_2508"
+      },
+      {
+        "detail": "post_publish_verification_failure_rate was 40 of 500 over 3 days.",
+        "source_id": "secondary-report_1268"
+      },
+      {
+        "detail": "ad_114 ran in scope_581 on 2025-09-25 and spent $680.48.",
+        "source_id": "delivery_1199"
+      }
+    ],
+    "rationale": "In eligible scope_581, both ad_113 and ad_114 satisfy the secondary guardrail with post-publish verification failure rates of 10% (80/800) and 8% (40/500) respectively (<= 10%). ad_113 outperforms ad_114 on the primary objective, achieving a lower cost_per_outcome of $4.48 (152 qualifying outcomes on $680.48 spend) compared to $6.08 for ad_114 (112 outcomes on $680.48 spend). Therefore, the full $145 budget is allocated to ad_113 in scope_581, leaving $0 unallocated."
+  }
+}

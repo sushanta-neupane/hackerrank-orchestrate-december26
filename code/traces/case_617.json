@@ -1,0 +1,162 @@
+{
+  "case_id": "case_617",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19872.98,
+  "opened_source_ids": [
+    "ad-limit_470",
+    "ad-limit_472",
+    "ad_92",
+    "ad_93",
+    "campaign_20",
+    "case_617",
+    "delivery_1940",
+    "delivery_1941",
+    "outcome-report_4078",
+    "outcome-report_4080",
+    "scope_1066",
+    "scope_1067",
+    "secondary-report_2009",
+    "secondary-report_2010"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4977,
+    "completion_tokens": 1861,
+    "total_tokens": 6838,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_617",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1066"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1066"
+        },
+        "spend_usd": 642.24,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 46,
+          "denominator": 621
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1067"
+        },
+        "spend_usd": 642.24,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.64,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 628
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_617",
+        "detail": "Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, guardrail eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-24."
+      },
+      {
+        "source_id": "scope_1066",
+        "detail": "Eligible California placement, max spend $125."
+      },
+      {
+        "source_id": "scope_1067",
+        "detail": "Eligible New York placement, max spend $80."
+      },
+      {
+        "source_id": "ad-limit_470",
+        "detail": "ad_92 in scope_1066 capped at $125; approved colorway and sizes available to ship."
+      },
+      {
+        "source_id": "ad-limit_472",
+        "detail": "ad_93 in scope_1067 capped at $62; approved local backup capacity."
+      },
+      {
+        "source_id": "outcome-report_4078",
+        "detail": "ad_92 in scope_1066: 162 qualifying outcomes, cost_per_outcome $3.96 confirmed."
+      },
+      {
+        "source_id": "outcome-report_4080",
+        "detail": "ad_93 in scope_1067: 108 qualifying outcomes, cost_per_outcome $5.95 confirmed."
+      },
+      {
+        "source_id": "secondary-report_2009",
+        "detail": "ad_92 return rate 46/621 = 7.41%, meets <= 10% guardrail."
+      },
+      {
+        "source_id": "secondary-report_2010",
+        "detail": "ad_93 return rate 48/628 = 7.64%, meets <= 10% guardrail."
+      }
+    ],
+    "rationale": "The full $125 budget is allocated to ad_92 in scope_1066 (California) because it delivers the lowest confirmed cost_per_outcome at $3.96 (vs $5.95 for ad_93) and its return rate of 7.41% comfortably meets the ≤10% guardrail. ad_92's scope cap ($125) and ad limit ($125) both permit the full budget, so no spend is left unallocated. ad_93 in scope_1067 is eligible and meets the guardrail but is more expensive per outcome and is capped at $62, making it a lower-priority backup; with only $125 total budget, concentrating on the cheaper, higher-capacity placement maximizes retained eligible Air Monarch IV orders before the 2026-09-27 decision deadline."
+  }
+}

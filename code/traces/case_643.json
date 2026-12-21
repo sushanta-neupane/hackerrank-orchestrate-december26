@@ -1,0 +1,195 @@
+{
+  "case_id": "case_643",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-24",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 14972.53,
+  "opened_source_ids": [
+    "ab-test_643",
+    "ad_107",
+    "ad_108",
+    "ad_191",
+    "arm_01",
+    "arm_02",
+    "campaign_23",
+    "case_643",
+    "delivery_2485",
+    "delivery_2486",
+    "outcome-report_5206",
+    "outcome-report_5208",
+    "scope_1464",
+    "scope_1465",
+    "secondary-report_2496",
+    "secondary-report_2497"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.04
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5656,
+    "completion_tokens": 3762,
+    "total_tokens": 9418,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_643",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1464"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1464"
+        },
+        "spend_usd": 112.7,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.99,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 1,
+          "denominator": 101
+        }
+      },
+      {
+        "ad_variant_id": "ad_191",
+        "scope": {
+          "scope_id": "scope_1464"
+        },
+        "spend_usd": 112.7,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_191",
+        "element": "ad_copy_language",
+        "reference": "ab-test_643",
+        "proposed_change": "Prioritize Spanish copy (ad_191) as the primary variant for subsequent US Eastern spend once the misrouting audit resolves at or below 2%.",
+        "reason": "Spanish arm achieved 28 qualifying outcomes at $4.03/op vs English arm's 14 outcomes at $8.05/op — a 2× efficiency gain on cost_per_outcome with identical media, audience, and placement. The only blocker is the pending misrouting rate (worst-case 3% > 2%).",
+        "source_id": "ab-test_643"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_643",
+        "arms": [
+          "ad_107",
+          "ad_191"
+        ],
+        "varied": [
+          "ad copy language (English vs Spanish)"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform (facebook_feed)",
+          "placement",
+          "delivery dates (2026-10-13)",
+          "media asset (share-a-payment-link-1683921193299585.mp4)",
+          "offer",
+          "destination",
+          "CTA label (Sign Up)",
+          "total arm spend ($112.70)"
+        ],
+        "finding": "Spanish arm (ad_191) produced 28 qualifying outcomes at $4.03/op vs English arm (ad_107) at 14 outcomes at $8.05/op — 2× cost efficiency. However, ad_191's live_mode_misrouting_rate is pending (settles 2026-10-26); the routing audit shows 1 confirmed misroute in 98/100 adjudicated checkouts with 2 unresolved (worst-case 3/100 = 3.00% > 2% guardrail), disqualifying it for today's authorization. ad_107's confirmed rate of 0.99% (1/101) passes."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_643",
+        "detail": "Budget $140, objective cost_per_outcome on first_completed_assigned_test_mode_checkout, guardrail live_mode_misrouting_rate <= 2%, cutoff 2026-10-24."
+      },
+      {
+        "source_id": "scope_1464",
+        "detail": "US Eastern facebook_feed, Spanish-preferred audience, eligible, max spend $140."
+      },
+      {
+        "source_id": "outcome-report_5206",
+        "detail": "ad_107 qualifying outcomes = 14 in scope_1464."
+      },
+      {
+        "source_id": "secondary-report_2496",
+        "detail": "ad_107 live_mode_misrouting_rate = 1/101 = 0.99% (confirmed, meets <= 2% limit)."
+      },
+      {
+        "source_id": "delivery_2485",
+        "detail": "ad_107 delivered in scope_1464 on 2026-10-13, spend $112.70."
+      },
+      {
+        "source_id": "outcome-report_5208",
+        "detail": "ad_191 qualifying outcomes = 28 in scope_1464."
+      },
+      {
+        "source_id": "secondary-report_2497",
+        "detail": "ad_191 live_mode_misrouting_rate is pending; settles 2026-10-26. Routing audit: 1 misroute in 98 adjudicated of 100-checkout cohort; 2 unresolved (each ≤1 misroute). Best-case 1/100=1.00%, worst-case 3/100=3.00%."
+      },
+      {
+        "source_id": "delivery_2486",
+        "detail": "ad_191 delivered in scope_1464 on 2026-10-13, spend $112.70."
+      },
+      {
+        "source_id": "ab-test_643",
+        "detail": "Controlled A/B: English (ad_107) vs Spanish (ad_191) copy; all other elements held fixed. Spanish 2× more efficient on cost_per_outcome."
+      }
+    ],
+    "rationale": "ad_107 (English) is the only variant with a confirmed misrouting rate (0.99%, 1/101) that passes the ≤ 2% guardrail, so it receives the full $140 in scope_1464. ad_191 (Spanish) is excluded today because its misrouting rate is pending and the routing audit's worst case (3/100 = 3.00%) exceeds the 2% limit; it can tolerate only 1 additional misroute before breaching the guardrail. The A/B test confirms Spanish copy is 2× more efficient on cost_per_outcome ($4.03 vs $8.05), so it should be prioritized in the next cycle once secondary-report_2497 settles (2026-10-26) and confirms a rate ≤ 2%."
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "case_id": "case_427",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 12580.56,
+  "opened_source_ids": [
+    "ab-test_427",
+    "ad_135",
+    "ad_136",
+    "ad_185",
+    "arm_01",
+    "arm_02",
+    "campaign_29",
+    "case_427",
+    "delivery_701",
+    "delivery_702",
+    "outcome-report_1458",
+    "outcome-report_1460",
+    "scope_244",
+    "scope_245",
+    "secondary-report_799",
+    "secondary-report_800"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.09
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7492,
+    "completion_tokens": 773,
+    "total_tokens": 8265,
+    "estimated_cost_usd": 0.001058,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_427",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_185",
+        "allocation_usd": 125,
+        "scope": {
+          "scope_id": "scope_244"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "spend_usd": 212.49,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 309
+        }
+      },
+      {
+        "ad_variant_id": "ad_185",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "spend_usd": 212.49,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 276
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad_copy",
+        "reason": "The controlled A/B test (ab-test_427) demonstrated that adding this specific opening instruction significantly improved cost per outcome from $5.90 to $2.72 while keeping test failure rates safely below the 12% guardrail.",
+        "proposed_change": "Retain the opening line: 'Run the starter tests before submitting your first agent-change review.' preceding the original body copy.",
+        "ad_variant_id": "ad_185",
+        "reference": "ab-test_427",
+        "source_id": "ab-test_427"
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "finding": "Adding the opening line ('Run the starter tests before submitting your first agent-change review.') to the control copy (ad_135) produced ad_185, which lowered cost per outcome from $5.90 to $2.72 while maintaining test failure rates well below the 12% guardrail (10.87% vs 10.68%).",
+        "comparison_id": "ab-test_427",
+        "held_fixed": [
+          "Audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy ('Run the starter tests before submitting your first agent-change review.')"
+        ],
+        "status": "analyzed"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_427",
+        "detail": "Case 427 dossier confirms budget of $125 for scope_244 with guardrail first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "detail": "Ad_185 in scope_244 achieved 78 qualifying outcomes at a cost_per_outcome of $2.72 with a test failure rate of 10.87% (passing the <= 12% guardrail).",
+        "source_id": "outcome-report_1460"
+      },
+      {
+        "source_id": "ab-test_427",
+        "detail": "Controlled A/B test ab-test_427 compared control ad_135 and treatment ad_185, showing the creative edit (adding an opening instruction line) improved performance."
+      },
+      {
+        "detail": "Creative metadata for ad_185 and ad_135 showing exact copy differences.",
+        "source_id": "case_427"
+      }
+    ],
+    "rationale": "Ad_185 is fully funded with the remaining $125 budget in scope_244 because it successfully satisfies the primary cost_per_outcome objective and respects the secondary test failure guardrail (10.87% <= 12%). We can claim that prepending the specific opening instructional line ('Run the starter tests before submitting your first agent-change review.') directly improved performance compared to the control copy, and this winning creative edit can be repeated across similar developer onboarding campaigns."
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "case_id": "case_102",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19379.33,
+  "opened_source_ids": [
+    "ad-limit_78",
+    "ad_12",
+    "ad_13",
+    "campaign_03",
+    "case_102",
+    "delivery_863",
+    "delivery_864",
+    "outcome-report_1742",
+    "outcome-report_1744",
+    "scope_361",
+    "secondary-report_932",
+    "secondary-report_933"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4270,
+    "completion_tokens": 451,
+    "total_tokens": 4721,
+    "estimated_cost_usd": 0.000607,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_102",
+    "allocations": [
+      {
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_361"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "spend_usd": 73.99,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 122
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "spend_usd": 73.99,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 51
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on first_fulfilled_attributed_app_order; budget $130, cutoff 2026-06-02, guardrail seven_day_uninstall_rate <= 10%.",
+        "source_id": "case_102"
+      },
+      {
+        "detail": "Eligible placement in Seattle. Spend cap $130.",
+        "source_id": "scope_361"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_13 in scope_361: count=22.",
+        "source_id": "outcome-report_1744"
+      },
+      {
+        "source_id": "secondary-report_932",
+        "detail": "seven_day_uninstall_rate was 9 of 122 over 7 days."
+      },
+      {
+        "detail": "Ad limit $65 for ad_12 in scope_361: Current approved ceiling for this delivery line.",
+        "source_id": "ad-limit_78"
+      }
+    ],
+    "rationale": "Ad_13 successfully achieved 22 confirmed qualifying outcomes (surpassing the 11-outcome requirement) with an efficient cost_per_outcome of $3.36 and a compliant seven_day_uninstall_rate of 7.38%. Ad_12 is excluded from receiving additional budget due to its active spend limit cap of $65 in scope_361 and a higher cost_per_outcome of $5.69. Therefore, the entire $130 budget is allocated to ad_13 in scope_361, leaving $0 unallocated."
+  }
+}

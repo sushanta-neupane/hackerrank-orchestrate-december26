@@ -1,0 +1,188 @@
+{
+  "case_id": "case_305",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 22557.33,
+  "opened_source_ids": [
+    "ab-test_305",
+    "ad-limit_891",
+    "ad-limit_892",
+    "ad_02",
+    "ad_212",
+    "ad_213",
+    "arm_01",
+    "arm_02",
+    "campaign_01",
+    "case_305",
+    "delivery_2166",
+    "delivery_2167",
+    "outcome-report_5258",
+    "outcome-report_5259",
+    "scope_1229",
+    "scope_1230",
+    "secondary-report_2206",
+    "secondary-report_2207"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5393,
+    "completion_tokens": 783,
+    "total_tokens": 6176,
+    "estimated_cost_usd": 0.000853,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_305",
+    "allocations": [
+      {
+        "allocation_usd": 120,
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1229"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 49,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 476
+        }
+      },
+      {
+        "ad_variant_id": "ad_212",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 19.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 357
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "campaign_01",
+        "reference": "campaign_brief_excerpt",
+        "reason": "The current CTA is generic; a more direct, benefit-oriented CTA may improve the conversion rate for eligible kit requests.",
+        "ad_variant_id": "ad_213",
+        "proposed_change": "Change 'Learn More' to 'Get My Free Kit' to increase urgency and clarity.",
+        "element": "cta_text"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_305",
+        "finding": "ad_213 (arm_01) demonstrated a lower cost_per_outcome ($14.07) compared to ad_212 (arm_02, $19.15) while maintaining a kit_eligibility_rejection_rate of 8.82% (<= 12%).",
+        "varied": [
+          "ad_creative_media_path"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination"
+        ],
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ]
+      },
+      {
+        "finding": "Proposing a test to optimize the CTA button text for higher conversion.",
+        "varied": [
+          "cta_text"
+        ],
+        "held_fixed": [
+          "ad_copy",
+          "media_path",
+          "audience",
+          "placement",
+          "offer",
+          "destination"
+        ],
+        "arms": [
+          "ad_213_v1",
+          "ad_213_v2"
+        ],
+        "comparison_id": null,
+        "status": "proposed"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_213 outperformed ad_212 in cost_per_outcome ($14.07 vs $19.15) and met the secondary guardrail (8.82% <= 12%).",
+        "source_id": "outcome-report_5258"
+      },
+      {
+        "source_id": "ad-limit_891",
+        "detail": "Ad limit $120 for ad_213 in scope_1229: Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      }
+    ],
+    "rationale": "Ad_213 is selected for the $120 allocation in scope_1229 because it achieved a superior cost_per_outcome of $14.07 compared to ad_212's $19.15, while successfully meeting the kit_eligibility_rejection_rate guardrail of 8.82%. The creative for ad_213 uses the approved family-context media, which aligns with the trafficking requirements to avoid demonstration-only tilt visuals. A follow-up A/B test is proposed to refine the CTA text from 'Learn More' to 'Get My Free Kit' to further improve conversion efficiency."
+  }
+}

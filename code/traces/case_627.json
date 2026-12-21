@@ -1,0 +1,206 @@
+{
+  "case_id": "case_627",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 14530.67,
+  "opened_source_ids": [
+    "ab-test_627",
+    "ad-limit_837",
+    "ad-limit_838",
+    "ad_141",
+    "ad_202",
+    "ad_203",
+    "arm_01",
+    "arm_02",
+    "campaign_30",
+    "case_627",
+    "delivery_2369",
+    "delivery_2370",
+    "outcome-report_5240",
+    "outcome-report_5241",
+    "scope_1377",
+    "scope_1378",
+    "secondary-report_2380",
+    "secondary-report_2381",
+    "video-segment_573",
+    "video-segment_574",
+    "video-segment_575",
+    "video-segment_576",
+    "video-segment_577",
+    "video-segment_578"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.07
+    },
+    {
+      "iteration": 3,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_203"
+      },
+      "latency_ms": 0.49
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 4,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 13646,
+    "completion_tokens": 856,
+    "total_tokens": 14502,
+    "estimated_cost_usd": 0.001706,
+    "calls": 4,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_627",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1377"
+        },
+        "ad_variant_id": "ad_203",
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_202",
+        "scope": {
+          "scope_id": "scope_1377"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 47,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 305
+        }
+      },
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1377"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 294
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_203",
+        "element": "video segment timing",
+        "reference": "video-segment_577",
+        "reason": "Video segment metrics show strong CTA clicks (50 clicks) during the 9.627s - 10.758s window where the Highlights section is visible, proving high developer interest in output verification.",
+        "source_id": "video-segment_577",
+        "proposed_change": "Shift the release-notes output verification screen segment (9.627s - 10.758s) earlier in the timeline to increase engagement and early drop-off prevention."
+      }
+    ],
+    "comparisons": [
+      {
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "comparison_id": "ab-test_627",
+        "status": "analyzed",
+        "varied": [
+          "presentation / creative variant"
+        ],
+        "finding": "ad_203 outperformed ad_202 with 64 qualifying outcomes at $6.55 cost_per_outcome compared to ad_202's 47 outcomes at $8.92 cost_per_outcome, while maintaining a safe workflow_verification_failure_rate of 8.16% (below the 12% guardrail).",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ]
+      },
+      {
+        "status": "proposed",
+        "held_fixed": [
+          "cue",
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "varied": [
+          "video segment timing for release-notes output screen"
+        ],
+        "finding": "Proposing a clean single-variable test highlighting the release-notes output screen earlier in the video segment while keeping the approved CTA, audience, placement, offer, and destination fixed.",
+        "comparison_id": null,
+        "arms": [
+          "ad_203",
+          "ad_203_proposed_edit"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_627",
+        "detail": "Ad_203 achieved 64 qualifying outcomes at $6.55 cost_per_outcome in scope_1377, meeting the workflow_verification_failure_rate guardrail at 8.16%."
+      },
+      {
+        "source_id": "ad-limit_838",
+        "detail": "Ad limit $130 for ad_203 in scope_1377."
+      },
+      {
+        "source_id": "video-segment_577",
+        "detail": "Video segment 577 (9.627s to 10.758s) generated 50 CTA clicks in delivery_2370."
+      }
+    ],
+    "rationale": "Ad_203 is funded with the maximum allowed budget of $130 in scope_1377 because it delivered superior cost-efficiency (cost_per_outcome of $6.55 across 64 qualifying outcomes) and comfortably satisfied the workflow verification failure rate guardrail (8.16% <= 12%). Ad_202 is excluded from further budget allocation due to its higher cost per outcome ($8.92). West Coast scope_1378 is ineligible (eligible = 0). A follow-up A/B test is proposed to optimize video segment timing around the verified release-notes output screen."
+  }
+}

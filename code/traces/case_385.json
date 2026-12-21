@@ -1,0 +1,146 @@
+{
+  "case_id": "case_385",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 15247.46,
+  "opened_source_ids": [
+    "ad-limit_315",
+    "ad-limit_317",
+    "ad_97",
+    "ad_98",
+    "campaign_21",
+    "case_385",
+    "delivery_1679",
+    "delivery_1680",
+    "outcome-report_3530",
+    "outcome-report_3532",
+    "scope_890",
+    "scope_891",
+    "secondary-report_1748",
+    "secondary-report_1749"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.12
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7081,
+    "completion_tokens": 486,
+    "total_tokens": 7567,
+    "estimated_cost_usd": 0.000903,
+    "calls": 3,
+    "retries": 4
+  },
+  "final_output": {
+    "case_id": "case_385",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_891"
+        },
+        "allocation_usd": 65,
+        "ad_variant_id": "ad_98"
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_890"
+        },
+        "spend_usd": 1435.56,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 588
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_891"
+        },
+        "spend_usd": 1435.56,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 744
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install; budget $130, cutoff 2026-10-15, guardrail seven_day_uninstall_rate <= 10%.",
+        "source_id": "case_385"
+      },
+      {
+        "detail": "Eligible placement in Texas with spend cap $115.",
+        "source_id": "scope_891"
+      },
+      {
+        "detail": "Ad limit $65 for ad_98 in scope_891: Approved local backup capacity.",
+        "source_id": "ad-limit_317"
+      },
+      {
+        "source_id": "ad-limit_315",
+        "detail": "Ad limit $0 for ad_97 in scope_890: Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_98 in scope_891: count=180, seven_day_uninstall_rate 6.45% <= 10%.",
+        "source_id": "secondary-report_1749"
+      }
+    ],
+    "rationale": "Ad `ad_97` in scope `scope_890` is capped at $0 spend due to local stock/operations limitations. Ad `ad_98` in scope `scope_891` meets the secondary guardrail with a seven_day_uninstall_rate of 6.45% (<= 10%) and is limited to an approved $65 spend cap. Therefore, $65 is allocated to `ad_98` in `scope_891`, leaving $65 unallocated from the $130 budget."
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 18381.82,
+  "opened_source_ids": [
+    "ab-test_437",
+    "ad_127",
+    "ad_128",
+    "ad_183",
+    "arm_01",
+    "arm_02",
+    "campaign_27",
+    "case_437",
+    "delivery_690",
+    "delivery_691",
+    "outcome-report_1436",
+    "outcome-report_1438",
+    "scope_237",
+    "scope_238",
+    "secondary-report_787",
+    "secondary-report_788"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4934,
+    "completion_tokens": 729,
+    "total_tokens": 5663,
+    "estimated_cost_usd": 0.000785,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_437",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_127"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "spend_usd": 652.88,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 728
+        }
+      },
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "spend_usd": 652.88,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The treatment (ad_183) demonstrated a superior cost_per_outcome of 3.55 compared to the control's 5.83.",
+        "proposed_change": "Adopt the opening line: 'Look for the Affogato Creme Bar in your retailer’s current stock.'",
+        "source_id": "ab-test_437",
+        "reference": "ab-test_437",
+        "element": "ad_copy",
+        "ad_variant_id": "ad_183"
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "The A/B test comparing the control (ad_127) and treatment (ad_183) shows that ad_183 achieved a lower cost_per_outcome (3.55 vs 5.83). However, the secondary guardrail for ad_183 is pending until 2026-05-13, while ad_127 is confirmed to meet the <= 10% substitution rate.",
+        "comparison_id": "ab-test_437",
+        "varied": [
+          "opening line of ad copy"
+        ],
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar; budget $160, cutoff 2026-05-08, guardrail featured_bar_substitution_rate <= 10%.",
+        "source_id": "case_437"
+      },
+      {
+        "source_id": "scope_237",
+        "detail": "Eligible placement in Northeast. Spend cap $160."
+      },
+      {
+        "source_id": "secondary-report_787",
+        "detail": "featured_bar_substitution_rate for ad_127 is 8.79% (meets <= 10% limit)."
+      },
+      {
+        "detail": "A/B test comparing ad_127 and ad_183.",
+        "source_id": "ab-test_437"
+      }
+    ],
+    "rationale": "The team should not apply the proposed creative edit (ad_183) in the Northeast before the next flight because its featured_bar_substitution_rate guardrail is pending until 2026-05-13, which falls after the decision deadline. Ad_127 is the only eligible ad that currently meets the secondary guardrail (8.79% substitution rate) and is therefore allocated the full $160 budget. The creative edit in ad_183 shows promise with a lower cost_per_outcome, but must wait for the guardrail to settle."
+  }
+}

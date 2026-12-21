@@ -1,0 +1,146 @@
+{
+  "case_id": "case_257",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-17",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19916.57,
+  "opened_source_ids": [
+    "ad_164",
+    "ad_63",
+    "ad_64",
+    "campaign_14",
+    "case_257",
+    "delivery_2116",
+    "delivery_2117",
+    "outcome-report_4445",
+    "outcome-report_4447",
+    "scope_1192",
+    "scope_1193",
+    "secondary-report_2164",
+    "secondary-report_2165"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "campaign_id": "campaign_14"
+      },
+      "latency_ms": 0.23
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_14"
+      },
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4330,
+    "completion_tokens": 422,
+    "total_tokens": 4752,
+    "estimated_cost_usd": 0.000602,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_257",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1192"
+        },
+        "allocation_usd": 140,
+        "ad_variant_id": "ad_63"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1192"
+        },
+        "spend_usd": 604.38,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 1.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1192"
+        },
+        "spend_usd": 604.38,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 264
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "Campaign brief requires Battle Royale first-session explainer.",
+        "ad_variant_id": "ad_63",
+        "source_id": "campaign_14",
+        "reason": "Placement approval requires the shipped creative to use the Battle Royale first-session explainer. ad_63 currently mentions the format but could be more direct.",
+        "element": "ad_copy",
+        "proposed_change": "Update copy to explicitly describe the first session as a Battle Royale format to align with the required explainer."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_2164",
+        "detail": "ad_63 meets the install_eligibility_rejection_rate guardrail (1.67% <= 5%) and has a proven cost_per_outcome."
+      },
+      {
+        "source_id": "scope_1192",
+        "detail": "scope_1192 is the only eligible scope for the campaign."
+      }
+    ],
+    "rationale": "Ad ad_63 is selected for funding because it meets the install_eligibility_rejection_rate guardrail (1.67% <= 5%) and has a consistent cost_per_outcome. Ad ad_64 is excluded due to a higher rejection rate (2.27%). The creative for ad_63 will be updated to explicitly include the Battle Royale first-session explainer to satisfy the placement approval requirement."
+  }
+}

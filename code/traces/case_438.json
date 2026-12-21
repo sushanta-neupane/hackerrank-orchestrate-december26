@@ -1,0 +1,172 @@
+{
+  "case_id": "case_438",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20346.74,
+  "opened_source_ids": [
+    "ab-test_438",
+    "ad_163",
+    "ad_58",
+    "ad_61",
+    "arm_01",
+    "arm_02",
+    "campaign_13",
+    "case_438",
+    "delivery_602",
+    "delivery_603",
+    "outcome-report_1260",
+    "outcome-report_1262",
+    "scope_179",
+    "scope_180",
+    "secondary-report_694",
+    "secondary-report_695"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.11
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4796,
+    "completion_tokens": 754,
+    "total_tokens": 5550,
+    "estimated_cost_usd": 0.000781,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_438",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "allocation_usd": 135,
+        "ad_variant_id": "ad_163"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "spend_usd": 597.9,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 11.24,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 534
+        }
+      },
+      {
+        "ad_variant_id": "ad_163",
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "spend_usd": 597.9,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 666
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad_copy",
+        "reference": "ab-test_438",
+        "proposed_change": "Retain the instructional opening line and 'Learn More' CTA for future campaigns targeting small marketing teams.",
+        "reason": "The A/B test confirmed this creative edit improved performance by providing clearer guidance on the two-channel requirement.",
+        "ad_variant_id": "ad_163",
+        "source_id": "ab-test_438"
+      }
+    ],
+    "comparisons": [
+      {
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "varied": [
+          "opening line of ad copy",
+          "CTA"
+        ],
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "status": "analyzed",
+        "comparison_id": "ab-test_438",
+        "finding": "The treatment (ad_163) significantly outperformed the control (ad_58) by adding an instructional opening line ('Open the preview and check both publishing destinations.') and updating the CTA to 'Learn More', resulting in a lower cost_per_outcome."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_438",
+        "detail": "Objective cost_per_outcome on first_confirmed_two_channel_cross_post; budget $135, cutoff 2026-04-10, guardrail two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_179",
+        "detail": "Eligible placement in US Eastern. Spend cap $135."
+      },
+      {
+        "detail": "A/B comparison (Arm A drew its control group at random from “Small marketing teams writing their first cross-post”. Fanout ran this ad in US Eastern on 2025-09-29.): varied=This is the Fanout control in US Eastern. The caption opens with “Schedule a test post”. The button reads “Schedule a test post”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Schedule a test post” to “Learn More”.; fixed=Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Fanout control ran on workspace home prompt in US Eastern on 2025-09-29..",
+        "source_id": "ab-test_438"
+      }
+    ],
+    "rationale": "Ad_163 is the clear winner, demonstrating a lower cost_per_outcome (3.83 vs 8.3) while maintaining a safe two_channel_publication_failure_rate (10.81% <= 12%). The creative edit—adding an instructional opening line and updating the CTA to 'Learn More'—directly improved user clarity and conversion. We allocate the full $135 to ad_163 in scope_179 to maximize performance within the budget cap."
+  }
+}

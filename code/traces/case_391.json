@@ -1,0 +1,198 @@
+{
+  "case_id": "case_391",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20436.19,
+  "opened_source_ids": [
+    "ab-test_391",
+    "ad-limit_939",
+    "ad-limit_940",
+    "ad_220",
+    "ad_221",
+    "ad_83",
+    "arm_01",
+    "arm_02",
+    "campaign_18",
+    "case_391",
+    "delivery_2229",
+    "delivery_2230",
+    "outcome-report_5274",
+    "outcome-report_5275",
+    "scope_1275",
+    "scope_1276",
+    "secondary-report_2257",
+    "secondary-report_2258",
+    "video-segment_615",
+    "video-segment_616",
+    "video-segment_617",
+    "video-segment_618",
+    "video-segment_619",
+    "video-segment_620"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "description": "case_391"
+      },
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "description": "campaign_18"
+      },
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5915,
+    "completion_tokens": 734,
+    "total_tokens": 6649,
+    "estimated_cost_usd": 0.000885,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_391",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1275"
+        },
+        "ad_variant_id": "ad_220",
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_221",
+        "scope": {
+          "scope_id": "scope_1275"
+        },
+        "spend_usd": 664.08,
+        "qualifying_outcomes": 82,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 376
+        }
+      },
+      {
+        "ad_variant_id": "ad_220",
+        "scope": {
+          "scope_id": "scope_1275"
+        },
+        "spend_usd": 664.08,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "video-segment_619",
+        "ad_variant_id": "ad_220",
+        "proposed_change": "Shift CTA overlay start time to 7500ms to test engagement lift during the meal-table footage segment.",
+        "source_id": "campaign_18",
+        "reason": "The 6700ms-8895ms segment in ad_220 showed the highest CTA clicks (83) in the trial, suggesting high intent during this specific visual window.",
+        "element": "CTA_overlay_timing"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "ab-test_391",
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "status": "analyzed",
+        "varied": [
+          "presentation/creative_footage"
+        ],
+        "arms": [
+          "ad_220",
+          "ad_221"
+        ],
+        "finding": "ad_220 achieved a lower cost_per_outcome ($6.04) compared to ad_221 ($8.10) while maintaining a substitution_rate (7.41%) within the 10% guardrail."
+      },
+      {
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA_text"
+        ],
+        "status": "proposed",
+        "comparison_id": null,
+        "finding": "Proposing a test to isolate the impact of the meal-table footage segment (6700ms-8895ms) by comparing the current version against a version with a modified CTA overlay timing.",
+        "varied": [
+          "CTA_overlay_timing"
+        ],
+        "arms": [
+          "ad_220",
+          "ad_220_test_variant"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_5275",
+        "detail": "ad_220 outperformed ad_221 with a cost_per_outcome of $6.04 vs $8.10. Both met the substitution_rate guardrail."
+      },
+      {
+        "source_id": "video-segment_619",
+        "detail": "ad_220 segment 6700ms-8895ms (meal table) generated 83 CTA clicks."
+      }
+    ],
+    "rationale": "Ad_220 is selected for the Atlanta grocery account because it delivered a superior cost_per_outcome of $6.04 compared to ad_221, while remaining safely within the 10% substitution_rate guardrail. The trial confirmed that the meal-table footage (6700ms-8895ms) is the highest-performing segment for driving CTA clicks. A follow-up test is proposed to optimize the CTA overlay timing within this high-intent window to further improve performance."
+  }
+}

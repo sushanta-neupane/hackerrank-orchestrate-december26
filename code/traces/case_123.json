@@ -1,0 +1,172 @@
+{
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 21729.6,
+  "opened_source_ids": [
+    "ab-test_123",
+    "ad_101",
+    "ad_102",
+    "ad_176",
+    "arm_01",
+    "arm_02",
+    "campaign_22",
+    "case_123",
+    "delivery_660",
+    "delivery_661",
+    "outcome-report_1376",
+    "outcome-report_1378",
+    "scope_217",
+    "scope_218",
+    "secondary-report_755",
+    "secondary-report_756"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4992,
+    "completion_tokens": 749,
+    "total_tokens": 5741,
+    "estimated_cost_usd": 0.000798,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_123",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": 606.06,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 424
+        }
+      },
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": 606.06,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 480
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad copy and CTA button",
+        "ad_variant_id": "ad_176",
+        "reason": "Controlled A/B testing (ab-test_123) demonstrated that adding the opening copy line and “Learn More” CTA improved cost per outcome from $7.77 to $3.74 while maintaining a compliant cancellation rate (7.5% <= 8%).",
+        "source_id": "ab-test_123",
+        "proposed_change": "Repeat the addition of the opening inquiry line (“Picking up one tiramisu tea? Check which drinks your shop has available.”) and the “Learn More” CTA button across other eligible scopes and future placements.",
+        "reference": "Picking up one tiramisu tea? Check which drinks your shop has available."
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "ab-test_123",
+        "varied": [
+          "added opening line to existing ad copy (\\\"Picking up one tiramisu tea? Check which drinks your shop has available.\\\")",
+          "CTA changed from no label to “Learn More”"
+        ],
+        "finding": "Ad_176 (Arm B) achieved a significantly lower cost per outcome ($3.74 vs $7.77 for ad_102) and met the paid_pickup_cancellation_rate guardrail (7.5% <= 8%) while delivering 162 qualifying outcomes.",
+        "status": "analyzed",
+        "arms": [
+          "ad_102",
+          "ad_176"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Ad_176 achieved cost_per_outcome of $3.74 with 162 qualifying outcomes and paid_pickup_cancellation_rate of 7.5% in scope_217.",
+        "source_id": "outcome-report_1378"
+      },
+      {
+        "detail": "Controlled A/B test ab-test_123 compared ad_102 (control) and ad_176 (treatment with added opening line and Learn More CTA) in Los Angeles.",
+        "source_id": "ab-test_123"
+      },
+      {
+        "detail": "Scope_217 permits up to $135 spend in Los Angeles.",
+        "source_id": "scope_217"
+      }
+    ],
+    "rationale": "Ad_176 is fully funded with the remaining $135 budget in scope_217 because it outperforms ad_102 with a superior cost per outcome ($3.74 vs $7.77) and satisfies the secondary cancellation rate guardrail (7.5% <= 8%). The performance improvement can be credited to the creative edits introduced in Arm B (adding the opening line and 'Learn More' CTA), which can be repeated across future placements. Ad_102 is excluded from funding due to its higher cost per outcome."
+  }
+}

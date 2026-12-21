@@ -1,0 +1,196 @@
+{
+  "case_id": "case_501",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-18",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "elapsed_ms": 58103.69,
+  "opened_source_ids": [
+    "ab-test_501",
+    "ad_164",
+    "ad_63",
+    "ad_64",
+    "arm_01",
+    "arm_02",
+    "campaign_14",
+    "case_501",
+    "delivery_605",
+    "delivery_606",
+    "outcome-report_1266",
+    "outcome-report_1268",
+    "scope_181",
+    "scope_182",
+    "secondary-report_697",
+    "secondary-report_698"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.19
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4905,
+    "completion_tokens": 1101,
+    "total_tokens": 6006,
+    "estimated_cost_usd": 0.001396,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_501",
+    "allocations": [
+      {
+        "allocation_usd": 140,
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "ad_variant_id": "ad_164"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "spend_usd": 516.84,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 3.66,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 328
+        }
+      },
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "spend_usd": 516.84,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 3.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 321
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "ab-test_501",
+        "proposed_change": "Prepend an explicit callout highlighting what format or feature eligible adults can open the app to explore, similar to ad_164's opening line.",
+        "reference": "Eligible adults can open the fantasy app to see the Battle Royale format.",
+        "element": "ad_copy",
+        "ad_variant_id": "ad_64",
+        "reason": "In ab-test_501, adding an explicit upfront orientation line doubled qualifying first app opens (162 vs 78) and halved cost per outcome ($3.19 vs $6.63) while maintaining eligibility guardrails."
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "Adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' reduced cost per outcome from $6.63 to $3.19 while meeting the secondary guardrail (3.74% vs 3.66% rejection rate, both <= 5%).",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "varied": [
+          "opening line added to ad copy"
+        ],
+        "status": "analyzed",
+        "comparison_id": "ab-test_501",
+        "arms": [
+          "ad_63",
+          "ad_164"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_501",
+        "detail": "Objective cost_per_outcome on eligible_attributed_first_app_open; budget $140, cutoff 2026-09-18, guardrail install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_181",
+        "detail": "Eligible placement in designated area A. Spend cap $140."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_63 in scope_181: count=78.",
+        "source_id": "outcome-report_1266"
+      },
+      {
+        "source_id": "secondary-report_697",
+        "detail": "install_eligibility_rejection_rate was 12 of 328 over 3 days."
+      },
+      {
+        "source_id": "delivery_605",
+        "detail": "ad_63 ran in scope_181 on 2026-08-30 and spent $516.84."
+      },
+      {
+        "source_id": "outcome-report_1268",
+        "detail": "Qualifying outcome report for ad_164 in scope_181: count=162."
+      },
+      {
+        "detail": "install_eligibility_rejection_rate was 12 of 321 over 3 days.",
+        "source_id": "secondary-report_698"
+      },
+      {
+        "detail": "ad_164 ran in scope_181 on 2026-08-30 and spent $516.84.",
+        "source_id": "delivery_606"
+      },
+      {
+        "detail": "A/B comparison (Arm A drew its control group at random from “Eligible adults exploring their first fantasy football app”. DraftKings ran this ad in designated area A on 2026-08-30.): varied=This is the DraftKings control in designated area A. The caption opens with “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the…” The button reads “Install Now”. Arm B contains the change. Added an opening line to the existing ad copy.; fixed=Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The DraftKings control ran on Facebook feed in designated area A on 2026-08-30..",
+        "source_id": "ab-test_501"
+      }
+    ],
+    "rationale": "Ad variant ad_164 achieved a significantly superior cost per outcome of $3.19 (162 qualifying outcomes) compared to ad_63 at $6.63 (78 outcomes) while easily satisfying the secondary rejection rate guardrail (3.74% <= 5.0%), warranting the full $140 allocation in scope_181. Controlled test ab-test_501 demonstrates that prepending an upfront orientation line drove this efficiency gain without degrading install eligibility. This headline framing strategy can be repeated on other introductory variants like ad_64."
+  }
+}

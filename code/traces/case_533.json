@@ -1,0 +1,234 @@
+{
+  "case_id": "case_533",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 39925.72,
+  "opened_source_ids": [
+    "ad-limit_606",
+    "ad-limit_607",
+    "ad_41",
+    "ad_42",
+    "ad_45",
+    "campaign_09",
+    "case_533",
+    "delivery_2451",
+    "delivery_2452",
+    "delivery_2453",
+    "outcome-report_5138",
+    "outcome-report_5140",
+    "outcome-report_5142",
+    "scope_1442",
+    "scope_1443",
+    "secondary-report_2462",
+    "secondary-report_2463",
+    "secondary-report_2464"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.31
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 16115,
+    "completion_tokens": 4657,
+    "total_tokens": 20772,
+    "estimated_cost_usd": 0.0,
+    "calls": 4,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_533",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1443"
+        },
+        "allocation_usd": 90
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "spend_usd": 1121.01,
+        "qualifying_outcomes": 242,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1443"
+        },
+        "spend_usd": 1121.01,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 585
+        }
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "spend_usd": 1121.01,
+        "qualifying_outcomes": 330,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 15.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 105,
+          "denominator": 700
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "arms": [
+          "current creative (workflow shown later)",
+          "variant with exact workflow shown earlier"
+        ],
+        "varied": [
+          "timing of workflow demonstration in creative"
+        ],
+        "held_fixed": [
+          "audience (Fold8 switchers wanting to keep chats)",
+          "channel (instagram_stories)",
+          "market (California or Texas)",
+          "CTA (Learn More)"
+        ],
+        "finding": "Proposed single-variable test to determine whether showing the exact chat-transfer workflow earlier in the creative changes qualified retained Fold8 switcher orders. Test is awaiting approval and should not affect today's spend allocation."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_533",
+        "detail": "Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, guardrail eligible_fold8_return_rate <= 10%, cutoff 2026-03-24."
+      },
+      {
+        "source_id": "scope_1442",
+        "detail": "Eligible California instagram_stories placement, no scope-level spend cap."
+      },
+      {
+        "source_id": "scope_1443",
+        "detail": "Eligible Texas instagram_stories placement, scope spend cap $135."
+      },
+      {
+        "source_id": "ad-limit_606",
+        "detail": "ad_41 in scope_1442 capped at $60 (signed spend clearance, reported 2026-03-23)."
+      },
+      {
+        "source_id": "ad-limit_607",
+        "detail": "ad_42 in scope_1443 capped at $90 (signed spend clearance, reported 2026-03-23)."
+      },
+      {
+        "source_id": "outcome-report_5138",
+        "detail": "ad_41 in scope_1442: 242 qualifying outcomes, cost_per_outcome $4.63 confirmed."
+      },
+      {
+        "source_id": "secondary-report_2462",
+        "detail": "ad_41 eligible_fold8_return_rate 20/360 = 5.56%, meets <= 10% guardrail."
+      },
+      {
+        "source_id": "outcome-report_5140",
+        "detail": "ad_42 in scope_1443: 165 qualifying outcomes, cost_per_outcome $6.79 confirmed."
+      },
+      {
+        "source_id": "secondary-report_2463",
+        "detail": "ad_42 eligible_fold8_return_rate 39/585 = 6.67%, meets <= 10% guardrail."
+      },
+      {
+        "source_id": "secondary-report_2464",
+        "detail": "ad_45 eligible_fold8_return_rate 105/700 = 15.0%, FAILS <= 10% guardrail; excluded from allocation."
+      }
+    ],
+    "rationale": "ad_41 (CA) and ad_42 (TX) are the only placements that satisfy both the cost_per_outcome objective and the eligible_fold8_return_rate <= 10% guardrail with confirmed metrics; ad_45 is excluded because its 15% return rate breaches the guardrail. Both funded placements are constrained by their signed ad-limit clearances ($60 and $90 respectively), totaling $150 and leaving $10 unallocated. The proposed creative comparison on workflow-timing is still awaiting approval and has no completed data, so it should not alter today's spend; it is recommended as a clean single-variable test for the next decision cycle."
+  }
+}

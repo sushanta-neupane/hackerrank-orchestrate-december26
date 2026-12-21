@@ -1,0 +1,168 @@
+{
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 21324.71,
+  "opened_source_ids": [
+    "ab-test_337",
+    "ad_149",
+    "ad_24",
+    "ad_25",
+    "arm_01",
+    "arm_02",
+    "campaign_05",
+    "case_337",
+    "delivery_549",
+    "delivery_550",
+    "outcome-report_1154",
+    "outcome-report_1156",
+    "scope_144",
+    "scope_145",
+    "secondary-report_639",
+    "secondary-report_640"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4916,
+    "completion_tokens": 584,
+    "total_tokens": 5500,
+    "estimated_cost_usd": 0.000725,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_337",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_149",
+        "allocation_usd": 140,
+        "scope": {
+          "scope_id": "scope_144"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 470
+        }
+      },
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 620
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "ab-test_337",
+        "proposed_change": "Retain the opening line 'Find out who owns each API before your next platform review.' for future platform engineering guide campaigns.",
+        "ad_variant_id": "ad_149",
+        "reason": "This specific copy edit directly correlated with a 53.8% reduction in cost_per_outcome compared to the control ad_24.",
+        "source_id": "ab-test_337",
+        "element": "opening line"
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "The addition of the opening line 'Find out who owns each API before your next platform review.' significantly improved performance, resulting in a lower cost_per_outcome (3.37 USD) compared to the control (7.30 USD).",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "comparison_id": "ab-test_337",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "status": "analyzed",
+        "varied": [
+          "opening line of ad copy"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "A/B test comparing ad_24 (control) and ad_149 (treatment) showed ad_149 achieved a lower cost_per_outcome of 3.37 USD.",
+        "source_id": "ab-test_337"
+      },
+      {
+        "source_id": "secondary-report_640",
+        "detail": "ad_149 met the failed_guide_delivery_rate guardrail (7.26% <= 8%)."
+      }
+    ],
+    "rationale": "Ad_149 is the clear winner, demonstrating a significantly lower cost_per_outcome of 3.37 USD compared to the control's 7.30 USD, while maintaining a healthy failed_guide_delivery_rate of 7.26%. The success is attributed to the specific opening line added in the treatment, which directly addresses the pain point of API ownership. We allocate the full $140 budget to ad_149 in scope_144 to maximize outcomes."
+  }
+}

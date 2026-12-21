@@ -1,0 +1,157 @@
+{
+  "case_id": "case_160",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-13",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 29733.91,
+  "opened_source_ids": [
+    "ad_21",
+    "ad_23",
+    "campaign_04",
+    "case_160",
+    "delivery_2047",
+    "delivery_2048",
+    "outcome-report_4301",
+    "outcome-report_4303",
+    "scope_1144",
+    "scope_1145",
+    "secondary-report_2104",
+    "secondary-report_2105"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.09
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "evidence_refs[0] cites unopened/unknown source_id 'decision_metrics_ad_21'",
+        "evidence_refs[1] cites unopened/unknown source_id 'decision_metrics_ad_23'"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7892,
+    "completion_tokens": 1174,
+    "total_tokens": 9066,
+    "estimated_cost_usd": 0.001259,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_160",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1144"
+        },
+        "ad_variant_id": "ad_21",
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1144"
+        },
+        "spend_usd": 1135.4,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 19,
+          "denominator": 475
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1144"
+        },
+        "spend_usd": 1135.4,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 520
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_21",
+        "reason": "ad_21 achieved a lower cost per confirmed gift claim ($8.11 vs $11.35 for ad_23) and met the 8% rejected area claim rate guardrail (4% vs 5.77%), showing superior efficiency for the secret gifting hook.",
+        "reference": "ad_21 (Secret Santa Jeff 6s) vs ad_23 (Secret Santa Shushing Santa 10s) in delivery_2047 and outcome-report_4301 / outcome-report_4303.",
+        "element": "video duration / pacing",
+        "proposed_change": "Adopt a tighter 6s video hook structure and direct Secret Santa reveal similar to ad_21 instead of the 10s shushing intro in ad_23.",
+        "source_id": "delivery_2047"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on confirmed_eligible_gift_claim; budget $135, cutoff 2026-12-13, guardrail rejected_eligible_area_claim_rate <= 8%.",
+        "source_id": "case_160"
+      },
+      {
+        "detail": "Eligible placement in Greater London. Spend cap $135.",
+        "source_id": "scope_1144"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_21 in scope_1144: count=140, cost per outcome $8.11.",
+        "source_id": "outcome-report_4301"
+      },
+      {
+        "source_id": "secondary-report_2104",
+        "detail": "rejected_eligible_area_claim_rate was 19 of 475 (4%) for ad_21."
+      }
+    ],
+    "rationale": "ad_21 is fully funded with the remaining $135 budget in scope_1144 because it delivers superior cost efficiency ($8.11 cost per confirmed outcome) while comfortably satisfying the secondary guardrail (4% rejected claim rate vs 8% limit). ad_23 is excluded due to its higher cost per outcome ($11.35). Lindt cannot be used to set engagement targets since this campaign is strictly Cadbury Secret Santa governed by campaign_04 briefs and case evidence."
+  }
+}

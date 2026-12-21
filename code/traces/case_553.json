@@ -1,0 +1,141 @@
+{
+  "case_id": "case_553",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 4196.75,
+  "opened_source_ids": [
+    "ad_139",
+    "ad_140",
+    "campaign_30",
+    "case_553",
+    "delivery_1251",
+    "delivery_1252",
+    "outcome-report_2624",
+    "outcome-report_2626",
+    "scope_615",
+    "scope_616",
+    "secondary-report_1320",
+    "secondary-report_1321"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4175,
+    "completion_tokens": 459,
+    "total_tokens": 4634,
+    "estimated_cost_usd": 0.000601,
+    "calls": 2,
+    "retries": 1
+  },
+  "final_output": {
+    "case_id": "case_553",
+    "allocations": [
+      {
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_615"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_615"
+        },
+        "spend_usd": 386.16,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 12.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 375
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_615"
+        },
+        "spend_usd": 386.16,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 390
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Keep the high-performing release-notes workflow ad copy focusing on practice organization execution.",
+        "ad_variant_id": "ad_139",
+        "element": "ad_copy",
+        "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
+        "reason": "ad_139 achieved a lower cost_per_outcome ($4.60) compared to ad_140 ($6.03) while meeting the workflow verification failure rate guardrail (12% <= 12%).",
+        "source_id": "case_553"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_139 achieved cost_per_outcome of $4.60 with 84 qualifying outcomes and a 12% workflow_verification_failure_rate in scope_615.",
+        "source_id": "case_553"
+      },
+      {
+        "source_id": "case_553",
+        "detail": "ad_140 achieved cost_per_outcome of $6.03 with 64 qualifying outcomes and a 10% workflow_verification_failure_rate in scope_615."
+      }
+    ],
+    "rationale": "Ad ad_139 wins the $130 budget allocation in scope_615 because it delivered a superior cost per qualifying outcome ($4.60 vs $6.03 for ad_140) while successfully meeting the workflow verification failure rate guardrail of exactly 12%. Ad ad_140 is excluded due to its higher cost per outcome. There is $0 unallocated budget remaining."
+  }
+}

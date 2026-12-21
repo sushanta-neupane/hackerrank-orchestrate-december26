@@ -1,0 +1,142 @@
+{
+  "case_id": "case_189",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19713.76,
+  "opened_source_ids": [
+    "ad_139",
+    "ad_140",
+    "campaign_30",
+    "case_189",
+    "delivery_946",
+    "delivery_947",
+    "outcome-report_1933",
+    "outcome-report_1934",
+    "scope_415",
+    "scope_416",
+    "secondary-report_2516",
+    "secondary-report_2517"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4329,
+    "completion_tokens": 446,
+    "total_tokens": 4775,
+    "estimated_cost_usd": 0.000611,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_189",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_139"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "spend_usd": 559.38,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": 83.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 60
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "spend_usd": 559.38,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on first_verified_assigned_workflow_after_install; budget $130, cutoff 2026-11-13, guardrail correct_practice_org_share_of_workflow_starts >= 82%.",
+        "source_id": "case_189"
+      },
+      {
+        "source_id": "scope_415",
+        "detail": "Eligible placement in Northeast. Spend cap $130."
+      },
+      {
+        "source_id": "outcome-report_1934",
+        "detail": "Qualifying outcome report for ad_139 in scope_415: count=84."
+      },
+      {
+        "detail": "correct_practice_org_share_of_workflow_starts was 50 of 60 over 7 days (83.33%).",
+        "source_id": "secondary-report_2516"
+      },
+      {
+        "detail": "ad_140 secondary-report_2517 is pending (settles 2026-11-18), so it is deferred.",
+        "source_id": "secondary-report_2517"
+      }
+    ],
+    "rationale": "Ad 139 is selected for the Northeast scope because it meets the 82% practice-organization audit guardrail (83.33% confirmed). Ad 140 is excluded because its audit status is pending, as per the requirement to defer ads with unsettled audits. The full $130 budget is allocated to ad 139 to optimize for the lowest cost per verified first completion."
+  }
+}

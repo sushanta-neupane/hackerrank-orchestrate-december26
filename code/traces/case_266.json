@@ -1,0 +1,173 @@
+{
+  "case_id": "case_266",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-14",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 18217.17,
+  "opened_source_ids": [
+    "ad-limit_240",
+    "ad-limit_241",
+    "ad_54",
+    "ad_55",
+    "campaign_12",
+    "case_266",
+    "delivery_1560",
+    "delivery_1561",
+    "delivery_1562",
+    "outcome-report_3283",
+    "outcome-report_3285",
+    "outcome-report_3287",
+    "scope_810",
+    "scope_811",
+    "secondary-report_1629",
+    "secondary-report_1630",
+    "secondary-report_1631"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "campaign_id": "campaign_12"
+      },
+      "latency_ms": 0.18
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_12"
+      },
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4803,
+    "completion_tokens": 399,
+    "total_tokens": 5202,
+    "estimated_cost_usd": 0.00064,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_266",
+    "allocations": [
+      {
+        "allocation_usd": 65,
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_810"
+        }
+      },
+      {
+        "scope": {
+          "scope_id": "scope_811"
+        },
+        "allocation_usd": 35,
+        "ad_variant_id": "ad_55"
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_810"
+        },
+        "spend_usd": 365.16,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.02,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 46,
+          "denominator": 256
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_810"
+        },
+        "spend_usd": 365.16,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 15.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 135
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_811"
+        },
+        "spend_usd": 388.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 24.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 51,
+          "denominator": 288
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Ad_54 in scope_810 has a lower cost_per_outcome ($7.02) compared to ad_55 ($13.04) and meets the no-show guardrail (17.97% <= 20%).",
+        "source_id": "case_266"
+      },
+      {
+        "detail": "Ad_55 in scope_811 meets the no-show guardrail (17.71% <= 20%) and is the only eligible variant for that scope.",
+        "source_id": "case_266"
+      }
+    ],
+    "rationale": "Ad_54 is the most efficient creative in the Northeast (scope_810) with a cost_per_outcome of $7.02, so it is funded to its $65 cap. Ad_55 is funded in the West Coast (scope_811) at its $35 cap as it is the only eligible variant for that region and meets the no-show guardrail. The remaining $30 is left unallocated as no other eligible placements remain within the defined caps."
+  }
+}

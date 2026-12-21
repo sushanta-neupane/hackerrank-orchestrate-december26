@@ -1,0 +1,171 @@
+{
+  "case_id": "case_383",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20799.81,
+  "opened_source_ids": [
+    "ad-limit_558",
+    "ad-limit_559",
+    "ad_85",
+    "ad_86",
+    "campaign_19",
+    "case_383",
+    "delivery_2422",
+    "delivery_2423",
+    "outcome-report_5080",
+    "outcome-report_5082",
+    "scope_1417",
+    "scope_1418",
+    "secondary-report_2433",
+    "secondary-report_2434"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4739,
+    "completion_tokens": 577,
+    "total_tokens": 5316,
+    "estimated_cost_usd": 0.000705,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_383",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1417"
+        },
+        "allocation_usd": 70,
+        "ad_variant_id": "ad_85"
+      },
+      {
+        "allocation_usd": 50,
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1418"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1417"
+        },
+        "spend_usd": 456.88,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 1004
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1418"
+        },
+        "spend_usd": 456.88,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 616
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "case_383",
+        "proposed_change": "Explicitly state PIN-code eligibility in the headline to filter mismatched clicks.",
+        "reason": "The draft creative question suggests that clarifying PIN-code eligibility may reduce mismatched clicks, potentially improving the cost_per_outcome.",
+        "reference": "Draft creative question: 'would stating PIN-code eligibility reduce mismatched clicks?'",
+        "ad_variant_id": "ad_85",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "ad_85",
+          "ad_86"
+        ],
+        "held_fixed": [
+          "campaign_id",
+          "objective"
+        ],
+        "finding": "Proposed test to determine if explicit PIN-code eligibility messaging reduces mismatched clicks and improves cost_per_outcome.",
+        "varied": [
+          "ad_copy"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_558",
+        "detail": "Ad limit $70 for ad_85 in scope_1417."
+      },
+      {
+        "source_id": "ad-limit_559",
+        "detail": "Ad limit $50 for ad_86 in scope_1418."
+      },
+      {
+        "source_id": "case_383",
+        "detail": "Objective cost_per_outcome on first_paid_delivered_eligible_app_order; budget $120, cutoff 2026-11-17, guardrail first_order_delivery_failure_rate <= 10%."
+      }
+    ],
+    "rationale": "The remaining $120 budget is fully allocated to ad_85 ($70) and ad_86 ($50) based on their respective signed spend clearances and performance metrics, both of which currently meet the first_order_delivery_failure_rate guardrail. No budget remains for next week as the current allocation exhausts the $120 cap. A proposed A/B test comparing ad copy with explicit PIN-code eligibility is recommended to address the hypothesis that this will reduce mismatched clicks and improve efficiency."
+  }
+}

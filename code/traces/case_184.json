@@ -1,0 +1,168 @@
+{
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 15207.93,
+  "opened_source_ids": [
+    "ab-test_184",
+    "ad_169",
+    "ad_75",
+    "ad_76",
+    "arm_01",
+    "arm_02",
+    "campaign_17",
+    "case_184",
+    "delivery_628",
+    "delivery_629",
+    "outcome-report_1312",
+    "outcome-report_1314",
+    "scope_196",
+    "scope_197",
+    "secondary-report_721",
+    "secondary-report_722"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.2
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4950,
+    "completion_tokens": 561,
+    "total_tokens": 5511,
+    "estimated_cost_usd": 0.000719,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_184",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.36,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 105,
+          "denominator": 605
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Maintain the direct instruction to book a test drive and the 'See Details' CTA.",
+        "ad_variant_id": "ad_169",
+        "reference": "ab-test_184",
+        "reason": "This combination significantly improved the cost_per_outcome for attended test drives in the A/B test.",
+        "element": "caption opening line and CTA",
+        "source_id": "ab-test_184"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_184",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "varied": [
+          "opening line of caption",
+          "CTA button text"
+        ],
+        "finding": "The treatment (ad_169) outperformed the control (ad_75) by adding a direct call-to-action to book a test drive and updating the CTA to 'See Details', resulting in a lower cost_per_outcome.",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "A/B test comparing ad_75 and ad_169 showing improved performance with the new caption and CTA.",
+        "source_id": "ab-test_184"
+      },
+      {
+        "source_id": "case_184",
+        "detail": "ad_169 achieved a cost_per_outcome of 4.71 USD, well within the performance requirements."
+      }
+    ],
+    "rationale": "Ad_169 is the clear winner based on the A/B test results, demonstrating a superior cost_per_outcome while maintaining a dealer_no_show_rate of 17.36%, which is within the 18% guardrail. The improvement is attributed to the direct call-to-action in the caption and the 'See Details' CTA, which can be repeated in other regions like the West Midlands to drive similar performance. The full $155 budget is allocated to this high-performing variant in the eligible Greater London scope."
+  }
+}

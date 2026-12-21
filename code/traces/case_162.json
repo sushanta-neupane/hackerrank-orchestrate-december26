@@ -1,0 +1,164 @@
+{
+  "case_id": "case_162",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 15868.64,
+  "opened_source_ids": [
+    "ad-limit_686",
+    "ad-limit_689",
+    "ad_169",
+    "ad_75",
+    "ad_76",
+    "campaign_17",
+    "case_162",
+    "delivery_2051",
+    "delivery_2052",
+    "outcome-report_4310",
+    "outcome-report_4312",
+    "scope_1146",
+    "scope_1147",
+    "secondary-report_2107",
+    "secondary-report_2108"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    },
+    {
+      "iteration": 3,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_75"
+      },
+      "latency_ms": 1.34
+    },
+    {
+      "iteration": 4,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_76"
+      },
+      "latency_ms": 0.89
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 5,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 14592,
+    "completion_tokens": 532,
+    "total_tokens": 15124,
+    "estimated_cost_usd": 0.001673,
+    "calls": 5,
+    "retries": 4
+  },
+  "final_output": {
+    "case_id": "case_162",
+    "allocations": [
+      {
+        "allocation_usd": 155,
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "ad_variant_id": "ad_75"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "spend_usd": 455.64,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "spend_usd": 455.64,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 273
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_75",
+        "reference": "Ad limit ad-limit_686 / ad_75 copy",
+        "proposed_change": "Retain the caption asking how the exact electric trim fits a route and the Learn More CTA button as required by the consideration page sign-off.",
+        "reason": "Ad limit and campaign guidelines specify that the consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route.",
+        "element": "caption & cta",
+        "source_id": "ad-limit_686"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_162",
+        "detail": "Eligible Greater London scope scope_1146 with ad_75 meeting secondary guardrail dealer_no_show_rate 14% <= 18%."
+      },
+      {
+        "detail": "Ad limit max spend $155 for ad_75 in scope_1146.",
+        "source_id": "ad-limit_686"
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "Ad_75 features the correct Learn More CTA and caption asking how the electric trim fits a route, unlike ad_76 which uses Book Now."
+      }
+    ],
+    "rationale": "Ad_75 is selected for Greater London (scope_1146) because it satisfies the secondary guardrail (dealer_no_show_rate of 14.0% <= 18%) and complies with the consideration page requirement to use the 'Learn More' CTA button and caption asking how the exact electric trim fits a route. Ad_76 uses 'Book Now' which is restricted for direct dealer-calendar bookings rather than this consideration placement. The allocation is capped at $155 per ad limit, leaving $0 unallocated."
+  }
+}

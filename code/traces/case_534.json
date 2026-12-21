@@ -1,0 +1,157 @@
+{
+  "case_id": "case_534",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20423.52,
+  "opened_source_ids": [
+    "ad_131",
+    "ad_132",
+    "campaign_28",
+    "case_534",
+    "delivery_2305",
+    "delivery_2306",
+    "outcome-report_4842",
+    "outcome-report_4844",
+    "scope_1330",
+    "scope_1331",
+    "scope_1332",
+    "secondary-report_2323",
+    "secondary-report_2324"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.19
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4752,
+    "completion_tokens": 2354,
+    "total_tokens": 7106,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_534",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1331"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1331"
+        },
+        "spend_usd": 678.9,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 240
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1331"
+        },
+        "spend_usd": 678.9,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 260
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_534",
+        "detail": "Objective cost_per_outcome on verified_first_sandbox_campaign_published; budget $120, cutoff 2026-08-29, guardrail first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1331",
+        "detail": "Only eligible scope (eligible=1) in Texas, facebook_feed; max_spend_usd=$120."
+      },
+      {
+        "source_id": "outcome-report_4842",
+        "detail": "ad_131 in scope_1331: 90 qualifying outcomes, cost_per_outcome $7.54 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2323",
+        "detail": "ad_131 first_sandbox_publish_failure_rate = 20/240 = 8.33% (confirmed, meets <=10% guardrail)."
+      },
+      {
+        "source_id": "delivery_2305",
+        "detail": "ad_131 ran in scope_1331 on 2026-08-18, spent $678.9."
+      },
+      {
+        "source_id": "outcome-report_4844",
+        "detail": "ad_132 in scope_1331: 70 qualifying outcomes, cost_per_outcome $9.70 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2324",
+        "detail": "ad_132 first_sandbox_publish_failure_rate = 20/260 = 7.69% (confirmed, meets <=10% guardrail)."
+      },
+      {
+        "source_id": "delivery_2306",
+        "detail": "ad_132 ran in scope_1331 on 2026-08-18, spent $678.9."
+      }
+    ],
+    "rationale": "The full $120 is allocated to ad_131 in scope_1331 because it achieves the lowest confirmed cost_per_outcome ($7.54 vs $9.70 for ad_132) while both variants pass the first_sandbox_publish_failure_rate guardrail (8.33% and 7.69%, both ≤10%). Only scope_1331 is eligible (eligible=1); scopes 1330 and 1332 have zero eligible organizations and cannot receive spend. The referenced past report (delivery_2308) is not present in the cutoff-filtered evidence, so it cannot serve as a usable benchmark; all decisions rest on the confirmed delivery_2305/delivery_2306 metrics available at the 2026-08-29 cutoff."
+  }
+}

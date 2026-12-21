@@ -1,0 +1,163 @@
+{
+  "case_id": "case_596",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 5772.12,
+  "opened_source_ids": [
+    "ab-test_596",
+    "ad_156",
+    "ad_41",
+    "ad_42",
+    "arm_01",
+    "arm_02",
+    "campaign_09",
+    "case_596",
+    "delivery_577",
+    "delivery_578",
+    "outcome-report_1210",
+    "outcome-report_1212",
+    "scope_162",
+    "scope_163",
+    "scope_164",
+    "secondary-report_668",
+    "secondary-report_669"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.11
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7505,
+    "completion_tokens": 618,
+    "total_tokens": 8123,
+    "estimated_cost_usd": 0.000998,
+    "calls": 3,
+    "retries": 1
+  },
+  "final_output": {
+    "case_id": "case_596",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "allocation_usd": 160,
+        "scope": {
+          "scope_id": "scope_162"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 552
+        }
+      },
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": 349.44,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 600
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "case_596",
+        "reference": "ad_41 copy and A/B test ab-test_596",
+        "proposed_change": "Maintain the incumbent first sentence structure from ad_41 rather than adding the introductory caption hook tested in ad_156.",
+        "reason": "ad_41 delivered superior cost_per_outcome efficiency ($7.28) compared to ad_156 ($8.74) while meeting the secondary guardrail.",
+        "ad_variant_id": "ad_41",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "ad_41 (arm_01 control) achieved a superior cost per outcome ($7.28 vs $8.74 for ad_156) while maintaining a compliant return rate of 8.7% (<= 10%), making it the winning variant for California bookings.",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "status": "analyzed",
+        "comparison_id": "ab-test_596",
+        "varied": [
+          "The incumbent retains the original first sentence.",
+          "The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_596",
+        "detail": "ad_41 achieved cost_per_outcome of $7.28 with a return rate of 8.7% in scope_162."
+      },
+      {
+        "source_id": "case_596",
+        "detail": "ad_156 achieved cost_per_outcome of $8.74 with a return rate of 8.0% in scope_162."
+      }
+    ],
+    "rationale": "Ad_41 is funded for the remaining California budget ($160) because it delivered a superior cost per outcome ($7.28) compared to ad_156 ($8.74) while safely satisfying the return rate guardrail (8.7% <= 10%). Ad_156's added caption intro introduced higher acquisition costs without a proportional return rate benefit, so spend is concentrated entirely on ad_41. Unallocated budget is set to $0."
+  }
+}

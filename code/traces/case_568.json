@@ -1,0 +1,160 @@
+{
+  "case_id": "case_568",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 18664.32,
+  "opened_source_ids": [
+    "ad-limit_122",
+    "ad_09",
+    "ad_11",
+    "campaign_02",
+    "case_568",
+    "delivery_1270",
+    "delivery_1271",
+    "outcome-report_2667",
+    "outcome-report_2669",
+    "scope_627",
+    "secondary-report_1339",
+    "secondary-report_1340"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.21
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4817,
+    "completion_tokens": 1726,
+    "total_tokens": 6543,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_568",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_627"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_627"
+        },
+        "spend_usd": 95.06,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 21,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 135
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_627"
+        },
+        "spend_usd": 95.06,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 12,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 113
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_568",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit; budget $125, cutoff 2026-12-16, guardrail late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_627",
+        "detail": "Eligible placement in Twin Cities, instagram_feed, Target Circle members who saved an Apple item for later. Spend cap $125."
+      },
+      {
+        "source_id": "outcome-report_2669",
+        "detail": "Qualifying outcome report for ad_09 in scope_627: 21 confirmed net fulfilled featured Apple units."
+      },
+      {
+        "source_id": "secondary-report_1339",
+        "detail": "ad_09 late_gift_fulfillment_rate = 4/135 = 2.96%, meets <= 6% guardrail."
+      },
+      {
+        "source_id": "outcome-report_2667",
+        "detail": "Qualifying outcome report for ad_11 in scope_627: 12 confirmed net fulfilled featured Apple units."
+      },
+      {
+        "source_id": "secondary-report_1340",
+        "detail": "ad_11 late_gift_fulfillment_rate = 4/113 = 3.54%, meets <= 6% guardrail."
+      },
+      {
+        "source_id": "ad-limit_122",
+        "detail": "Ad limit $62 for ad_11 in scope_627: Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1270",
+        "detail": "ad_09 ran in scope_627 on 2026-12-05 and spent $95.06."
+      },
+      {
+        "source_id": "delivery_1271",
+        "detail": "ad_11 ran in scope_627 on 2026-12-05 and spent $95.06."
+      }
+    ],
+    "rationale": "Fund the full $125 to ad_09 (Apple Watch Series 12) in scope_627 because it leads on both the primary metric (21 confirmed net fulfilled featured Apple units vs. ad_11's 12) and the secondary guardrail (2.96% vs. 3.54% late gift fulfillment rate), and it has no ad-limit cap. ad_11, while proven (12 ≥ 10 outcomes) and guardrail-compliant, is capped at $62 by ad-limit_122 and underperforms ad_09 on both metrics, so it receives no incremental allocation. No creative changes or A/B tests are warranted given the absence of controlled experiments or video segment data in this case."
+  }
+}

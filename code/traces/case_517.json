@@ -1,0 +1,157 @@
+{
+  "case_id": "case_517",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-17",
+  "provider": "gemini",
+  "model": "gemini-4-hydrogen",
+  "elapsed_ms": 28743.15,
+  "opened_source_ids": [
+    "ad_33",
+    "ad_34",
+    "campaign_07",
+    "case_517",
+    "delivery_2301",
+    "delivery_2302",
+    "outcome-report_4833",
+    "outcome-report_4835",
+    "scope_1327",
+    "scope_1328",
+    "scope_1329",
+    "secondary-report_2320",
+    "secondary-report_2321"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.08
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4598,
+    "completion_tokens": 653,
+    "total_tokens": 5650,
+    "estimated_cost_usd": 0.001081,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_517",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1328"
+        },
+        "allocation_usd": 150,
+        "ad_variant_id": "ad_33"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1328"
+        },
+        "spend_usd": 658.62,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 297
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1328"
+        },
+        "spend_usd": 658.62,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 396
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order; budget $150, cutoff 2026-05-17, guardrail eligible_case_return_rate <= 10%.",
+        "source_id": "case_517"
+      },
+      {
+        "detail": "Eligible placement in Mumbai (facebook_feed). Spend cap $150.",
+        "source_id": "scope_1328"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_33 in scope_1328: count=180.",
+        "source_id": "outcome-report_4833"
+      },
+      {
+        "source_id": "secondary-report_2320",
+        "detail": "eligible_case_return_rate for ad_33 was 18 of 297 (6.06%) over 7 days."
+      },
+      {
+        "detail": "ad_33 ran in scope_1328 on 2026-05-06 and spent $658.62.",
+        "source_id": "delivery_2301"
+      },
+      {
+        "source_id": "outcome-report_4835",
+        "detail": "Qualifying outcome report for ad_34 in scope_1328: count=144."
+      },
+      {
+        "detail": "eligible_case_return_rate for ad_34 was 27 of 396 (6.82%) over 7 days.",
+        "source_id": "secondary-report_2321"
+      },
+      {
+        "detail": "ad_34 ran in scope_1328 on 2026-05-06 and spent $658.62.",
+        "source_id": "delivery_2302"
+      }
+    ],
+    "rationale": "Allocate the full $150 budget to ad_33 in the only eligible placement, scope_1328 (Mumbai, facebook_feed, cap $150), leaving $0 unallocated. At the 2026-05-17 cutoff, ad_33 achieves a lower cost_per_outcome of $3.66 (180 retained eligible orders on $658.62 spend) compared to ad_34 at $4.57 (144 orders on $658.62 spend), while both satisfy the eligible_case_return_rate <= 10% guardrail (6.06% vs 6.82%)."
+  }
+}

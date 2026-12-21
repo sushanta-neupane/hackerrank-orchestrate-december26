@@ -1,0 +1,145 @@
+{
+  "case_id": "case_283",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 8200.13,
+  "opened_source_ids": [
+    "ad_41",
+    "ad_42",
+    "campaign_09",
+    "case_283",
+    "delivery_2140",
+    "delivery_2141",
+    "outcome-report_4494",
+    "outcome-report_4496",
+    "scope_1210",
+    "scope_1211",
+    "secondary-report_2185",
+    "secondary-report_2186"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "case_id": "case_283"
+      },
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_09"
+      },
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4261,
+    "completion_tokens": 450,
+    "total_tokens": 4711,
+    "estimated_cost_usd": 0.000606,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_283",
+    "allocations": [
+      {
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1210"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1210"
+        },
+        "spend_usd": 1349.4,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 507
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1210"
+        },
+        "spend_usd": 1349.4,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 567
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad_copy",
+        "reference": "The campaign brief emphasizes making the switch feel easier; social proof directly addresses the 'easier' aspect.",
+        "proposed_change": "Add a specific engagement target: 'Join the 10,000+ switchers who kept their chats and photos.'",
+        "source_id": "campaign_09",
+        "ad_variant_id": "ad_41",
+        "reason": "Leveraging social proof to increase conversion intent for Fold8 switchers."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4494",
+        "detail": "ad_41 has a lower cost_per_outcome ($6.92) compared to ad_42 ($9.44) and meets the return rate guardrail (7.69% <= 10%)."
+      },
+      {
+        "source_id": "campaign_09",
+        "detail": "Campaign brief confirms the objective is to increase retained Fold8 switcher orders."
+      }
+    ],
+    "rationale": "Ad_41 is the clear performer with a cost_per_outcome of $6.92 and a return rate of 7.69%, well within the 10% guardrail. Ad_42 is excluded due to its higher cost_per_outcome of $9.44. The $160 budget is allocated entirely to ad_41 to maximize retained orders in scope_1210. Google Pixel engagement targets are not applicable here as the campaign is specific to Samsung Galaxy Z Fold8 switchers."
+  }
+}

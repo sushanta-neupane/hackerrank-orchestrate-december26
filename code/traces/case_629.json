@@ -1,0 +1,162 @@
+{
+  "case_id": "case_629",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-23",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19584.62,
+  "opened_source_ids": [
+    "ad-limit_484",
+    "ad-limit_486",
+    "ad_75",
+    "ad_76",
+    "campaign_17",
+    "case_629",
+    "delivery_1955",
+    "delivery_1956",
+    "outcome-report_4109",
+    "outcome-report_4111",
+    "scope_1077",
+    "scope_1078",
+    "secondary-report_2024",
+    "secondary-report_2025"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4973,
+    "completion_tokens": 1590,
+    "total_tokens": 6563,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_629",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1078"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1077"
+        },
+        "spend_usd": 290.96,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 384
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1078"
+        },
+        "spend_usd": 290.96,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 292
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_629",
+        "detail": "Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, guardrail dealer_no_show_rate <= 18%, cutoff 2026-04-23."
+      },
+      {
+        "source_id": "ad-limit_484",
+        "detail": "ad_75 in scope_1077 capped at $0: Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "ad-limit_486",
+        "detail": "ad_76 in scope_1078 capped at $77: Approved local backup capacity."
+      },
+      {
+        "source_id": "scope_1077",
+        "detail": "Eligible placement in Greater London, max spend $120."
+      },
+      {
+        "source_id": "scope_1078",
+        "detail": "Eligible placement in West Midlands, max spend $130."
+      },
+      {
+        "source_id": "outcome-report_4109",
+        "detail": "ad_75 in scope_1077: 88 qualifying outcomes, cost_per_outcome $3.31 confirmed."
+      },
+      {
+        "source_id": "outcome-report_4111",
+        "detail": "ad_76 in scope_1078: 64 qualifying outcomes, cost_per_outcome $4.55 confirmed."
+      },
+      {
+        "source_id": "secondary-report_2024",
+        "detail": "ad_75 dealer_no_show_rate 15.62% (60/384), meets <= 18% guardrail."
+      },
+      {
+        "source_id": "secondary-report_2025",
+        "detail": "ad_76 dealer_no_show_rate 15.07% (44/292), meets <= 18% guardrail."
+      }
+    ],
+    "rationale": "ad_76 in scope_1078 (West Midlands) is the only placement that can receive spend: it has a confirmed cost_per_outcome of $4.55, meets the dealer_no_show_rate guardrail at 15.07%, and is capped at $77 by ad-limit_486 (approved local backup capacity). ad_75 in scope_1077 (Greater London) is hard-capped at $0 by ad-limit_484 because local dealer appointment availability cannot be transferred, so no spend is allocated there. The remaining $78 of the $155 budget is unallocated since no other eligible placements exist within the ad-limit and scope constraints."
+  }
+}

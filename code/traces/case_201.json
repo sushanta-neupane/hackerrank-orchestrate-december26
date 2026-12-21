@@ -1,0 +1,181 @@
+{
+  "case_id": "case_201",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20265.98,
+  "opened_source_ids": [
+    "ad-limit_208",
+    "ad-limit_209",
+    "ad_41",
+    "ad_42",
+    "campaign_09",
+    "case_201",
+    "delivery_1476",
+    "delivery_1477",
+    "delivery_1478",
+    "outcome-report_3105",
+    "outcome-report_3107",
+    "outcome-report_3109",
+    "scope_760",
+    "scope_761",
+    "secondary-report_1545",
+    "secondary-report_1546",
+    "secondary-report_1547"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "campaign_id": "campaign_09"
+      },
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_09"
+      },
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4832,
+    "completion_tokens": 456,
+    "total_tokens": 5288,
+    "estimated_cost_usd": 0.000666,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_201",
+    "allocations": [
+      {
+        "allocation_usd": 80,
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "ad_variant_id": "ad_41"
+      },
+      {
+        "allocation_usd": 35,
+        "scope": {
+          "scope_id": "scope_761"
+        },
+        "ad_variant_id": "ad_42"
+      }
+    ],
+    "unallocated_budget_usd": 45.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "spend_usd": 1242.56,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 1190
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "spend_usd": 1242.56,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 1024
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_761"
+        },
+        "spend_usd": 1320.16,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 16.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 75,
+          "denominator": 1035
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Ad_41 in scope_760 has the lowest cost_per_outcome ($5.55) and meets the return rate guardrail (7.06% <= 10%).",
+        "source_id": "outcome-report_3105"
+      },
+      {
+        "source_id": "outcome-report_3109",
+        "detail": "Ad_42 in scope_761 has a cost_per_outcome of $16.50 and meets the return rate guardrail (7.25% <= 10%)."
+      },
+      {
+        "detail": "Ad limit for ad_41 in scope_760 is $80.",
+        "source_id": "ad-limit_208"
+      },
+      {
+        "detail": "Ad limit for ad_42 in scope_761 is $35.",
+        "source_id": "ad-limit_209"
+      }
+    ],
+    "rationale": "Ad_41 is the most efficient creative for the primary objective in scope_760 and is funded to its $80 limit. Ad_42 is funded in scope_761 up to its $35 limit to maintain presence in the Texas market, as it meets the return rate guardrail. The remaining $45 of the $160 budget is left unallocated due to the specific ad-level spend caps in the eligible scopes."
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "case_id": "case_435",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 23505.03,
+  "opened_source_ids": [
+    "ab-test_435",
+    "ad-limit_945",
+    "ad-limit_946",
+    "ad_220",
+    "ad_221",
+    "ad_83",
+    "arm_01",
+    "arm_02",
+    "campaign_18",
+    "case_435",
+    "delivery_2249",
+    "delivery_2250",
+    "outcome-report_5276",
+    "outcome-report_5277",
+    "scope_1289",
+    "scope_1290",
+    "secondary-report_2275",
+    "secondary-report_2276",
+    "video-segment_621",
+    "video-segment_622",
+    "video-segment_623",
+    "video-segment_624",
+    "video-segment_625",
+    "video-segment_626"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "case_id": "case_435"
+      },
+      "latency_ms": 0.12
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_18"
+      },
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5935,
+    "completion_tokens": 713,
+    "total_tokens": 6648,
+    "estimated_cost_usd": 0.000879,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_435",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_220",
+        "allocation_usd": 160,
+        "scope": {
+          "scope_id": "scope_1289"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_221",
+        "scope": {
+          "scope_id": "scope_1289"
+        },
+        "spend_usd": 664.08,
+        "qualifying_outcomes": 82,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 376
+        }
+      },
+      {
+        "ad_variant_id": "ad_220",
+        "scope": {
+          "scope_id": "scope_1289"
+        },
+        "spend_usd": 664.08,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Test a high-contrast button color against the current standard to optimize click-through rate.",
+        "reason": "The current creative is performing well, but CTA optimization is a logical next step to further improve conversion efficiency.",
+        "ad_variant_id": "ad_220",
+        "reference": "ad_220 media_path: media/amazon/grocery-fiber-staples-1651592216504856.mp4",
+        "source_id": "ad_220",
+        "element": "CTA_button_color"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "finding": "ad_220 outperformed ad_221 with a lower cost_per_outcome ($6.04 vs $8.10) while maintaining a substitution_rate within the 10% guardrail.",
+        "arms": [
+          "ad_220",
+          "ad_221"
+        ],
+        "comparison_id": "ab-test_435",
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "varied": [
+          "creative_presentation"
+        ]
+      },
+      {
+        "varied": [
+          "CTA_button_color"
+        ],
+        "finding": "Proposed A/B test to evaluate the impact of the CTA button color on the rollout-ready ad_220.",
+        "arms": [
+          "ad_220_original",
+          "ad_220_test"
+        ],
+        "status": "proposed",
+        "comparison_id": null,
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA_text",
+          "creative_footage"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_220 achieved a cost_per_outcome of $6.04, which is superior to ad_221 ($8.10). Both met the substitution_rate guardrail.",
+        "source_id": "outcome-report_5277"
+      },
+      {
+        "source_id": "ad-limit_946",
+        "detail": "ad_220 is the approved creative for the pantry-restock placement in Atlanta."
+      }
+    ],
+    "rationale": "Ad_220 is selected for the $160 allocation because it demonstrated a lower cost_per_outcome ($6.04) compared to ad_221 ($8.10) while remaining well within the 10% substitution_rate guardrail. The trial measured the performance of two creative presentations, and ad_220's kitchen-counter sequence proved more effective. A follow-up A/B test is proposed to optimize the CTA button color on this winning creative."
+  }
+}

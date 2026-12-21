@@ -1,0 +1,146 @@
+{
+  "case_id": "case_576",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-08",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19626.91,
+  "opened_source_ids": [
+    "ad-limit_453",
+    "ad-limit_455",
+    "ad_58",
+    "ad_61",
+    "campaign_13",
+    "case_576",
+    "delivery_1880",
+    "delivery_1881",
+    "outcome-report_3953",
+    "outcome-report_3955",
+    "scope_1031",
+    "scope_1032",
+    "secondary-report_1949",
+    "secondary-report_1950"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4886,
+    "completion_tokens": 1264,
+    "total_tokens": 6150,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_576",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1032"
+        },
+        "allocation_usd": 67
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1031"
+        },
+        "spend_usd": 465.85,
+        "qualifying_outcomes": 95,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 400
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1032"
+        },
+        "spend_usd": 465.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.21,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 380
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_453",
+        "detail": "Ad limit $0 for ad_58 in scope_1031: Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "ad-limit_455",
+        "detail": "Ad limit $67 for ad_61 in scope_1032: Approved local backup capacity."
+      },
+      {
+        "source_id": "outcome-report_3955",
+        "detail": "Qualifying outcome report for ad_61 in scope_1032: count=65, cost_per_outcome $7.17 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1950",
+        "detail": "two_channel_publication_failure_rate was 35 of 380 (9.21%) over 3 days — meets <=12% guardrail."
+      },
+      {
+        "source_id": "case_576",
+        "detail": "Objective cost_per_outcome on first_confirmed_two_channel_cross_post; budget $135, cutoff 2026-04-08, guardrail two_channel_publication_failure_rate <= 12%."
+      }
+    ],
+    "rationale": "Only ad_61 in scope_1032 is fundable: it has a confirmed cost_per_outcome of $7.17 and a 9.21% two-channel publication failure rate (within the 12% guardrail), but its ad-limit_455 caps spend at $67. ad_58 in scope_1031, despite a superior $4.90 cost_per_outcome, is blocked by ad-limit_453 ($0 cap) and cannot receive any allocation. The remaining $68 of the $135 budget is unallocated because no other eligible placement has available capacity before the 2026-04-11 decision deadline."
+  }
+}

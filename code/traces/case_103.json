@@ -1,0 +1,186 @@
+{
+  "case_id": "case_103",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 50511.88,
+  "opened_source_ids": [
+    "ad-limit_644",
+    "ad-limit_647",
+    "ad_161",
+    "ad_54",
+    "ad_55",
+    "campaign_12",
+    "case_103",
+    "delivery_2008",
+    "delivery_2009",
+    "outcome-report_4219",
+    "outcome-report_4221",
+    "scope_1115",
+    "scope_1116",
+    "secondary-report_2071",
+    "secondary-report_2072"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_55"
+      },
+      "latency_ms": 1.18
+    },
+    {
+      "iteration": 4,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_54"
+      },
+      "latency_ms": 1.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "ad_limit (scope_1115, ad_55) over cap: 130 > 108.0",
+        "budget mismatch: alloc(130.0) + unalloc(22.0) != budget(130.0)",
+        "allocations mismatch: got [{'allocation_usd': 130, 'ad_variant_id': 'ad_55', 'scope': {'scope_id': 'scope_1115'}}], expected canonical [{'ad_variant_id': 'ad_54', 'scope': {'scope_id': 'scope_1115'}, 'allocation_usd': 130}]",
+        "unallocated_budget_usd mismatch: got 22, expected 0.0"
+      ]
+    },
+    {
+      "iteration": 5,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 16224,
+    "completion_tokens": 984,
+    "total_tokens": 17208,
+    "estimated_cost_usd": 0.002016,
+    "calls": 5,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_103",
+    "allocations": [
+      {
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1115"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "spend_usd": 315.6,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 62
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "spend_usd": 315.6,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 16.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 106
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "cta",
+        "source_id": "ad-limit_647",
+        "proposed_change": "Change CTA from Learn More to Request a demo to meet the reserved destination requirement.",
+        "reference": "ad-limit_647",
+        "reason": "Ad limit ad-limit_647 states that the reserved destination requires Request a demo."
+      },
+      {
+        "reference": "ad-limit_647",
+        "source_id": "ad-limit_647",
+        "ad_variant_id": "ad_54",
+        "proposed_change": "Update artwork to explicitly use provider and model as the dimensions for tracing AI spend.",
+        "element": "artwork",
+        "reason": "Ad limit ad-limit_647 mandates that the artwork must explicitly use provider and model as the dimensions for tracing AI spend."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1115",
+        "detail": "Eligible placement in Northeast (scope_1115) with ad_54 capped at $130."
+      },
+      {
+        "detail": "Ad limit ad-limit_647 specifies: Cross-check this unit against the same placement sign-off. Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.",
+        "source_id": "ad-limit_647"
+      },
+      {
+        "detail": "Secondary guardrail qualified_demo_no_show_rate <= 20% met by ad_54 (17.74%).",
+        "source_id": "secondary-report_2071"
+      },
+      {
+        "source_id": "outcome-report_4219",
+        "detail": "Qualifying outcome report for ad_54 in scope_1115 shows 24 qualifying outcomes."
+      }
+    ],
+    "rationale": "Ad_54 is eligible for the Northeast Ramp follow-up slot (scope_1115) with a $130 budget cap and a compliant qualified_demo_no_show_rate of 17.74% (passing the <= 20% guardrail). To meet the ad limit and placement sign-off requirements, its artwork must explicitly use provider and model as the dimensions for tracing AI spend, and its CTA must be updated from 'Learn More' to 'Request a demo'."
+  }
+}

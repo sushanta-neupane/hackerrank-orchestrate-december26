@@ -1,0 +1,166 @@
+{
+  "case_id": "case_518",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "provider": "gemini",
+  "model": "gemini-4-hydrogen",
+  "elapsed_ms": 23514.65,
+  "opened_source_ids": [
+    "ad-limit_764",
+    "ad-limit_766",
+    "ad_127",
+    "ad_128",
+    "campaign_27",
+    "case_518",
+    "delivery_1218",
+    "delivery_1219",
+    "outcome-report_2550",
+    "outcome-report_2551",
+    "scope_594",
+    "scope_595",
+    "secondary-report_1287",
+    "secondary-report_1288"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.08
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4878,
+    "completion_tokens": 740,
+    "total_tokens": 5875,
+    "estimated_cost_usd": 0.001176,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_518",
+    "allocations": [
+      {
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_594"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_594"
+        },
+        "spend_usd": 630.14,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "net_value",
+          "value": 70.95,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 572
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_594"
+        },
+        "spend_usd": 630.14,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "net_value",
+          "value": 50.6,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 469
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_518",
+        "detail": "Objective net_value on retained_order_with_featured_creme_bar; budget $160, cutoff 2026-05-07, guardrail featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_594",
+        "detail": "Eligible placement in Northeast. Spend cap $160."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_127 in scope_594: count=126.",
+        "source_id": "outcome-report_2551"
+      },
+      {
+        "source_id": "secondary-report_1287",
+        "detail": "featured_bar_substitution_rate was 44 of 572 over 3 days (7.69% <= 10%)."
+      },
+      {
+        "source_id": "ad-limit_764",
+        "detail": "Ad limit $160 for ad_127 in scope_594 with signed contribution $8.15 per qualifying order before per-order incentive."
+      },
+      {
+        "detail": "ad_127 ran in scope_594 on 2026-04-26 and spent $630.14.",
+        "source_id": "delivery_1218"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_128 in scope_594: count=154.",
+        "source_id": "outcome-report_2550"
+      },
+      {
+        "source_id": "secondary-report_1288",
+        "detail": "featured_bar_substitution_rate was 35 of 469 over 3 days (7.46% <= 10%)."
+      },
+      {
+        "source_id": "ad-limit_766",
+        "detail": "Ad limit $160 for ad_128 in scope_594 with signed contribution $6.10 per qualifying order before per-order incentive."
+      },
+      {
+        "source_id": "delivery_1219",
+        "detail": "ad_128 ran in scope_594 on 2026-04-26 and spent $630.14."
+      }
+    ],
+    "rationale": "Fund ad_127 in scope_594 ($160) because it delivers the higher projected net value ($70.95 vs. $50.60 for ad_128) while meeting the featured_bar_substitution_rate <= 10% guardrail (7.69%, 44/572). Although ad_128 also passes the substitution guardrail (7.46%, 35/469), the reservations are full-budget alternatives and ad_127 yields greater net contribution; scope_595 (Toronto) is ineligible. Leave $0 unallocated."
+  }
+}

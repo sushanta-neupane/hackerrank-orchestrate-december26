@@ -1,0 +1,148 @@
+{
+  "case_id": "case_619",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19971.31,
+  "opened_source_ids": [
+    "ad-limit_127",
+    "ad_81",
+    "ad_82",
+    "campaign_18",
+    "case_619",
+    "delivery_1300",
+    "delivery_1301",
+    "outcome-report_2736",
+    "outcome-report_2737",
+    "scope_647",
+    "secondary-report_1369",
+    "secondary-report_1370"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.19
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4703,
+    "completion_tokens": 1531,
+    "total_tokens": 6234,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_619",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_647"
+        },
+        "allocation_usd": 80
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_647"
+        },
+        "spend_usd": 106.89,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 114
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_647"
+        },
+        "spend_usd": 106.89,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 7,
+          "denominator": 93
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_619",
+        "detail": "Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, guardrail substitution_rate <= 10%, cutoff 2026-07-01."
+      },
+      {
+        "source_id": "outcome-report_2736",
+        "detail": "ad_82 in scope_647: 12 confirmed qualifying outcomes, cost_per_outcome $8.91 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1370",
+        "detail": "ad_82 substitution_rate 7 of 93 = 7.53% (confirmed, meets <=10% limit)."
+      },
+      {
+        "source_id": "ad-limit_127",
+        "detail": "ad_82 in scope_647 capped at $80 max spend (approved ceiling for this delivery line)."
+      },
+      {
+        "source_id": "outcome-report_2737",
+        "detail": "ad_81 in scope_647: qualifying outcomes count=None (pending); cannot fund unproven option without >=10 confirmed outcomes."
+      },
+      {
+        "source_id": "delivery_1301",
+        "detail": "ad_82 ran in scope_647 on 2026-06-20, spent $106.89."
+      }
+    ],
+    "rationale": "We can commit $80 today to ad_82 in scope_647, which has 12 confirmed fulfilled first grocery orders (cost_per_outcome $8.91) and a confirmed substitution_rate of 7.53% (within the 10% guardrail). ad_82 is capped at $80 by ad-limit_127, so the remaining $80 stays unallocated. ad_81 cannot receive spend because its qualifying outcomes are still pending (null), failing the requirement of at least 10 confirmed outcomes before funding an unproven option. No A/B tests or video segment evidence exist to support creative changes."
+  }
+}

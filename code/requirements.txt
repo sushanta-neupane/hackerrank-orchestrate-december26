@@ -1,0 +1,3 @@
+# Zero mandatory third-party dependencies — pure Python 3.9+ standard library.
+# All SQLite, HTTP/REST LLM clients (Gemini & OpenAI-compatible), JSON/CSV validation,
+# JPEG header inspection, and evaluation reports run directly on Python 3.9+ stdlib.

@@ -1,0 +1,150 @@
+{
+  "case_id": "case_488",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-23",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "elapsed_ms": 26926.7,
+  "opened_source_ids": [
+    "ad-limit_383",
+    "ad-limit_385",
+    "ad_75",
+    "ad_76",
+    "campaign_17",
+    "case_488",
+    "delivery_1779",
+    "delivery_1780",
+    "outcome-report_3738",
+    "outcome-report_3740",
+    "scope_961",
+    "scope_962",
+    "secondary-report_1848",
+    "secondary-report_1849"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.2
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4447,
+    "completion_tokens": 495,
+    "total_tokens": 4942,
+    "estimated_cost_usd": 0.000964,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_488",
+    "allocations": [
+      {
+        "allocation_usd": 155,
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_961"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_961"
+        },
+        "spend_usd": 283.92,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 352
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_962"
+        },
+        "spend_usd": 283.92,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 292
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_488",
+        "detail": "Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive; budget $155, cutoff 2026-04-23, guardrail dealer_no_show_rate <= 18%."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_75 in scope_961: count=88.",
+        "source_id": "outcome-report_3738"
+      },
+      {
+        "detail": "dealer_no_show_rate was 55 of 352 over 3 days.",
+        "source_id": "secondary-report_1848"
+      },
+      {
+        "detail": "Ad limit $155 for ad_75 in scope_961: Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.",
+        "source_id": "ad-limit_383"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_76 in scope_962: count=64.",
+        "source_id": "outcome-report_3740"
+      },
+      {
+        "source_id": "secondary-report_1849",
+        "detail": "dealer_no_show_rate was 44 of 292 over 3 days."
+      }
+    ],
+    "rationale": "ad_75 in scope_961 achieves a lower cost per outcome ($3.23) than ad_76 ($4.44) while satisfying the dealer_no_show_rate guardrail (15.62% <= 18%). Budget is fully allocated to ad_75 up to its effective spend limit of $155, leaving $0 unallocated. No controlled A/B tests or creative changes are proposed."
+  }
+}

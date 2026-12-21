@@ -1,0 +1,156 @@
+{
+  "case_id": "case_521",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "provider": "gemini",
+  "model": "gemini-4-hydrogen",
+  "elapsed_ms": 25634.6,
+  "opened_source_ids": [
+    "ad_75",
+    "ad_76",
+    "campaign_17",
+    "case_521",
+    "delivery_1224",
+    "delivery_1225",
+    "outcome-report_2562",
+    "outcome-report_2564",
+    "scope_598",
+    "scope_599",
+    "secondary-report_1293",
+    "secondary-report_1294"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.12
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4282,
+    "completion_tokens": 622,
+    "total_tokens": 5233,
+    "estimated_cost_usd": 0.001016,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_521",
+    "allocations": [
+      {
+        "allocation_usd": 155,
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_598"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_598"
+        },
+        "spend_usd": 484.15,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 90,
+          "denominator": 500
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_598"
+        },
+        "spend_usd": 484.15,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 68,
+          "denominator": 425
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_521",
+        "detail": "Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive; budget $155, cutoff 2026-04-26, guardrail dealer_no_show_rate <= 18%."
+      },
+      {
+        "detail": "Eligible placement in Greater London. Spend cap $155.",
+        "source_id": "scope_598"
+      },
+      {
+        "source_id": "outcome-report_2562",
+        "detail": "Qualifying outcome report for ad_75 in scope_598: count=110."
+      },
+      {
+        "detail": "dealer_no_show_rate was 90 of 500 over 3 days (18%).",
+        "source_id": "secondary-report_1293"
+      },
+      {
+        "source_id": "delivery_1224",
+        "detail": "ad_75 ran in scope_598 on 2026-04-05 and spent $484.15."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_76 in scope_598: count=85.",
+        "source_id": "outcome-report_2564"
+      },
+      {
+        "detail": "dealer_no_show_rate was 68 of 425 over 3 days (16%).",
+        "source_id": "secondary-report_1294"
+      },
+      {
+        "detail": "ad_76 ran in scope_598 on 2026-04-05 and spent $484.15.",
+        "source_id": "delivery_1225"
+      }
+    ],
+    "rationale": "Allocate the full $155 to ad_75 in eligible scope_598 (Greater London, cap $155), leaving $0 unallocated. Both ad_75 and ad_76 pass the inclusive dealer_no_show_rate <= 18% guardrail (18% vs. 16%), and ad_75 wins on cost_per_outcome at $4.40 (110 qualifying outcomes on $484.15 spend) compared to ad_76 at $5.70 (85 qualifying outcomes on $484.15 spend). Scope scope_599 is ineligible."
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "case_id": "case_466",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 9045.73,
+  "opened_source_ids": [
+    "ad_09",
+    "ad_11",
+    "campaign_02",
+    "case_466",
+    "delivery_1169",
+    "delivery_1170",
+    "outcome-report_2443",
+    "outcome-report_2445",
+    "scope_562",
+    "scope_563",
+    "secondary-report_1238",
+    "secondary-report_1239"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.07
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6537,
+    "completion_tokens": 347,
+    "total_tokens": 6884,
+    "estimated_cost_usd": 0.000793,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_466",
+    "allocations": [
+      {
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "spend_usd": 809.28,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 198,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": false,
+          "numerator": 49,
+          "denominator": 700
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "spend_usd": 809.28,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 153,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 750
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_11 met secondary guardrail late_gift_fulfillment_rate 4% <= 6% (30/750).",
+        "source_id": "secondary-report_1239"
+      },
+      {
+        "source_id": "secondary-report_1238",
+        "detail": "ad_09 failed secondary guardrail late_gift_fulfillment_rate 7% > 6% (49/700)."
+      },
+      {
+        "source_id": "outcome-report_2445",
+        "detail": "ad_11 confirmed qualifying outcomes count=153 in scope_562."
+      },
+      {
+        "source_id": "scope_562",
+        "detail": "Eligible scope scope_562 in Twin Cities."
+      }
+    ],
+    "rationale": "Ad ad_11 is fully funded with $125 in scope_562 because it satisfies the secondary guardrail (late_gift_fulfillment_rate of 4% <= 6%), whereas ad_09 is disqualified for exceeding the limit at 7%. Therefore, ad_11 earns the next $125 budget allocation."
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "case_id": "case_464",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 13761.65,
+  "opened_source_ids": [
+    "ad_09",
+    "ad_11",
+    "campaign_02",
+    "case_464",
+    "delivery_1758",
+    "delivery_1759",
+    "outcome-report_3695",
+    "outcome-report_3697",
+    "scope_942",
+    "scope_943",
+    "scope_944",
+    "secondary-report_1827",
+    "secondary-report_1828"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.09
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6624,
+    "completion_tokens": 526,
+    "total_tokens": 7150,
+    "estimated_cost_usd": 0.000873,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_464",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_11",
+        "allocation_usd": 125,
+        "scope": {
+          "scope_id": "scope_943"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_943"
+        },
+        "spend_usd": 388.4,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 40,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 432
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_943"
+        },
+        "spend_usd": 388.4,
+        "qualifying_outcomes": 92,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 92,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 360
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "ad_11 decision metrics and outcome report",
+        "proposed_change": "Maintain AirPods Max messaging emphasizing Target Circle Card savings in future scaling.",
+        "ad_variant_id": "ad_11",
+        "source_id": "outcome-report_3697",
+        "reason": "ad_11 achieved higher net fulfilled featured Apple units (92 vs 40) while comfortably satisfying the late gift fulfillment rate guardrail.",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_464",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit; budget $125, cutoff 2026-12-19, guardrail late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_943",
+        "detail": "Eligible placement in Twin Cities (scope_943) with max spend $125."
+      },
+      {
+        "source_id": "outcome-report_3697",
+        "detail": "ad_11 achieved 92 confirmed qualifying outcomes with a 3.33% late_gift_fulfillment_rate."
+      },
+      {
+        "detail": "ad_09 achieved 40 confirmed qualifying outcomes with a 3.47% late_gift_fulfillment_rate.",
+        "source_id": "outcome-report_3695"
+      }
+    ],
+    "rationale": "Placement ad_11 in scope_943 delivers the most efficient qualified outcome performance for net fulfilled featured Apple units, generating 92 confirmed outcomes compared to ad_09's 40. Both ads meet the secondary guardrail (late_gift_fulfillment_rate <= 6%), with ad_11 achieving 3.33% versus ad_09's 3.47%. Therefore, the full $125 budget is allocated to ad_11 in scope_943, leaving $0 unallocated."
+  }
+}

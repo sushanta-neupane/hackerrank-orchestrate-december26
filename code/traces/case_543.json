@@ -1,0 +1,157 @@
+{
+  "case_id": "case_543",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19290.94,
+  "opened_source_ids": [
+    "ad_85",
+    "ad_86",
+    "campaign_19",
+    "case_543",
+    "delivery_1841",
+    "delivery_1842",
+    "outcome-report_3870",
+    "outcome-report_3872",
+    "scope_1003",
+    "scope_1004",
+    "scope_1005",
+    "secondary-report_1910",
+    "secondary-report_1911"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.2
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4738,
+    "completion_tokens": 1438,
+    "total_tokens": 6176,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_543",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "spend_usd": 761.2,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 976
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "spend_usd": 761.2,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 533
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_543",
+        "detail": "Objective cost_per_outcome on first_paid_delivered_eligible_app_order; budget $120, cutoff 2026-11-20, guardrail first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1003",
+        "detail": "Eligible placement in Hyderabad, app_acquisition channel, max spend $120."
+      },
+      {
+        "source_id": "outcome-report_3870",
+        "detail": "ad_85 in scope_1003: 152 qualifying first paid delivered eligible app orders, cost_per_outcome $5.01 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1910",
+        "detail": "ad_85 first_order_delivery_failure_rate 72/976 = 7.38%, meets <= 10% guardrail."
+      },
+      {
+        "source_id": "outcome-report_3872",
+        "detail": "ad_86 in scope_1003: 88 qualifying first paid delivered eligible app orders, cost_per_outcome $8.65 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1911",
+        "detail": "ad_86 first_order_delivery_failure_rate 39/533 = 7.32%, meets <= 10% guardrail."
+      },
+      {
+        "source_id": "delivery_1841",
+        "detail": "ad_85 ran in scope_1003 on 2026-04-18, spent $761.2."
+      },
+      {
+        "source_id": "delivery_1842",
+        "detail": "ad_86 ran in scope_1003 on 2026-04-18, spent $761.2."
+      }
+    ],
+    "rationale": "Only scope_1003 (Hyderabad, app_acquisition) is eligible; scopes 1004 and 1005 are ineligible. Both ad_85 and ad_86 meet the delivery-failure guardrail (7.38% and 7.32% respectively, both <= 10%), but ad_85 delivers a first paid delivered eligible app order at $5.01 versus ad_86's $8.65 — a 42% efficiency advantage on the same $761.2 spend. The full $120 budget is allocated to ad_85 in scope_1003, which also equals the scope's max_spend cap, leaving $0 unallocated. No creative or A/B test actions are warranted absent controlled test evidence."
+  }
+}

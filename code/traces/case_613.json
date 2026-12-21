@@ -1,0 +1,231 @@
+{
+  "case_id": "case_613",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 16165.33,
+  "opened_source_ids": [
+    "ab-test_613",
+    "ad_113",
+    "ad_114",
+    "ad_180",
+    "arm_01",
+    "arm_02",
+    "campaign_24",
+    "case_613",
+    "delivery_672",
+    "delivery_673",
+    "outcome-report_1400",
+    "outcome-report_1402",
+    "scope_225",
+    "scope_226",
+    "secondary-report_767",
+    "secondary-report_768"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 17011,
+    "completion_tokens": 6966,
+    "total_tokens": 23977,
+    "estimated_cost_usd": 0.0,
+    "calls": 4,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_613",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_180",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "spend_usd": 783.37,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 77,
+          "denominator": 875
+        }
+      },
+      {
+        "ad_variant_id": "ad_180",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "spend_usd": 783.37,
+        "qualifying_outcomes": 175,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 896
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_180",
+        "element": "ad copy opening line",
+        "reference": "ab-test_613",
+        "proposed_change": "Run a follow-up A/B test holding CTA at Learn More in both arms and varying only the opening line to isolate its individual contribution.",
+        "reason": "The original test changed two variables simultaneously (opening line and CTA label), so the account team claim that a single creative edit drove the improvement from 77 to 175 qualifying outcomes is not supported. Isolating the opening line will confirm or refute its standalone effect before scaling.",
+        "source_id": "ab-test_613"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_613",
+        "arms": [
+          "ad_113",
+          "ad_180"
+        ],
+        "varied": [
+          "opening line in ad copy",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Treatment ad_180 produced 175 qualifying outcomes at $4.48/outcome vs control ad_113 at 77 outcomes and $10.17/outcome (both at $783.37 spend). Both arms met the 10% guardrail (9.38% vs 8.8%). Two variables changed simultaneously so the improvement cannot be attributed to a single creative edit."
+      },
+      {
+        "status": "proposed",
+        "arms": [
+          "ad_180",
+          "ad_113-with-CTA-only"
+        ],
+        "varied": [
+          "opening line in ad copy"
+        ],
+        "held_fixed": [
+          "CTA label",
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Proposed follow-up: hold CTA at Learn More in both arms and vary only the opening line to isolate its contribution to the 175-vs-77 outcome gap."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_613",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project; budget $145, cutoff 2026-02-07, guardrail post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_225",
+        "detail": "Eligible placement in Northeast, YouTube in-feed, max spend $145. scope_226 (West Coast) is not eligible."
+      },
+      {
+        "source_id": "outcome-report_1400",
+        "detail": "Qualifying outcome report for ad_113 in scope_225: 77 verified first published working projects."
+      },
+      {
+        "source_id": "outcome-report_1402",
+        "detail": "Qualifying outcome report for ad_180 in scope_225: 175 verified first published working projects."
+      },
+      {
+        "source_id": "secondary-report_767",
+        "detail": "ad_113 post_publish_verification_failure_rate: 77/875 = 8.8% (meets 10% guardrail)."
+      },
+      {
+        "source_id": "secondary-report_768",
+        "detail": "ad_180 post_publish_verification_failure_rate: 84/896 = 9.38% (meets 10% guardrail)."
+      },
+      {
+        "source_id": "delivery_672",
+        "detail": "ad_113 (Arm A / control) ran in scope_225 on 2025-12-11, spent $783.37."
+      },
+      {
+        "source_id": "delivery_673",
+        "detail": "ad_180 (Arm B / treatment) ran in scope_225 on 2025-12-11, spent $783.37."
+      },
+      {
+        "source_id": "ab-test_613",
+        "detail": "Controlled A/B test: Arm A (ad_113) had no opening line and no CTA; Arm B (ad_180) added opening line and CTA Learn More. All other elements held fixed. Reported 2025-12-20."
+      }
+    ],
+    "rationale": "Fund ad_180 in scope_225 (Northeast, YouTube in-feed) with the full $145 budget because it delivers the lowest confirmed cost_per_outcome ($4.48 vs $10.17 for ad_113) while meeting the 10% post-publish verification failure-rate guardrail (9.38%). scope_226 (West Coast) is ineligible, so no spend is allocated there. The account team claim that a single creative edit drove the improvement is not supported: ab-test_613 changed two variables simultaneously (opening line and CTA label), so we can only claim the combined effect. A follow-up single-variable test isolating the opening line is proposed to enable a clean attribution claim before scaling."
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "case_id": "case_348",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 3569.07,
+  "opened_source_ids": [
+    "ad-limit_105",
+    "ad_33",
+    "ad_34",
+    "campaign_07",
+    "case_348",
+    "delivery_1084",
+    "delivery_1085",
+    "outcome-report_2252",
+    "outcome-report_2254",
+    "scope_506",
+    "secondary-report_1153",
+    "secondary-report_1154"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.07
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.05
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6904,
+    "completion_tokens": 434,
+    "total_tokens": 7338,
+    "estimated_cost_usd": 0.000864,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_348",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "allocation_usd": 150,
+        "scope": {
+          "scope_id": "scope_506"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_506"
+        },
+        "spend_usd": 135.61,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 108
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_506"
+        },
+        "spend_usd": 135.61,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 100
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_348",
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order; budget $150, cutoff 2026-05-13, guardrail eligible_case_return_rate <= 10%."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_33 in scope_506: count=22.",
+        "source_id": "outcome-report_2254"
+      },
+      {
+        "source_id": "secondary-report_1153",
+        "detail": "eligible_case_return_rate was 8 of 108 over 7 days."
+      },
+      {
+        "source_id": "ad-limit_105",
+        "detail": "Ad limit $75 for ad_34 in scope_506: Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "Ad ad_33 is fully proven with 22 confirmed qualifying outcomes (surpassing the 11-outcome requirement) and a strong cost_per_outcome of $6.16 while maintaining an eligible_case_return_rate of 7.41% (well below the 10% guardrail). Ad ad_34 is restricted by ad-limit_105 ($75 max spend) and a higher cost_per_outcome of $10.43, so the entire $150 budget is allocated to ad_33. No controlled A/B tests were active, so no comparison entries are included."
+  }
+}

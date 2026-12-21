@@ -1,0 +1,197 @@
+{
+  "case_id": "case_340",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 12461.48,
+  "opened_source_ids": [
+    "ad_113",
+    "ad_114",
+    "campaign_24",
+    "case_340",
+    "delivery_1621",
+    "delivery_1622",
+    "delivery_1623",
+    "delivery_1624",
+    "outcome-report_3410",
+    "outcome-report_3412",
+    "outcome-report_3414",
+    "outcome-report_3416",
+    "scope_854",
+    "scope_855",
+    "scope_856",
+    "secondary-report_1690",
+    "secondary-report_1691",
+    "secondary-report_1692",
+    "secondary-report_1693"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.22
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.06
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7822,
+    "completion_tokens": 421,
+    "total_tokens": 8243,
+    "estimated_cost_usd": 0.00095,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_340",
+    "allocations": [
+      {
+        "allocation_usd": 145,
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "ad_variant_id": "ad_113"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 496
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 840
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_855"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 56,
+          "denominator": 712
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_855"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 360
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_854",
+        "detail": "Eligible placement in Northeast (scope_854) has a max spend cap of $145."
+      },
+      {
+        "detail": "Eligible placement in Northeast (scope_855) has a max spend cap of $0.",
+        "source_id": "scope_855"
+      },
+      {
+        "source_id": "case_340",
+        "detail": "ad_113 in scope_854 achieved a cost_per_outcome of $5.94 with a post_publish_verification_failure_rate of 6.45% (passing the <= 10% guardrail)."
+      },
+      {
+        "source_id": "case_340",
+        "detail": "ad_114 in scope_854 achieved a cost_per_outcome of $10.26 with a post_publish_verification_failure_rate of 7.62%."
+      }
+    ],
+    "rationale": "Funding goes entirely to ad_113 in scope_854 ($145) because it achieves the most efficient qualified cost per outcome ($5.94) while safely meeting the post-publish verification failure rate guardrail (6.45% vs 10% limit). Scope_855 is excluded due to a $0 spend cap, and ad_114 is less efficient in scope_854 ($10.26 per outcome). No unallocated budget remains."
+  }
+}

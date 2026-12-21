@@ -1,0 +1,162 @@
+{
+  "case_id": "case_281",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 21482.13,
+  "opened_source_ids": [
+    "ad-limit_100",
+    "ad_135",
+    "ad_136",
+    "campaign_29",
+    "case_281",
+    "delivery_1028",
+    "delivery_1029",
+    "outcome-report_2123",
+    "outcome-report_2125",
+    "scope_469",
+    "scope_470",
+    "secondary-report_1097",
+    "secondary-report_1098"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4360,
+    "completion_tokens": 534,
+    "total_tokens": 4894,
+    "estimated_cost_usd": 0.00065,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_281",
+    "allocations": [
+      {
+        "allocation_usd": 62,
+        "scope": {
+          "scope_id": "scope_469"
+        },
+        "ad_variant_id": "ad_136"
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_469"
+        },
+        "spend_usd": 440.28,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 512
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_469"
+        },
+        "spend_usd": 522.84,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 344
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "outcome-report_2125",
+        "proposed_change": "Revise copy to emphasize the 'starter repository' and 'exercise tests' workflow, similar to the successful ad_136.",
+        "reason": "ad_135 has zero qualifying outcomes, suggesting the current messaging is not effectively driving the required action.",
+        "element": "ad_copy",
+        "reference": "outcome-report_2125",
+        "ad_variant_id": "ad_135"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "arms": [
+          "ad_135",
+          "ad_136"
+        ],
+        "held_fixed": [
+          "scope_469"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "finding": "ad_136 is performing with a confirmed cost_per_outcome of 11.88 USD, while ad_135 has zero qualifying outcomes. Both meet the secondary guardrail of first_exercise_test_failure_rate <= 12%.",
+        "comparison_id": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_136 has a confirmed cost_per_outcome of 11.88 USD and meets the secondary guardrail.",
+        "source_id": "outcome-report_2123"
+      },
+      {
+        "source_id": "outcome-report_2125",
+        "detail": "ad_135 has zero qualifying outcomes."
+      },
+      {
+        "detail": "ad_136 is capped at 62 USD in scope_469.",
+        "source_id": "ad-limit_100"
+      }
+    ],
+    "rationale": "We are allocating the full 62 USD limit to ad_136, which is the only ad currently generating qualifying outcomes at a confirmed cost_per_outcome of 11.88 USD. ad_135 is excluded from funding due to zero qualifying outcomes. A follow-up creative test is proposed for ad_135 to align its messaging with the successful elements of ad_136."
+  }
+}

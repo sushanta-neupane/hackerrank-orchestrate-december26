@@ -1,0 +1,195 @@
+{
+  "case_id": "case_541",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20459.13,
+  "opened_source_ids": [
+    "ab-test_541",
+    "ad_139",
+    "ad_140",
+    "ad_187",
+    "arm_01",
+    "arm_02",
+    "campaign_30",
+    "case_541",
+    "delivery_711",
+    "delivery_712",
+    "outcome-report_1478",
+    "outcome-report_1480",
+    "scope_250",
+    "scope_251",
+    "scope_252",
+    "secondary-report_809",
+    "secondary-report_810"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.28
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5453,
+    "completion_tokens": 3293,
+    "total_tokens": 8746,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_541",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "spend_usd": 425.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 276
+        }
+      },
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "spend_usd": 255.5,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 11.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 270
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_187",
+        "element": "test_attribution",
+        "reference": "ab-test_541",
+        "proposed_change": "Re-run the opening-line A/B with a linked first-install roster so workflow completion IDs can be joined back to original subject keys; exclude returning practice workspaces from the retry invitation and record the treatment block in the same panel as the control.",
+        "reason": "The current test is inconclusive because replay accounts do not share the first-install eligibility check and completion IDs cannot be joined to subject keys, making it impossible to causally attribute verified outcomes to the added 'Verify the assigned workflow result before finishing the exercise.' opening line.",
+        "source_id": "ab-test_541"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_541",
+        "arms": [
+          "ad_139",
+          "ad_187"
+        ],
+        "varied": [
+          "opening_line"
+        ],
+        "held_fixed": [
+          "offer_and_cta",
+          "media",
+          "body_copy",
+          "market",
+          "channel",
+          "delivery_dates"
+        ],
+        "finding": "Inconclusive. The retry invitation used an unlinked roster of returning practice workspaces; replay accounts do not share the first-install eligibility check, and workflow completion IDs cannot be joined back to original subject keys. Surface metrics (ad_139: $6.55/outcome, 10.87% failure; ad_187: $8.52/outcome, 11.11% failure) cannot be causally attributed to the opening-line change."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_541",
+        "detail": "Objective cost_per_outcome on first_verified_assigned_workflow_after_install; budget $130, cutoff 2026-11-14, guardrail workflow_verification_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_250",
+        "detail": "Eligible Northeast placement, max spend $130."
+      },
+      {
+        "source_id": "outcome-report_1478",
+        "detail": "ad_139 qualifying outcomes in scope_250: 65."
+      },
+      {
+        "source_id": "secondary-report_809",
+        "detail": "ad_139 workflow_verification_failure_rate: 30/276 = 10.87% (meets <=12% limit)."
+      },
+      {
+        "source_id": "delivery_711",
+        "detail": "ad_139 control delivery in scope_250, spent $425.85 on 2026-10-27."
+      },
+      {
+        "source_id": "outcome-report_1480",
+        "detail": "ad_187 qualifying outcomes in scope_250: 30."
+      },
+      {
+        "source_id": "secondary-report_810",
+        "detail": "ad_187 workflow_verification_failure_rate: 30/270 = 11.11% (meets <=12% limit)."
+      },
+      {
+        "source_id": "delivery_712",
+        "detail": "ad_187 treatment delivery in scope_250, spent $255.50 on 2026-10-27."
+      },
+      {
+        "source_id": "ab-test_541",
+        "detail": "A/B test: control retains original first sentence; treatment adds 'Verify the assigned workflow result before finishing the exercise.' Retry invitation used unlinked roster of returning practice workspaces; completion IDs cannot be joined to subject keys; treatment block recorded separately."
+      }
+    ],
+    "rationale": "Fund ad_139 (control opening line) in scope_250 at the full $130 because it delivers the lower confirmed cost_per_outcome ($6.55 vs $8.52) while both variants meet the 12% verification-failure guardrail. The opening-line A/B (ab-test_541) is inconclusive: the retry invitation used an unlinked roster of returning practice workspaces, replay accounts lack the first-install eligibility check, and completion IDs cannot be joined to subject keys, so the observed cost gap cannot be causally attributed to the added \"Verify the assigned workflow result\" line. Recommend re-running the test with a linked first-install roster and joinable completion IDs before committing to the treatment line."
+  }
+}

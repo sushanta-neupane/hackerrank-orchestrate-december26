@@ -1,0 +1,142 @@
+{
+  "case_id": "case_62",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-07",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20004.28,
+  "opened_source_ids": [
+    "ad-limit_138",
+    "ad-limit_140",
+    "ad_135",
+    "ad_136",
+    "campaign_29",
+    "case_62",
+    "delivery_1345",
+    "delivery_1346",
+    "outcome-report_2833",
+    "outcome-report_2835",
+    "scope_674",
+    "scope_675",
+    "secondary-report_1414",
+    "secondary-report_1415"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4462,
+    "completion_tokens": 449,
+    "total_tokens": 4911,
+    "estimated_cost_usd": 0.000626,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_62",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "ad_variant_id": "ad_136",
+        "allocation_usd": 62
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_674"
+        },
+        "spend_usd": 447.55,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.72,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 720
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "spend_usd": 447.55,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 580
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on first_submitted_review_of_passing_agent_change; budget $125, cutoff 2026-10-07, guardrail first_exercise_test_failure_rate <= 12%.",
+        "source_id": "case_62"
+      },
+      {
+        "source_id": "ad-limit_138",
+        "detail": "Ad limit $0 for ad_135 in scope_674: Updated operations approval for worker slots for the assigned tests and review exercise. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "ad-limit_140",
+        "detail": "Ad limit $62 for ad_136 in scope_675: Approved local backup capacity."
+      },
+      {
+        "detail": "first_exercise_test_failure_rate was 60 of 580 over 3 days (10.34%), meeting the <= 12% guardrail for ad_136 in scope_675.",
+        "source_id": "secondary-report_1415"
+      }
+    ],
+    "rationale": "Fund ad_136 in scope_675 at $62 because its active ad limit permits up to $62 and its first_exercise_test_failure_rate of 10.34% satisfies the <= 12% secondary guardrail. Exclude ad_135 in scope_674 because its active ad limit is $0 due to local availability constraints. Leave the remaining $63 unallocated from the $125 budget."
+  }
+}

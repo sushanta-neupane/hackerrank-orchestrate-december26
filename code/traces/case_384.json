@@ -1,0 +1,141 @@
+{
+  "case_id": "case_384",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20393.87,
+  "opened_source_ids": [
+    "ad_92",
+    "ad_93",
+    "campaign_20",
+    "case_384",
+    "delivery_2222",
+    "delivery_2223",
+    "outcome-report_4670",
+    "outcome-report_4672",
+    "scope_1271",
+    "scope_1272",
+    "secondary-report_2251",
+    "secondary-report_2252"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.08
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4255,
+    "completion_tokens": 449,
+    "total_tokens": 4704,
+    "estimated_cost_usd": 0.000605,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_384",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1271"
+        },
+        "ad_variant_id": "ad_92",
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1271"
+        },
+        "spend_usd": 1061.7,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1271"
+        },
+        "spend_usd": 1061.7,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 748
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_92",
+        "reason": "The current copy is functional but lacks a specific engagement hook. Peer ad_93 uses 'put in the work', which can be refined into a measurable engagement target for future tests.",
+        "proposed_change": "Incorporate a specific engagement target, such as 'Join 200+ satisfied everyday athletes', to leverage social proof.",
+        "reference": "ad_93 copy: 'Get the gear not afraid to put in the work.'",
+        "source_id": "ad_93",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4670",
+        "detail": "ad_92 achieved a cost_per_outcome of $4.72, which is lower than ad_93 ($6.43)."
+      },
+      {
+        "source_id": "secondary-report_2251",
+        "detail": "ad_92 return rate is 6.25%, well within the 10% guardrail."
+      }
+    ],
+    "rationale": "Ad_92 is the clear winner for retained Air Monarch IV orders, demonstrating a superior cost_per_outcome of $4.72 compared to ad_93's $6.43, while maintaining a healthy return rate of 6.25%. Given the $125 budget cap for scope_1271, all remaining funds are allocated to ad_92 to maximize performance. New Balance engagement targets can be modeled after the 'put in the work' sentiment found in ad_93 to drive higher conversion intent in future creative iterations."
+  }
+}

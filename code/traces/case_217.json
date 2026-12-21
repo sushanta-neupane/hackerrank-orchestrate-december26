@@ -1,0 +1,137 @@
+{
+  "case_id": "case_217",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 23591.4,
+  "opened_source_ids": [
+    "ad_131",
+    "ad_132",
+    "campaign_28",
+    "case_217",
+    "delivery_2086",
+    "delivery_2087",
+    "outcome-report_4383",
+    "outcome-report_4385",
+    "scope_1171",
+    "scope_1172",
+    "scope_1173",
+    "secondary-report_2137",
+    "secondary-report_2138"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.2
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4229,
+    "completion_tokens": 384,
+    "total_tokens": 4613,
+    "estimated_cost_usd": 0.000576,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_217",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "ad_variant_id": "ad_131",
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "spend_usd": 516.88,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 192
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "spend_usd": 516.88,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 208
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_217",
+        "detail": "Objective cost_per_outcome on verified_first_sandbox_campaign_published; budget $120, cutoff 2026-08-29, guardrail first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "outcome-report_4383",
+        "detail": "Qualifying outcome report for ad_131 in scope_1172: cost_per_outcome 7.18 USD."
+      },
+      {
+        "source_id": "secondary-report_2137",
+        "detail": "first_sandbox_publish_failure_rate for ad_131 was 8.33%, meeting the <= 10% guardrail."
+      }
+    ],
+    "rationale": "Ad_131 is the optimal choice as it demonstrates a lower cost_per_outcome (7.18 USD) compared to ad_132 (9.23 USD) while successfully meeting the first_sandbox_publish_failure_rate guardrail of 8.33%. The full $120 budget is allocated to scope_1172, which is the only eligible scope for this campaign. No further testing is proposed as the performance gap between the two ads is clear."
+  }
+}

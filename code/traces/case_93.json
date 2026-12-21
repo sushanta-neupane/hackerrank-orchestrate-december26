@@ -1,0 +1,194 @@
+{
+  "case_id": "case_93",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20345.89,
+  "opened_source_ids": [
+    "ab-test_93",
+    "ad-limit_903",
+    "ad-limit_904",
+    "ad_214",
+    "ad_215",
+    "ad_40",
+    "arm_01",
+    "arm_02",
+    "campaign_08",
+    "case_93",
+    "delivery_1998",
+    "delivery_1999",
+    "outcome-report_5262",
+    "outcome-report_5263",
+    "scope_1108",
+    "scope_1109",
+    "secondary-report_2062",
+    "secondary-report_2063"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.18
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5333,
+    "completion_tokens": 882,
+    "total_tokens": 6215,
+    "estimated_cost_usd": 0.000886,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_93",
+    "allocations": [
+      {
+        "allocation_usd": 155,
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "ad_variant_id": "ad_215"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_214",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 74,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 504
+        }
+      },
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 536
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_215",
+        "reference": "campaign_brief_excerpt",
+        "reason": "ad_215 won the primary comparison. Further testing on copy can optimize conversion rates further while respecting inventory and visual constraints.",
+        "source_id": "campaign_08",
+        "element": "ad_copy",
+        "proposed_change": "Test a secondary promotional variation on copy while maintaining the approved dark device hero visual asset."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "comparison_id": "ab-test_93",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the served ad catalog and export to themed presentation."
+        ],
+        "finding": "ad_215 outperformed ad_214, achieving a lower cost per outcome ($7.04 vs $9.51) while successfully meeting the invalid estimate rate guardrail (5.97% <= 8%)."
+      },
+      {
+        "status": "proposed",
+        "arms": [
+          "ad_215",
+          "ad_215_test"
+        ],
+        "finding": "Proposing a clean single-variable test varying the CTA or framing while keeping the winning dark device hero creative and targeting fixed.",
+        "held_fixed": [
+          "Audience, placement, offer, destination, dark device hero visual asset, and CTA cue."
+        ],
+        "comparison_id": null,
+        "varied": [
+          "Secondary promotional text or framing element."
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Budget $155, cutoff 2026-11-06, objective cost_per_outcome, guardrail invalid_estimate_rate <= 8%.",
+        "source_id": "case_93"
+      },
+      {
+        "source_id": "scope_1108",
+        "detail": "Eligible placement in California (scope_1108) with $155 max spend limit."
+      },
+      {
+        "source_id": "outcome-report_5263",
+        "detail": "ad_215 achieved 100 qualifying outcomes at $7.04 cost per outcome with an invalid estimate rate of 5.97% (32/536), meeting guardrails."
+      },
+      {
+        "source_id": "outcome-report_5262",
+        "detail": "ad_214 achieved 74 qualifying outcomes at $9.51 cost per outcome with an invalid estimate rate of 4.76% (24/504)."
+      },
+      {
+        "source_id": "ad-limit_904",
+        "detail": "Ad limit $155 for ad_215 in scope_1108: Signed trafficking handoff for both trial variants. The dark device hero is the version cleared under this display inventory."
+      },
+      {
+        "source_id": "ab-test_93",
+        "detail": "A/B comparison (Account experiment export. Owner-signed pilot audit. Eligibility established before randomization.)"
+      }
+    ],
+    "rationale": "Ad ad_215 is fully funded with the available $155 budget in California (scope_1108) because it achieved a superior cost per outcome ($7.04 vs $9.51) while safely meeting the invalid estimate rate guardrail (5.97% <= 8%). Ad ad_214 and out-of-scope regions are excluded due to lower efficiency or lack of eligibility. A follow-up A/B test is proposed on the rollout-ready creative keeping the dark device hero visual and targeting fixed."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "case_id": "case_597",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20146.01,
+  "opened_source_ids": [
+    "ad-limit_125",
+    "ad_09",
+    "ad_11",
+    "campaign_02",
+    "case_597",
+    "delivery_1293",
+    "delivery_1294",
+    "outcome-report_2719",
+    "outcome-report_2720",
+    "scope_642",
+    "secondary-report_1362",
+    "secondary-report_1363"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.24
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4811,
+    "completion_tokens": 1379,
+    "total_tokens": 6190,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_597",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_642"
+        },
+        "allocation_usd": 62
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_642"
+        },
+        "spend_usd": 87.76,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": null,
+          "unit": "count",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 135
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_642"
+        },
+        "spend_usd": 87.76,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 12,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 113
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_597",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit; budget $125, cutoff 2026-12-16, guardrail late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "outcome-report_2719",
+        "detail": "Qualifying outcome report for ad_11 in scope_642: count=12 (confirmed, meets 10-outcome threshold)."
+      },
+      {
+        "source_id": "secondary-report_1363",
+        "detail": "late_gift_fulfillment_rate for ad_11 was 4 of 113 (3.54%) over 3 days, within 6% guardrail."
+      },
+      {
+        "source_id": "ad-limit_125",
+        "detail": "Ad limit $62 for ad_11 in scope_642: Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "outcome-report_2720",
+        "detail": "Qualifying outcome report for ad_09 in scope_642: count=None (pending, does not meet 10-outcome threshold)."
+      },
+      {
+        "source_id": "scope_642",
+        "detail": "Eligible placement in Twin Cities, instagram_feed. Spend cap $125."
+      }
+    ],
+    "rationale": "Fund ad_11 (AirPods Max 2) at its $62 approved ceiling in scope_642: it has 12 confirmed net-fulfilled featured Apple units (exceeds the 10-outcome minimum) and a 3.54% late-gift-fulfillment rate well within the 6% guardrail. ad_09 (Apple Watch Series 12) is excluded because its qualifying outcomes are still pending (null) and it has not met the 10-confirmed-outcome threshold required before funding an unproven option. The remaining $63 is left unallocated rather than risked on an unproven variant ahead of the 2026-12-19 booking deadline."
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "case_id": "case_593",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19856.14,
+  "opened_source_ids": [
+    "ad_139",
+    "ad_140",
+    "campaign_30",
+    "case_593",
+    "delivery_1893",
+    "delivery_1894",
+    "outcome-report_3982",
+    "outcome-report_3984",
+    "scope_1041",
+    "scope_1042",
+    "scope_1043",
+    "secondary-report_1962",
+    "secondary-report_1963"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.08
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4729,
+    "completion_tokens": 1567,
+    "total_tokens": 6296,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_593",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1041"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1041"
+        },
+        "spend_usd": 248.28,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 411
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1041"
+        },
+        "spend_usd": 248.28,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 402
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_593",
+        "detail": "Objective cost_per_outcome on first_verified_assigned_workflow_after_install; budget $130, cutoff 2026-11-14, guardrail workflow_verification_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1041",
+        "detail": "Eligible placement in Northeast, app_acquisition channel, max spend $130."
+      },
+      {
+        "source_id": "outcome-report_3982",
+        "detail": "ad_139 in scope_1041: 66 qualifying outcomes, cost_per_outcome $3.76 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1962",
+        "detail": "ad_139 workflow_verification_failure_rate 42/411 = 10.22%, meets <=12% guardrail."
+      },
+      {
+        "source_id": "delivery_1893",
+        "detail": "ad_139 ran in scope_1041 on 2026-10-26, spent $248.28."
+      },
+      {
+        "source_id": "outcome-report_3984",
+        "detail": "ad_140 in scope_1041: 42 qualifying outcomes, cost_per_outcome $5.91 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1963",
+        "detail": "ad_140 workflow_verification_failure_rate 39/402 = 9.7%, meets <=12% guardrail."
+      },
+      {
+        "source_id": "delivery_1894",
+        "detail": "ad_140 ran in scope_1041 on 2026-10-26, spent $248.28."
+      }
+    ],
+    "rationale": "ad_139 in scope_1041 is the most efficient qualified delivery at $3.76 per first verified assigned workflow after install, roughly 36% cheaper than ad_140's $5.91, while both meet the 12% workflow_verification_failure_rate guardrail (10.22% vs 9.7%). scope_1041 is the only eligible scope (scope_1042 and scope_1043 are ineligible), and its $130 cap matches the full budget, so the entire $130 is allocated to ad_139 with $0 unallocated. No creative changes or A/B tests are warranted given no controlled experiments or video segment data exist in this case."
+  }
+}

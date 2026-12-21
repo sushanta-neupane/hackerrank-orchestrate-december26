@@ -1,0 +1,139 @@
+{
+  "case_id": "case_453",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 31349.0,
+  "opened_source_ids": [
+    "ad_97",
+    "ad_98",
+    "campaign_21",
+    "case_453",
+    "delivery_1163",
+    "delivery_1164",
+    "outcome-report_2431",
+    "outcome-report_2433",
+    "scope_558",
+    "scope_559",
+    "secondary-report_1232",
+    "secondary-report_1233"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "campaign_id": "campaign_21"
+      },
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_21"
+      },
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "evidence_refs[0] cites unopened/unknown source_id 'decision_metrics'"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7221,
+    "completion_tokens": 466,
+    "total_tokens": 7687,
+    "estimated_cost_usd": 0.000908,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_453",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_558"
+        },
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_98"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_558"
+        },
+        "spend_usd": 652.8,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.89,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 66,
+          "denominator": 600
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_558"
+        },
+        "spend_usd": 652.8,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 46,
+          "denominator": 575
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_453",
+        "detail": "ad_98 meets the seven_day_uninstall_rate guardrail (8% <= 10%), whereas ad_97 fails (11% > 10%)."
+      }
+    ],
+    "rationale": "Ad_98 is the only eligible creative that satisfies the seven-day uninstall rate guardrail of 10% or less. Ad_97 is disqualified because its uninstall rate of 11% exceeds the specified limit. Therefore, the entire $130 budget is allocated to ad_98 to optimize for fulfilled first app orders within the compliant scope."
+  }
+}

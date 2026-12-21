@@ -1,0 +1,136 @@
+{
+  "case_id": "case_327",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 23477.28,
+  "opened_source_ids": [
+    "ad-limit_104",
+    "ad_85",
+    "ad_86",
+    "campaign_19",
+    "case_327",
+    "delivery_1064",
+    "delivery_1065",
+    "outcome-report_2205",
+    "outcome-report_2206",
+    "scope_492",
+    "secondary-report_1133",
+    "secondary-report_1134"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.09
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4243,
+    "completion_tokens": 326,
+    "total_tokens": 4569,
+    "estimated_cost_usd": 0.000555,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_327",
+    "allocations": [
+      {
+        "allocation_usd": 60,
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_492"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_492"
+        },
+        "spend_usd": 82.23,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 113
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_492"
+        },
+        "spend_usd": 82.23,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 73
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2205",
+        "detail": "ad_86 has 13 confirmed outcomes and a delivery failure rate of 8.22%, meeting the <= 10% guardrail."
+      },
+      {
+        "detail": "ad_85 has 0 confirmed outcomes, failing the requirement of 11 outcomes before funding.",
+        "source_id": "outcome-report_2206"
+      },
+      {
+        "detail": "ad_86 is capped at $60 in scope_492.",
+        "source_id": "ad-limit_104"
+      }
+    ],
+    "rationale": "Ad_86 is the only proven performer with 13 confirmed outcomes and a delivery failure rate of 8.22%, which is within the 10% guardrail. Ad_85 is excluded because it has zero confirmed outcomes, failing the requirement of 11 outcomes before funding. The remaining $60 is left unallocated due to the $60 spend cap on ad_86 in scope_492."
+  }
+}

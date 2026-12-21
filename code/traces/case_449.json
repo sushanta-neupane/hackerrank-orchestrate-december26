@@ -1,0 +1,164 @@
+{
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20381.16,
+  "opened_source_ids": [
+    "ab-test_449",
+    "ad_173",
+    "ad_92",
+    "ad_93",
+    "arm_01",
+    "arm_02",
+    "campaign_20",
+    "case_449",
+    "delivery_643",
+    "delivery_644",
+    "delivery_645",
+    "outcome-report_1342",
+    "outcome-report_1344",
+    "outcome-report_1346",
+    "scope_206",
+    "scope_207",
+    "secondary-report_737",
+    "secondary-report_738",
+    "secondary-report_739"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.08
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5123,
+    "completion_tokens": 570,
+    "total_tokens": 5693,
+    "estimated_cost_usd": 0.00074,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_449",
+    "allocations": [
+      {
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_206"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_206"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 9.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 535
+        }
+      },
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_206"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 545
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "ab-test_449",
+        "element": "caption",
+        "source_id": "ab-test_449",
+        "ad_variant_id": "ad_173",
+        "reason": "The test confirms this addition improves performance and keeps returns within the 10% guardrail.",
+        "proposed_change": "Retain the size check prompt."
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "finding": "The treatment (ad_173) adding 'Check available Air Monarch IV sizes before ordering.' significantly improved cost_per_outcome (5.32 vs 9.83) while maintaining a return rate (9.17%) below the 10% guardrail.",
+        "comparison_id": "ab-test_449",
+        "varied": [
+          "The caption adds “Check available Air Monarch IV sizes before ordering.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "status": "analyzed"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "The treatment (ad_173) outperformed the control (ad_92) in cost_per_outcome (5.32 vs 9.83) while meeting the return rate guardrail (9.17% <= 10%).",
+        "source_id": "ab-test_449"
+      },
+      {
+        "source_id": "outcome-report_1346",
+        "detail": "Qualifying outcome report for ad_173 in scope_206: count=120."
+      }
+    ],
+    "rationale": "Ad_173 is selected because it demonstrated superior cost_per_outcome performance (5.32) compared to the control (9.83) while successfully maintaining a return rate of 9.17%, which is within the 10% guardrail. The A/B test confirms that the size-check prompt effectively reduces return risk by setting clearer expectations for customers. No further changes are required as the current creative already incorporates the successful treatment."
+  }
+}

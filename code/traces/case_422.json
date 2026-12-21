@@ -1,0 +1,136 @@
+{
+  "case_id": "case_422",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-27",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 21332.88,
+  "opened_source_ids": [
+    "ad-limit_111",
+    "ad_01",
+    "ad_05",
+    "campaign_01",
+    "case_422",
+    "delivery_1146",
+    "delivery_1147",
+    "outcome-report_2391",
+    "outcome-report_2393",
+    "scope_547",
+    "secondary-report_1215",
+    "secondary-report_1216"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4234,
+    "completion_tokens": 370,
+    "total_tokens": 4604,
+    "estimated_cost_usd": 0.000572,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_422",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_547"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_547"
+        },
+        "spend_usd": 83.53,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 105
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_547"
+        },
+        "spend_usd": 83.53,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 81
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2393",
+        "detail": "ad_01 has 20 qualifying outcomes and a cost_per_outcome of 4.18 USD, well within performance expectations."
+      },
+      {
+        "detail": "ad_01 maintains a kit_eligibility_rejection_rate of 9.52%, meeting the <= 12% guardrail.",
+        "source_id": "secondary-report_1215"
+      },
+      {
+        "source_id": "ad-limit_111",
+        "detail": "ad_05 is capped at 60 USD by ad-limit_111 and has a higher cost_per_outcome (7.59 USD) compared to ad_01."
+      }
+    ],
+    "rationale": "Ad_01 is the clear performer with 20 confirmed outcomes and a lower cost_per_outcome of 4.18 USD, while maintaining a rejection rate of 9.52% (within the 12% limit). Ad_05 is excluded from additional funding due to its higher cost_per_outcome and an active spend cap of 60 USD. The full 120 USD budget is allocated to ad_01 to maximize eligible kit requests."
+  }
+}

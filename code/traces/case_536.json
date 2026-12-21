@@ -1,0 +1,268 @@
+{
+  "case_id": "case_536",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 50298.06,
+  "opened_source_ids": [
+    "ab-test_536",
+    "ad-limit_849",
+    "ad-limit_850",
+    "ad_178",
+    "ad_204",
+    "ad_205",
+    "arm_01",
+    "arm_02",
+    "campaign_23",
+    "case_536",
+    "delivery_2309",
+    "delivery_2310",
+    "outcome-report_5244",
+    "outcome-report_5245",
+    "scope_1333",
+    "scope_1334",
+    "secondary-report_2326",
+    "secondary-report_2327",
+    "video-segment_585",
+    "video-segment_586",
+    "video-segment_587",
+    "video-segment_588",
+    "video-segment_589",
+    "video-segment_590"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.35
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_205"
+      },
+      "latency_ms": 0.34
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_204"
+      },
+      "latency_ms": 0.07
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 5,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 27485,
+    "completion_tokens": 12186,
+    "total_tokens": 39671,
+    "estimated_cost_usd": 0.0,
+    "calls": 5,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_536",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1333"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1333"
+        },
+        "spend_usd": 362.2,
+        "qualifying_outcomes": 46,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 220
+        }
+      },
+      {
+        "ad_variant_id": "ad_204",
+        "scope": {
+          "scope_id": "scope_1333"
+        },
+        "spend_usd": 362.2,
+        "qualifying_outcomes": 34,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 275
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_205",
+        "element": "cta",
+        "reference": "ab-test_536: ad_205 CTA Sign Up vs ad_204 CTA Learn More",
+        "proposed_change": "Run a controlled A/B test varying only the CTA button text: Arm A keeps Sign Up, Arm B tests Learn More. All other elements held identical.",
+        "reason": "The original ab-test_536 confounded two variables (video creative AND CTA), so the CPO gap cannot be attributed to a single element. Isolating the CTA with the approved share-a-payment-link video held fixed will reveal which element drives the conversion lift.",
+        "source_id": "ab-test_536"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_536",
+        "arms": [
+          "ad_204 delivery_2310 get-paid-without-code video CTA Learn More",
+          "ad_205 delivery_2309 share-a-payment-link video CTA Sign Up"
+        ],
+        "varied": [
+          "video creative",
+          "CTA button text"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement scope_1333",
+          "delivery dates 2026-10-09",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "ad_205 produced 46 outcomes at 7.87 CPO vs ad_204 at 34 outcomes 10.65 CPO. Both met guardrail at 0 percent. Video viewers at segment start: ad_205 had 6520 playbacks vs ad_204 had 5434. Two elements changed simultaneously so the CPO advantage cannot be isolated to one element."
+      },
+      {
+        "status": "proposed",
+        "arms": [
+          "Arm A ad_205 as-is with CTA Sign Up",
+          "Arm B same video and copy with CTA Learn More"
+        ],
+        "varied": [
+          "CTA button text"
+        ],
+        "held_fixed": [
+          "video creative share-a-payment-link",
+          "ad copy",
+          "audience",
+          "placement scope_1333",
+          "offer",
+          "destination"
+        ],
+        "finding": "Clean single-variable test to isolate the CTA effect on the approved share-a-payment-link creative."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_536",
+        "detail": "Objective cost_per_outcome on first_completed_assigned_test_mode_checkout; budget 140; cutoff 2026-10-23; guardrail live_mode_misrouting_rate <= 2 percent."
+      },
+      {
+        "source_id": "scope_1333",
+        "detail": "Eligible US Eastern linkedin_feed placement, max spend 140."
+      },
+      {
+        "source_id": "outcome-report_5244",
+        "detail": "ad_205 in scope_1333: 46 qualifying outcomes, CPO 7.87 confirmed."
+      },
+      {
+        "source_id": "outcome-report_5245",
+        "detail": "ad_204 in scope_1333: 34 qualifying outcomes, CPO 10.65 confirmed."
+      },
+      {
+        "source_id": "secondary-report_2326",
+        "detail": "ad_205 live_mode_misrouting_rate: 0 of 220 = 0 percent, meets limit."
+      },
+      {
+        "source_id": "secondary-report_2327",
+        "detail": "ad_204 live_mode_misrouting_rate: 0 of 275 = 0 percent, meets limit."
+      },
+      {
+        "source_id": "ad-limit_849",
+        "detail": "ad_205 max spend 140 in scope_1333; signed trafficking handoff; purple Payment Links title card required."
+      },
+      {
+        "source_id": "ad-limit_850",
+        "detail": "ad_204 max spend 140 in scope_1333; same signed trafficking handoff terms."
+      },
+      {
+        "source_id": "delivery_2309",
+        "detail": "ad_205 delivered in scope_1333 on 2026-10-09, spend 362.2."
+      },
+      {
+        "source_id": "delivery_2310",
+        "detail": "ad_204 delivered in scope_1333 on 2026-10-09, spend 362.2."
+      },
+      {
+        "source_id": "ab-test_536",
+        "detail": "A/B test arm_01=delivery_2310 ad_204, arm_02=delivery_2309 ad_205. Varied: presentation and CTA. Fixed: audience placement dates cohort offer destination. Reported 2026-10-22."
+      },
+      {
+        "source_id": "video-segment_588",
+        "detail": "delivery_2309 ad_205 segment 21000-22547 ms: 6520 to 5150 playbacks, 15 CTA clicks. Reported 2026-10-22."
+      },
+      {
+        "source_id": "video-segment_585",
+        "detail": "delivery_2310 ad_204 segment 20700-21915 ms: 5434 to 4292 playbacks, 15 CTA clicks. Reported 2026-10-22."
+      }
+    ],
+    "rationale": "Fund ad_205 in scope_1333 for the full 140: it achieved a confirmed CPO of 7.87 with 46 outcomes versus ad_204 at 10.65 with 34 outcomes, and both arms cleared the live_mode_misrouting_rate guardrail at 0 percent. The original ab-test_536 confounded two variables (video creative and CTA), so the CPO gap cannot be attributed to a single element; video viewers at segment start were 6520 for ad_205 versus 5434 for ad_204. A clean follow-up A/B test is proposed holding the approved share-a-payment-link video, copy, audience, placement, offer, and destination fixed while varying only the CTA button text to isolate which single element drives the conversion advantage."
+  }
+}

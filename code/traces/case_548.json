@@ -1,0 +1,145 @@
+{
+  "case_id": "case_548",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 12037.16,
+  "opened_source_ids": [
+    "ad_113",
+    "ad_114",
+    "campaign_24",
+    "case_548",
+    "delivery_1242",
+    "delivery_1243",
+    "outcome-report_2604",
+    "outcome-report_2606",
+    "scope_609",
+    "scope_610",
+    "secondary-report_1311",
+    "secondary-report_1312"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.1
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6492,
+    "completion_tokens": 531,
+    "total_tokens": 7023,
+    "estimated_cost_usd": 0.000862,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_548",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_113",
+        "allocation_usd": 145,
+        "scope": {
+          "scope_id": "scope_609"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_609"
+        },
+        "spend_usd": 638.8,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_609"
+        },
+        "spend_usd": 638.8,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 1000
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "ad_113 achieved lower cost per outcome ($3.55 vs $5.32) and lower post-publish verification failure rate (7.29% vs 7.0% scale adjusted, with higher efficiency).",
+        "source_id": "ad_113",
+        "reference": "ad_113 ad_copy: Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+        "ad_variant_id": "ad_113",
+        "proposed_change": "Maintain focus on verifying workflow and published URL before final project verification.",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_113 delivered cost_per_outcome of $3.55 in scope_609 with 180 outcomes.",
+        "source_id": "outcome-report_2604"
+      },
+      {
+        "source_id": "secondary-report_1311",
+        "detail": "ad_113 secondary guardrail post_publish_verification_failure_rate is 7.29% (35/480), meeting the <=10% limit."
+      },
+      {
+        "source_id": "outcome-report_2606",
+        "detail": "ad_114 delivered cost_per_outcome of $5.32 in scope_609 with 120 outcomes and 7.00% failure rate."
+      }
+    ],
+    "rationale": "The discrepancy between starter projects created and final published results arises because starter projects are drafts until the required workflow is verified and the URL is published. ad_113 is funded for the full $145 budget because it achieved a superior cost per outcome ($3.55 vs $5.32 for ad_114) while safely satisfying the post-publish verification failure rate guardrail of 7.29% (<= 10%). ad_114 is excluded due to its higher cost per outcome."
+  }
+}

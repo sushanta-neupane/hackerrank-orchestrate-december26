@@ -1,0 +1,148 @@
+{
+  "case_id": "case_481",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-25",
+  "provider": "gemini",
+  "model": "gemma-4-31b-it",
+  "elapsed_ms": 232021.77,
+  "opened_source_ids": [
+    "ad_107",
+    "ad_108",
+    "campaign_23",
+    "case_481",
+    "delivery_1184",
+    "delivery_1185",
+    "outcome-report_2475",
+    "outcome-report_2477",
+    "scope_572",
+    "scope_573",
+    "secondary-report_1253",
+    "secondary-report_1254"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4380,
+    "completion_tokens": 436,
+    "total_tokens": 5997,
+    "estimated_cost_usd": 0.000918,
+    "calls": 2,
+    "retries": 2
+  },
+  "final_output": {
+    "case_id": "case_481",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_572"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_572"
+        },
+        "spend_usd": 283.2,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 2.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 7,
+          "denominator": 350
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_572"
+        },
+        "spend_usd": 283.2,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.06,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 400
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_481",
+        "detail": "Objective cost_per_outcome on first_completed_assigned_test_mode_checkout; budget $140, cutoff 2026-10-25, guardrail live_mode_misrouting_rate <= 2%."
+      },
+      {
+        "detail": "Eligible placement in US Eastern. No scope spend cap.",
+        "source_id": "scope_572"
+      },
+      {
+        "source_id": "outcome-report_2475",
+        "detail": "Qualifying outcome report for ad_107 in scope_572: count=76."
+      },
+      {
+        "source_id": "secondary-report_1253",
+        "detail": "live_mode_misrouting_rate was 7 of 350 over 3 days."
+      },
+      {
+        "source_id": "outcome-report_2477",
+        "detail": "Qualifying outcome report for ad_108 in scope_572: count=56."
+      },
+      {
+        "detail": "live_mode_misrouting_rate was 0 of 400 over 3 days.",
+        "source_id": "secondary-report_1254"
+      }
+    ],
+    "rationale": "ad_107 is allocated the full budget because it achieved a lower cost per outcome ($3.73) than ad_108 ($5.06) while meeting the secondary guardrail of a live-mode misrouting rate <= 2% (ad_107 was exactly 2%)."
+  }
+}

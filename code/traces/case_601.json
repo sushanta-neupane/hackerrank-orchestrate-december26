@@ -1,0 +1,196 @@
+{
+  "case_id": "case_601",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 39845.8,
+  "opened_source_ids": [
+    "ad_12",
+    "ad_13",
+    "campaign_03",
+    "case_601",
+    "delivery_2345",
+    "delivery_2346",
+    "outcome-report_4924",
+    "outcome-report_4926",
+    "scope_1361",
+    "scope_1362",
+    "secondary-report_2359",
+    "secondary-report_2360"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 14456,
+    "completion_tokens": 5836,
+    "total_tokens": 20292,
+    "estimated_cost_usd": 0.0,
+    "calls": 4,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_601",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "spend_usd": 732.72,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 368
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "spend_usd": 732.72,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 31,
+          "denominator": 403
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video_opening_hook",
+        "reference": "ad_12 copy: 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.'",
+        "proposed_change": "Open the video (scheduled-pickup-1094349916323568.mp4) with the 'On a tight break?' urgency line on-screen in the first 2 seconds, then cut to the pickup-time selection flow, so the video reinforces the same time-saving promise the text ad makes.",
+        "reason": "ad_13 (video) achieves $4.58 CPO vs ad_12 (text-only) at $5.72 with identical copy and CTA in scope_1361, indicating the video format amplifies the urgency-driven hook; keeping the hook front-and-center in the video maximizes the format advantage for the next creative iteration.",
+        "source_id": "delivery_2345"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "arms": [
+          "ad_12",
+          "ad_13"
+        ],
+        "varied": [
+          "media_format (text-only vs video)"
+        ],
+        "held_fixed": [
+          "ad_copy",
+          "cta (Install Now)",
+          "scope_1361 (Seattle facebook_feed)"
+        ],
+        "finding": "ad_13 (video) outperforms ad_12 (text-only) at $4.58 vs $5.72 cost_per_outcome and 6.52% vs 7.69% seven-day uninstall rate with identical copy and CTA, isolating video format as the differentiator."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_601",
+        "detail": "Objective cost_per_outcome on first_fulfilled_attributed_app_order; budget $130; guardrail seven_day_uninstall_rate <= 10%; cutoff 2026-06-06."
+      },
+      {
+        "source_id": "scope_1361",
+        "detail": "Eligible Seattle facebook_feed placement; max spend $130."
+      },
+      {
+        "source_id": "delivery_2345",
+        "detail": "ad_13 ran in scope_1361 on 2026-05-26, spent $732.72."
+      },
+      {
+        "source_id": "outcome-report_4924",
+        "detail": "ad_13 qualifying outcomes = 160, cost_per_outcome $4.58 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2359",
+        "detail": "ad_13 seven_day_uninstall_rate = 24/368 = 6.52%, meets <= 10% limit."
+      },
+      {
+        "source_id": "delivery_2346",
+        "detail": "ad_12 ran in scope_1361 on 2026-05-26, spent $732.72."
+      },
+      {
+        "source_id": "outcome-report_4926",
+        "detail": "ad_12 qualifying outcomes = 128, cost_per_outcome $5.72 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2360",
+        "detail": "ad_12 seven_day_uninstall_rate = 31/403 = 7.69%, meets <= 10% limit."
+      }
+    ],
+    "rationale": "ad_13 in scope_1361 (Seattle) is the sole funded placement: it delivers the lowest confirmed cost_per_outcome ($4.58 vs $5.72 for ad_12) and the lowest uninstall rate (6.52% vs 7.69%), both within the <= 10% guardrail, so the full $130 budget is allocated there. scope_1362 (Boston) is ineligible and receives no spend. No Dunkin' data or delivery_2348 extract exists in this case's evidence, so no Dunkin'-based engagement target can be set; the available reference extracts are delivery_2345 (ad_13) and delivery_2346 (ad_12). The creative recommendation carries forward ad_12's 'On a tight break?' urgency hook into the video opening to preserve the format advantage that drove ad_13's superior CPO."
+  }
+}

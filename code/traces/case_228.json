@@ -1,0 +1,174 @@
+{
+  "case_id": "case_228",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20772.39,
+  "opened_source_ids": [
+    "ab-test_228",
+    "ad-limit_813",
+    "ad-limit_814",
+    "ad_116",
+    "ad_198",
+    "ad_199",
+    "arm_01",
+    "arm_02",
+    "campaign_24",
+    "case_228",
+    "delivery_2090",
+    "delivery_2091",
+    "outcome-report_5232",
+    "outcome-report_5233",
+    "scope_1174",
+    "scope_1175",
+    "secondary-report_2140",
+    "secondary-report_2141",
+    "video-segment_549",
+    "video-segment_550",
+    "video-segment_551",
+    "video-segment_552",
+    "video-segment_553",
+    "video-segment_554"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5954,
+    "completion_tokens": 636,
+    "total_tokens": 6590,
+    "estimated_cost_usd": 0.00085,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_228",
+    "allocations": [
+      {
+        "allocation_usd": 145,
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "ad_variant_id": "ad_199"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 53,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 558
+        }
+      },
+      {
+        "ad_variant_id": "ad_198",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 39,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 612
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Optimize the segment from 7963ms to 9991ms (which yielded 112 CTA clicks) to emphasize the populated weekly shift schedule, as this segment showed the highest engagement in the winning arm.",
+        "reason": "This segment had the highest CTA click volume (112) in the winning ad_199, indicating it effectively communicates the required workflow results.",
+        "ad_variant_id": "ad_199",
+        "element": "video_segment_presentation",
+        "reference": "video-segment_550",
+        "source_id": "video-segment_550"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "finding": "ad_199 outperformed ad_198 in cost_per_outcome (15.13 vs 20.56) while maintaining a lower post_publish_verification_failure_rate (6.45% vs 7.35%). The readout supports ad_199 as the superior creative for the Northeast audience.",
+        "varied": [
+          "presentation"
+        ],
+        "arms": [
+          "ad_198",
+          "ad_199"
+        ],
+        "comparison_id": "ab-test_228",
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_199 outperformed ad_198 in cost_per_outcome (15.13 vs 20.56) and met the secondary guardrail (6.45% <= 10%).",
+        "source_id": "outcome-report_5232"
+      },
+      {
+        "detail": "ad_199 is the winning creative for scope_1174.",
+        "source_id": "ab-test_228"
+      }
+    ],
+    "rationale": "Ad_199 is selected for the Northeast account because it achieved a lower cost_per_outcome (15.13) and a lower post_publish_verification_failure_rate (6.45%) compared to ad_198. The readout confirms that ad_199 effectively drives the required workflow results. I am allocating the full $145 budget to ad_199 and proposing an A/B test to further optimize the high-performing video segment (7963ms-9991ms) to ensure the weekly shift schedule is clearly visible."
+  }
+}

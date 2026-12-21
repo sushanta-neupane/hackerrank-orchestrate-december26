@@ -1,0 +1,156 @@
+{
+  "case_id": "case_562",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19950.18,
+  "opened_source_ids": [
+    "ad_54",
+    "ad_55",
+    "campaign_12",
+    "case_562",
+    "delivery_1264",
+    "delivery_1265",
+    "outcome-report_2654",
+    "outcome-report_2656",
+    "scope_623",
+    "scope_624",
+    "secondary-report_1333",
+    "secondary-report_1334"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.12
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4670,
+    "completion_tokens": 1249,
+    "total_tokens": 5919,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_562",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_623"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_623"
+        },
+        "spend_usd": 324.76,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 20.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 78,
+          "denominator": 390
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_623"
+        },
+        "spend_usd": 324.76,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 100
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_562",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo; budget $130, cutoff 2026-01-17, guardrail qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_623",
+        "detail": "Eligible placement in Northeast, linkedin_feed, max spend $130."
+      },
+      {
+        "source_id": "outcome-report_2654",
+        "detail": "ad_54 in scope_623: 76 qualifying outcomes, cost_per_outcome $4.27 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1333",
+        "detail": "ad_54 qualified_demo_no_show_rate = 78/390 = 20.0%, meets <= 20% guardrail."
+      },
+      {
+        "source_id": "outcome-report_2656",
+        "detail": "ad_55 in scope_623: 56 qualifying outcomes, cost_per_outcome $5.80 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1334",
+        "detail": "ad_55 qualified_demo_no_show_rate = 18/100 = 18.0%, meets <= 20% guardrail."
+      },
+      {
+        "source_id": "delivery_1264",
+        "detail": "ad_54 ran in scope_623 on 2025-12-16, spent $324.76."
+      },
+      {
+        "source_id": "delivery_1265",
+        "detail": "ad_55 ran in scope_623 on 2025-12-16, spent $324.76."
+      }
+    ],
+    "rationale": "ad_54 earns the full $130 in scope_623 because it delivers the lowest confirmed cost_per_outcome ($4.27 vs ad_55's $5.80) while its qualified_demo_no_show_rate of exactly 20.0% satisfies the inclusive <= 20% guardrail. scope_624 (West Coast) is ineligible, so no spend is allocated there. No A/B tests or video segments exist in this case, so no creative changes or proposed comparisons are warranted."
+  }
+}

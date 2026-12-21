@@ -1,0 +1,152 @@
+{
+  "case_id": "case_554",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19730.01,
+  "opened_source_ids": [
+    "ad_113",
+    "ad_114",
+    "campaign_24",
+    "case_554",
+    "delivery_1254",
+    "delivery_1255",
+    "outcome-report_2632",
+    "outcome-report_2633",
+    "scope_617",
+    "scope_618",
+    "secondary-report_1323",
+    "secondary-report_1324"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.19
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4647,
+    "completion_tokens": 1448,
+    "total_tokens": 6095,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_554",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "spend_usd": 689.76,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 864
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "spend_usd": 689.76,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 1200
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_554",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project; budget $145, cutoff 2026-02-06, guardrail post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_617",
+        "detail": "Eligible placement in Northeast, instagram_feed, New Lovable users with a draft. No scope spend cap."
+      },
+      {
+        "source_id": "outcome-report_2632",
+        "detail": "Qualifying outcome report for ad_114 in scope_617: 144 verified first published working projects."
+      },
+      {
+        "source_id": "secondary-report_1324",
+        "detail": "post_publish_verification_failure_rate for ad_114 was 84 of 1200 (7.0%) over 3 days, meeting the <=10% guardrail."
+      },
+      {
+        "source_id": "delivery_1255",
+        "detail": "ad_114 ran in scope_617 on 2025-05-31 and spent $689.76, yielding a confirmed cost_per_outcome of $4.79."
+      },
+      {
+        "source_id": "outcome-report_2633",
+        "detail": "Qualifying outcome report for ad_113 in scope_617: 96 verified first published working projects (cost_per_outcome $7.18)."
+      },
+      {
+        "source_id": "secondary-report_1323",
+        "detail": "post_publish_verification_failure_rate for ad_113 was 63 of 864 (7.29%) over 3 days, meeting the <=10% guardrail."
+      }
+    ],
+    "rationale": "All $145 goes to ad_114 in scope_617 (Northeast, instagram_feed) because it delivers the lowest confirmed cost_per_outcome ($4.79 vs $7.18 for ad_113) while also meeting the post_publish_verification_failure_rate guardrail (7.0% ≤ 10%). Scope_618 (Singapore) is ineligible, and no ad-level spend caps apply, so the full budget is allocated to the single eligible, best-performing placement. The client's discrepancy between \"starter projects created\" and \"final verified results\" is explained by the verification gate: only projects whose published URL and prescribed workflow both pass count as qualifying outcomes, and the ~7% failure rate quantifies that drop-off."
+  }
+}

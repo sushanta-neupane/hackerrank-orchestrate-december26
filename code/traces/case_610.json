@@ -1,0 +1,149 @@
+{
+  "case_id": "case_610",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20112.72,
+  "opened_source_ids": [
+    "ad_123",
+    "ad_124",
+    "ad_126",
+    "campaign_26",
+    "case_610",
+    "delivery_2357",
+    "delivery_2358",
+    "outcome-report_4950",
+    "outcome-report_4952",
+    "scope_1369",
+    "scope_1370",
+    "secondary-report_2368",
+    "secondary-report_2369"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4838,
+    "completion_tokens": 1709,
+    "total_tokens": 6547,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_610",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1369"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1369"
+        },
+        "spend_usd": 518.72,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 4185.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1369"
+        },
+        "spend_usd": 518.72,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 4185.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 248
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_610",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order; budget $155, cutoff 2026-06-19, guardrail coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1369",
+        "detail": "Eligible placement in New York, facebook_feed, max spend $155. scope_1370 (Massachusetts) is not eligible."
+      },
+      {
+        "source_id": "outcome-report_4950",
+        "detail": "ad_123 in scope_1369: 112 qualifying outcomes (paid, fulfilled Coastal Collection orders after returns)."
+      },
+      {
+        "source_id": "secondary-report_2368",
+        "detail": "ad_123 coastal_collection_return_rate = 18/360 = 5.0%, confirmed, meets <= 8% guardrail."
+      },
+      {
+        "source_id": "delivery_2357",
+        "detail": "ad_123 ran in scope_1369 on 2026-06-06, spent $518.72, net_value $4,185.28 confirmed."
+      },
+      {
+        "source_id": "campaign_26",
+        "detail": "ad_123 copy: 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.' CTA: Shop Now. Media: jpg. This is the only ad featuring Coastal Collection open-ear earbuds, satisfying the placement-approval requirement."
+      }
+    ],
+    "rationale": "ad_123 is the only funded ad because it is the sole creative featuring Coastal Collection open-ear earbuds (Bose Sport Open Earbuds), which is the mandatory product for placement approval; ad_124/ad_126 feature QuietComfort headphones and do not meet that requirement. ad_123's confirmed net_value of $4,185.28 and return rate of 5.0% (18/360) both pass the objective and the <= 8% guardrail at the 2026-06-19 cutoff. The full $155 budget is allocated to scope_1369 (New York, the only eligible scope); scope_1370 (Massachusetts) is ineligible. No creative change is recommended because the shipped copy already leads with SKU availability (\"Check availability\") before the collection name, and no A/B test or video-segment evidence exists to justify a reordering."
+  }
+}

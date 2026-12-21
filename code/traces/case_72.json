@@ -1,0 +1,141 @@
+{
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19628.6,
+  "opened_source_ids": [
+    "ad_85",
+    "ad_86",
+    "campaign_19",
+    "case_72",
+    "delivery_1981",
+    "delivery_1982",
+    "outcome-report_4163",
+    "outcome-report_4165",
+    "scope_1097",
+    "scope_1098",
+    "secondary-report_2047",
+    "secondary-report_2048"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4238,
+    "completion_tokens": 437,
+    "total_tokens": 4675,
+    "estimated_cost_usd": 0.000598,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_72",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "ad_variant_id": "ad_85",
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 224
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 406
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "Peer creative context regarding first-order app offers and engagement targets.",
+        "reason": "Peer creative benchmark and first-order app welcome framing establish a clearer path for engagement targets.",
+        "source_id": "case_72",
+        "ad_variant_id": "ad_85",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate clear first-order welcome offer framing and app-visit-to-order engagement pacing inspired by peer creative standards."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_85 achieved cost_per_outcome of 5.23 USD with 147 qualifying outcomes and delivery failure rate of 6.25% (passing <=10% guardrail).",
+        "source_id": "outcome-report_4163"
+      },
+      {
+        "detail": "ad_85 eligible in scope_1097 with max spend cap $120.",
+        "source_id": "scope_1097"
+      }
+    ],
+    "rationale": "We fund ad_85 in scope_1097 up to its $120 max spend cap because it meets the primary cost_per_outcome objective ($5.23) and satisfies the delivery failure rate guardrail (6.25% <= 10%). Ad_86 has a higher cost_per_outcome ($6.46) and delivery failure rate (6.9%). Meesho cannot be used to set an engagement target for this Flipkart campaign because Meesho is a separate marketplace/brand platform and not part of Flipkart's campaign brief or creative context."
+  }
+}

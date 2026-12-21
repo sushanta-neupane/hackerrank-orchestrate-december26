@@ -1,0 +1,198 @@
+{
+  "case_id": "case_122",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20832.03,
+  "opened_source_ids": [
+    "ad-limit_67",
+    "ad_101",
+    "ad_102",
+    "campaign_22",
+    "case_122",
+    "delivery_807",
+    "delivery_808",
+    "delivery_809",
+    "outcome-report_1613",
+    "outcome-report_1615",
+    "outcome-report_1617",
+    "scope_325",
+    "scope_326",
+    "secondary-report_876",
+    "secondary-report_877",
+    "secondary-report_878"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4786,
+    "completion_tokens": 729,
+    "total_tokens": 5515,
+    "estimated_cost_usd": 0.00077,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_122",
+    "allocations": [
+      {
+        "allocation_usd": 68,
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_325"
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "allocation_usd": 71,
+        "scope": {
+          "scope_id": "scope_326"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 37.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_325"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 48
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_326"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 45
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_325"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 10.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 56
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "case_122",
+        "proposed_change": "Deploy the larger product crop visual (ad_102) for the upcoming Los Angeles test flight to evaluate order placement and collection efficacy.",
+        "element": "product_crop_media",
+        "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+        "reason": "Ad 102 meets the secondary guardrail (paid pickup cancellation rate 4.17% <= 8%) in scope_325 and provides a tested creative variant to measure against ad_101 under the $27 minimum arm constraint.",
+        "ad_variant_id": "ad_102"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": null,
+        "arms": [
+          "ad_101",
+          "ad_102"
+        ],
+        "finding": "Testing whether a larger product crop (ad_102) helps users place and collect oolong tiramisu drink orders versus ad_101 in Los Angeles (scope_325) using the remaining $37 budget balance.",
+        "held_fixed": [
+          "ad_copy",
+          "region"
+        ],
+        "status": "proposed",
+        "varied": [
+          "product_crop_media"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Eligible placement in Los Angeles (scope_325) with ad limit $68 for ad_102.",
+        "source_id": "scope_325"
+      },
+      {
+        "detail": "Eligible placement in Orange County (scope_326) with max spend $71 for ad_101.",
+        "source_id": "scope_326"
+      },
+      {
+        "source_id": "ad-limit_67",
+        "detail": "Ad limit $68 for ad_102 in scope_325 under signed placement clearance."
+      }
+    ],
+    "rationale": "We fund the approved rollout placements up to their applicable caps: $68 for ad_102 in Los Angeles (scope_325, adhering to ad_limit_67 and passing the paid pickup cancellation rate guardrail of 4.17% <= 8%) and $71 for ad_101 in Orange County (scope_326, meeting the guardrail at 6.67% <= 8%). The remaining $37 of the $176 total budget is allocated to a proposed A/B test in Los Angeles between ad_101 and ad_102, exceeding the $27 minimum media requirement per arm for half of the balance or funding a single focused test arm as the budget allows. Creative recommendations focus on evaluating the larger product crop visual on ad_102."
+  }
+}

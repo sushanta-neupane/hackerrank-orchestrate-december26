@@ -1,0 +1,157 @@
+{
+  "case_id": "case_49",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 29677.75,
+  "opened_source_ids": [
+    "ad_71",
+    "ad_72",
+    "campaign_16",
+    "case_49",
+    "delivery_1335",
+    "delivery_1337",
+    "outcome-report_2811",
+    "outcome-report_2815",
+    "scope_666",
+    "scope_667",
+    "scope_668",
+    "scope_669",
+    "secondary-report_1404",
+    "secondary-report_1406"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.07
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "evidence_refs[5] cites unopened/unknown source_id 'decision_metrics_ad_71'"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7769,
+    "completion_tokens": 1074,
+    "total_tokens": 8843,
+    "estimated_cost_usd": 0.001207,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_49",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_666"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_666"
+        },
+        "spend_usd": 382.88,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 316
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_668"
+        },
+        "spend_usd": 382.88,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 6.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 296
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase; budget $150, cutoff 2026-05-22, guardrail invalid_campaign_code_rate <= 10%.",
+        "source_id": "case_49"
+      },
+      {
+        "detail": "Eligible placement in Parbhani. Spend cap $150.",
+        "source_id": "scope_666"
+      },
+      {
+        "source_id": "outcome-report_2811",
+        "detail": "Qualifying outcome report for ad_72 in scope_666: count=64."
+      },
+      {
+        "source_id": "secondary-report_1404",
+        "detail": "invalid_campaign_code_rate was 24 of 316 over 3 days (7.59%, which satisfies <= 10%)."
+      },
+      {
+        "detail": "ad_72 ran in scope_666 on 2026-03-13 and spent $382.88 with a cost_per_outcome of $5.98.",
+        "source_id": "delivery_1335"
+      },
+      {
+        "source_id": "outcome-report_2815",
+        "detail": "Qualifying outcome report for ad_71 in scope_668: count=44."
+      }
+    ],
+    "rationale": "The regional breakdown matters because ad_72 in scope_666 (Parbhani) achieves a superior cost per verified in-store purchase of $5.98 compared to ad_71 in scope_668 (Nashik) at $8.70. Both placements satisfy the secondary guardrail (invalid_campaign_code_rate <= 10%), with ad_72 at 7.59% and ad_71 at 6.76%. Therefore, the full $150 budget is allocated to ad_72 in scope_666 up to its cap."
+  }
+}

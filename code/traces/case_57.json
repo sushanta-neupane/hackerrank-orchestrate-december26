@@ -1,0 +1,145 @@
+{
+  "case_id": "case_57",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-15",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20185.24,
+  "opened_source_ids": [
+    "ad_28",
+    "ad_29",
+    "campaign_06",
+    "case_57",
+    "delivery_1964",
+    "delivery_1965",
+    "outcome-report_4128",
+    "outcome-report_4130",
+    "scope_1084",
+    "scope_1085",
+    "scope_1086",
+    "secondary-report_2032",
+    "secondary-report_2033"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.12
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4330,
+    "completion_tokens": 474,
+    "total_tokens": 4804,
+    "estimated_cost_usd": 0.000622,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_57",
+    "allocations": [
+      {
+        "allocation_usd": 145,
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "spend_usd": 428.28,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 180
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "spend_usd": 428.28,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 240
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_57",
+        "detail": "Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete; budget $145, cutoff 2026-03-15, guardrail number_transfer_failure_rate <= 10%."
+      },
+      {
+        "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $145.",
+        "source_id": "scope_1085"
+      },
+      {
+        "source_id": "outcome-report_4128",
+        "detail": "Qualifying outcome report for ad_28 in scope_1085: count=84."
+      },
+      {
+        "detail": "number_transfer_failure_rate was 12 of 180 over 3 days.",
+        "source_id": "secondary-report_2032"
+      },
+      {
+        "source_id": "case_57",
+        "detail": "ad_28 delivered cost_per_outcome of $5.10 with number_transfer_failure_rate of 6.67% (passing <= 10%), outperforming ad_29 ($6.30)."
+      }
+    ],
+    "rationale": "Ad_28 in scope_1085 is funded with the full $145 budget because it achieved a superior cost_per_outcome ($5.10 vs $6.30 for ad_29) and successfully met the secondary guardrail (number_transfer_failure_rate of 6.67% <= 10%). Scope_1084 and scope_1086 are ineligible (eligible: 0), and ad_29 is excluded due to higher acquisition cost. No unallocated budget remains."
+  }
+}

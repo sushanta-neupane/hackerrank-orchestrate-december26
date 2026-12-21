@@ -1,0 +1,145 @@
+{
+  "case_id": "case_307",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 29886.88,
+  "opened_source_ids": [
+    "ad-limit_716",
+    "ad-limit_718",
+    "ad_41",
+    "ad_42",
+    "campaign_09",
+    "case_307",
+    "delivery_1045",
+    "delivery_1046",
+    "outcome-report_2161",
+    "outcome-report_2163",
+    "scope_480",
+    "scope_481",
+    "secondary-report_1114",
+    "secondary-report_1115"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "allocations mismatch: got [{'ad_variant_id': 'ad_41', 'scope': {'scope_id': 'scope_480'}, 'allocation_usd': 75}], expected canonical [{'ad_variant_id': 'ad_41', 'scope': {'scope_id': 'scope_480'}, 'allocation_usd': 75}, {'ad_variant_id': 'ad_42', 'scope': {'scope_id': 'scope_480'}, 'allocation_usd': 85}]",
+        "unallocated_budget_usd mismatch: got 85, expected 0.0"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 8578,
+    "completion_tokens": 736,
+    "total_tokens": 9314,
+    "estimated_cost_usd": 0.001153,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_307",
+    "allocations": [
+      {
+        "allocation_usd": 75,
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_480"
+        }
+      },
+      {
+        "allocation_usd": 85,
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_480"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "spend_usd": 1041.5,
+        "qualifying_outcomes": 190,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 190,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 81,
+          "denominator": 1062
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "spend_usd": 1041.5,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 130,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 810
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_307",
+        "detail": "Ad ad_41 has a return rate of 7.63%, which is below the 10% limit. Ad ad_42 has a return rate of 7.41%, which is also below the 10% limit. Projected outcomes for ad_41: (75 / 1041.5) * 190 = 13.68, rounded down to 13. Projected outcomes for ad_42: (85 / 1041.5) * 130 = 10.60, rounded down to 10. Total projected outcomes: 23."
+      }
+    ],
+    "rationale": "Both ad_41 and ad_42 meet the secondary guardrail of a return rate <= 10%. Ad ad_41 is booked at its full signed block amount of $75, and ad_42 is booked at its full signed block amount of $85, totaling $160, which matches the total budget. The projected outcome count for ad_41 is 13 and for ad_42 is 10, calculated by scaling their historical performance to their respective budgets."
+  }
+}

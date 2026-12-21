@@ -1,0 +1,132 @@
+{
+  "case_id": "case_70",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 12971.76,
+  "opened_source_ids": [
+    "ad-limit_73",
+    "ad_92",
+    "ad_93",
+    "campaign_20",
+    "case_70",
+    "delivery_846",
+    "delivery_847",
+    "outcome-report_1701",
+    "outcome-report_1703",
+    "scope_351",
+    "secondary-report_915",
+    "secondary-report_916"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6712,
+    "completion_tokens": 319,
+    "total_tokens": 7031,
+    "estimated_cost_usd": 0.000799,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_70",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "ad_variant_id": "ad_92",
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "spend_usd": 79.45,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 38
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "spend_usd": 79.45,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 39
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_70",
+        "detail": "ad_92 delivered 19 qualifying outcomes at a cost_per_outcome of $4.18 in scope_351, meeting return rate guardrail (7.89% <= 10%)."
+      },
+      {
+        "detail": "ad_93 has an active ad limit/spending cap of $62 in scope_351 and a higher cost per outcome ($7.95).",
+        "source_id": "ad-limit_73"
+      }
+    ],
+    "rationale": "Ad_92 is fully funded with the remaining $125 budget in scope_351 because it achieves a superior cost per outcome ($4.18) with 19 qualifying outcomes and meets the return rate guardrail (7.89%). Ad_93 is restricted by an active ad spending cap of $62 and higher acquisition cost ($7.95), making ad_92 the optimal recipient for the entire allocation. No unallocated budget remains."
+  }
+}

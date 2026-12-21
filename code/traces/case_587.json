@@ -1,0 +1,157 @@
+{
+  "case_id": "case_587",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-11",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19482.52,
+  "opened_source_ids": [
+    "ad_58",
+    "ad_61",
+    "campaign_13",
+    "case_587",
+    "delivery_2332",
+    "delivery_2333",
+    "outcome-report_4897",
+    "outcome-report_4899",
+    "scope_1350",
+    "scope_1351",
+    "scope_1352",
+    "secondary-report_2347",
+    "secondary-report_2348"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4698,
+    "completion_tokens": 1888,
+    "total_tokens": 6586,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_587",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1351"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1351"
+        },
+        "spend_usd": 338.94,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 288
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1351"
+        },
+        "spend_usd": 338.94,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 306
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_587",
+        "detail": "Objective cost_per_outcome on first_confirmed_two_channel_cross_post; budget $135, cutoff 2026-04-11, guardrail two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1351",
+        "detail": "Eligible placement in US Eastern. Spend cap $135. Only eligible scope (eligible=1)."
+      },
+      {
+        "source_id": "outcome-report_4897",
+        "detail": "Qualifying outcome report for ad_58 in scope_1351: count=90, cost_per_outcome $3.77 confirmed."
+      },
+      {
+        "source_id": "secondary-report_2347",
+        "detail": "two_channel_publication_failure_rate for ad_58 was 30 of 288 = 10.42%, meets <=12% guardrail."
+      },
+      {
+        "source_id": "delivery_2332",
+        "detail": "ad_58 ran in scope_1351 on 2026-03-31 and spent $338.94; confirmed pre-cutoff benchmark."
+      },
+      {
+        "source_id": "outcome-report_4899",
+        "detail": "Qualifying outcome report for ad_61 in scope_1351: count=66, cost_per_outcome $5.14 confirmed."
+      },
+      {
+        "source_id": "secondary-report_2348",
+        "detail": "two_channel_publication_failure_rate for ad_61 was 30 of 306 = 9.8%, meets <=12% guardrail."
+      },
+      {
+        "source_id": "delivery_2333",
+        "detail": "ad_61 ran in scope_1351 on 2026-03-31 and spent $338.94; confirmed pre-cutoff benchmark."
+      }
+    ],
+    "rationale": "The prior delivery data (delivery_2332/2333, 2026-03-31) is confirmed and pre-cutoff, providing a valid benchmark: ad_58 achieves $3.77 cost_per_outcome vs ad_61's $5.14, both within the 12% failure-rate guardrail. Only scope_1351 is eligible (eligible=1, cap $135), so the full $135 budget is allocated to ad_58 in scope_1351, the lower-cost variant. Scopes 1350 and 1352 are ineligible (eligible=0) and receive no spend. No A/B tests or creative/video evidence exist to warrant additional recommendations."
+  }
+}

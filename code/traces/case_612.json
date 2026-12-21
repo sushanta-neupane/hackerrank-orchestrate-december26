@@ -1,0 +1,259 @@
+{
+  "case_id": "case_612",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 39831.46,
+  "opened_source_ids": [
+    "ab-test_612",
+    "ad-limit_801",
+    "ad-limit_802",
+    "ad_151",
+    "ad_196",
+    "ad_197",
+    "arm_01",
+    "arm_02",
+    "campaign_06",
+    "case_612",
+    "delivery_2360",
+    "delivery_2361",
+    "outcome-report_5228",
+    "outcome-report_5229",
+    "scope_1371",
+    "scope_1372",
+    "secondary-report_2371",
+    "secondary-report_2372",
+    "video-segment_537",
+    "video-segment_538",
+    "video-segment_539",
+    "video-segment_540",
+    "video-segment_541",
+    "video-segment_542"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.24
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_197"
+      },
+      "latency_ms": 0.32
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_196"
+      },
+      "latency_ms": 0.06
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 18486,
+    "completion_tokens": 8942,
+    "total_tokens": 27428,
+    "estimated_cost_usd": 0.0,
+    "calls": 4,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_612",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_196",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 31.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 340
+        }
+      },
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 23.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 372
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_197",
+        "element": "ad_copy (caption)",
+        "reference": "Current caption: \"Check which of your household's unlocked phones qualify before transferring four lines.\"",
+        "proposed_change": "Test a single caption variant that leads with the four-line household qualifier and price framing, while keeping the delivered video, Shop Now CTA, audience, placement, offer, and destination identical.",
+        "reason": "ad-limit_802 clears the price-led slot only if the starting monthly price and four-line qualifier are legible on screen; the current caption never states a price, so a price-led caption is the cleanest untested lever on the rollout-ready creative. The strongest CTA-click segment for ad_197 (video-segment_538, 8607-10323ms, 66 clicks) confirms the video body drives action, so the caption is the right single variable to move.",
+        "source_id": "ad-limit_802"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_612",
+        "arms": [
+          "ad_196 (CTA: Learn More)",
+          "ad_197 (CTA: Shop Now)"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement (scope_1371)",
+          "delivery dates (2025-07-13)",
+          "qualifying cohort",
+          "offer",
+          "destination",
+          "ad copy",
+          "video file (bring-your-phone-video-1001434886017838.mp4)"
+        ],
+        "finding": "ad_197 (Shop Now) produced 26 qualifying outcomes at $23.07 cost_per_outcome and a 6.45% number_transfer_failure_rate (24/372); ad_196 (Learn More) produced 19 outcomes at $31.57 CPO and 7.35% failure (25/340). Both arms spent $599.76 and both met the <=10% guardrail; Shop Now is the winner on both primary and secondary."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": "",
+        "arms": [
+          "ad_197 control (current caption)",
+          "ad_197 caption variant (price-led four-line qualifier)"
+        ],
+        "varied": [
+          "ad_copy (caption)"
+        ],
+        "held_fixed": [
+          "CTA (Shop Now)",
+          "audience",
+          "placement (scope_1371)",
+          "offer",
+          "destination",
+          "video file"
+        ],
+        "finding": "Proposed single-variable test on the rollout-ready creative: hold the approved Shop Now CTA, audience, placement, offer, and destination fixed and vary only the caption to a price-led four-line qualifier, to isolate whether explicit price framing lifts cost_per_outcome while keeping number_transfer_failure_rate <= 10%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_612",
+        "detail": "Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete; budget $145, cutoff 2026-03-13, guardrail number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1371",
+        "detail": "Eligible Dallas-Fort Worth placement, max_spend $145; scope_1372 (Houston) is ineligible (eligible=0)."
+      },
+      {
+        "source_id": "outcome-report_5229",
+        "detail": "ad_197 in scope_1371: 26 qualifying outcomes, $599.76 spend, cost_per_outcome $23.07 (confirmed)."
+      },
+      {
+        "source_id": "outcome-report_5228",
+        "detail": "ad_196 in scope_1371: 19 qualifying outcomes, $599.76 spend, cost_per_outcome $31.57 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2372",
+        "detail": "ad_197 number_transfer_failure_rate 24/372 = 6.45%, meets <=10%."
+      },
+      {
+        "source_id": "secondary-report_2371",
+        "detail": "ad_196 number_transfer_failure_rate 25/340 = 7.35%, meets <=10%."
+      },
+      {
+        "source_id": "ad-limit_802",
+        "detail": "ad_197 limit $145 in scope_1371; price-led slot cleared only if starting monthly price and four-line qualifier are legible; apply to footage that actually played."
+      },
+      {
+        "source_id": "ad-limit_801",
+        "detail": "ad_196 limit $145 in scope_1371; same price-led legibility condition."
+      },
+      {
+        "source_id": "delivery_2361",
+        "detail": "ad_197 ran in scope_1371 on 2025-07-13, spent $599.76."
+      },
+      {
+        "source_id": "delivery_2360",
+        "detail": "ad_196 ran in scope_1371 on 2025-07-13, spent $599.76."
+      },
+      {
+        "source_id": "ab-test_612",
+        "detail": "Controlled A/B: varied presentation/CTA; held fixed audience, placement, delivery dates, qualifying cohort, offer, destination."
+      },
+      {
+        "source_id": "video-segment_538",
+        "detail": "ad_197 (delivery_2361) segment 8607-10323ms: 66 CTA clicks, the highest-click segment for the winning arm."
+      }
+    ],
+    "rationale": "Fund the full $145 to ad_197 in scope_1371 (Dallas-Fort Worth) and leave $0 unallocated: it is the only eligible scope (Houston scope_1372 is ineligible), and ad_197 is the A/B winner on both metrics — $23.07 cost_per_outcome vs ad_196's $31.57, and 6.45% vs 7.35% transfer failure, both confirmed and under the 10% guardrail. The two delivered cuts are the same video file and same copy; the only varied element was the CTA (Shop Now vs Learn More), and Shop Now drove 26 vs 19 qualifying outcomes, so the rollout-ready creative is ad_197. ad_196 is excluded from spend because it is the losing arm, not because it failed a guardrail. The proposed follow-up test holds the approved Shop Now CTA, audience, placement, offer, and destination fixed and varies only the caption to a price-led four-line qualifier, since the ad-limit note requires price legibility and the current caption never states a price."
+  }
+}

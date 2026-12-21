@@ -1,0 +1,212 @@
+{
+  "case_id": "case_126",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 31286.77,
+  "opened_source_ids": [
+    "ab-test_126",
+    "ad-limit_807",
+    "ad-limit_808",
+    "ad_116",
+    "ad_198",
+    "ad_199",
+    "arm_01",
+    "arm_02",
+    "campaign_24",
+    "case_126",
+    "delivery_2015",
+    "delivery_2016",
+    "outcome-report_5230",
+    "outcome-report_5231",
+    "scope_1120",
+    "scope_1121",
+    "secondary-report_2077",
+    "secondary-report_2078",
+    "video-segment_543",
+    "video-segment_544",
+    "video-segment_545",
+    "video-segment_546",
+    "video-segment_547",
+    "video-segment_548"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_199"
+      },
+      "latency_ms": 0.24
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 10508,
+    "completion_tokens": 1194,
+    "total_tokens": 11702,
+    "estimated_cost_usd": 0.001529,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_126",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_199",
+        "allocation_usd": 145,
+        "scope": {
+          "scope_id": "scope_1120"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 53,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 558
+        }
+      },
+      {
+        "ad_variant_id": "ad_198",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 39,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 612
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "Video segment metrics show segment 547 (1663ms-3691ms) achieved 66 CTA clicks with strong retention, compared to 52 clicks in segment 548 (3691ms-5200ms).",
+        "proposed_change": "Shift the primary CTA highlight trigger earlier in the playback window (from 3.691s-5.200s to 1.663s-3.691s) where engagement and click-through rates were higher.",
+        "reference": "video-segment_547 and video-segment_548 metrics for delivery_2015 / ad_199.",
+        "ad_variant_id": "ad_199",
+        "element": "CTA highlight timing",
+        "source_id": "video-segment_547"
+      }
+    ],
+    "comparisons": [
+      {
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "finding": "ad_199 (arm_02) achieved a superior cost_per_outcome of $15.13 compared to ad_198's $20.56, while maintaining a safe post_publish_verification_failure_rate of 6.45% (below the 10% ceiling).",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "comparison_id": "ab-test_126",
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ]
+      },
+      {
+        "arms": [
+          "ad_199",
+          "ad_199_test_variant"
+        ],
+        "status": "proposed",
+        "held_fixed": [
+          "Targeting audience, placement, ad copy, offer, destination, and core video asset."
+        ],
+        "comparison_id": null,
+        "finding": "Proposed clean single-variable follow-up test varying the CTA highlight timestamp to evaluate conversion lift.",
+        "varied": [
+          "CTA highlight timing / trigger segment"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Campaign objective cost_per_outcome with guardrail post_publish_verification_failure_rate <= 10% under $145 budget and cutoff 2026-02-06.",
+        "source_id": "case_126"
+      },
+      {
+        "detail": "Northeast Lovable placement scope_1120 is eligible with $145 max spend limit.",
+        "source_id": "scope_1120"
+      },
+      {
+        "source_id": "outcome-report_5230",
+        "detail": "ad_199 achieved cost_per_outcome of $15.13 with 53 qualifying outcomes and a post_publish_verification_failure_rate of 6.45% (36/558)."
+      },
+      {
+        "source_id": "outcome-report_5231",
+        "detail": "ad_198 achieved cost_per_outcome of $20.56 with 39 qualifying outcomes and a post_publish_verification_failure_rate of 7.35% (45/612)."
+      },
+      {
+        "source_id": "ad-limit_807",
+        "detail": "Ad limit $145 for ad_199 in scope_1120: Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_126",
+        "detail": "A/B comparison ab-test_126 evaluation between arm_01 (ad_198) and arm_02 (ad_199)."
+      },
+      {
+        "detail": "Video segment metrics showing higher CTA clicks in segment 547 (1663ms-3691ms) compared to segment 548 (3691ms-5200ms) for delivery_2015.",
+        "source_id": "video-segment_547"
+      }
+    ],
+    "rationale": "Ad_199 is funded with the full $145 budget in scope_1120 because it achieved a superior cost_per_outcome of $15.13 and a safe post_publish_verification_failure_rate of 6.45% (well below the 10% limit). Ad_198 is excluded due to its higher cost_per_outcome ($20.56). We keep the approved cue, audience, placement, offer, destination, and CTA fixed, while proposing a clean single-variable follow-up test to shift the CTA highlight timing based on delivery_2015 segment engagement data."
+  }
+}

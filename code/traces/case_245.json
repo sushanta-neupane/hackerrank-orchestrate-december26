@@ -1,0 +1,142 @@
+{
+  "case_id": "case_245",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19791.09,
+  "opened_source_ids": [
+    "ad-limit_743",
+    "ad-limit_745",
+    "ad_33",
+    "ad_34",
+    "campaign_07",
+    "case_245",
+    "delivery_997",
+    "delivery_998",
+    "outcome-report_2051",
+    "outcome-report_2052",
+    "scope_449",
+    "scope_450",
+    "secondary-report_1066",
+    "secondary-report_1067"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4971,
+    "completion_tokens": 583,
+    "total_tokens": 5554,
+    "estimated_cost_usd": 0.000731,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_245",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "allocation_usd": 150,
+        "ad_variant_id": "ad_33"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": 661.25,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "net_value",
+          "value": 45.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 472
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": 661.25,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "net_value",
+          "value": 9.6,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 345
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Ad limit $150 for ad_33 in scope_449: Signed account finance terms for this full $150 booking. Contribution is $10.50 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.",
+        "source_id": "ad-limit_743"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_33 in scope_449: count=90. Historical spend $661.25. Outcomes per dollar = 90 / 661.25 = 0.1361. Projected outcomes for $150 = 150 * 0.1361 = 20.415 -> 20.",
+        "source_id": "outcome-report_2052"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_34 in scope_449: count=110. Historical spend $661.25. Outcomes per dollar = 110 / 661.25 = 0.1663. Projected outcomes for $150 = 150 * 0.1663 = 24.945 -> 24.",
+        "source_id": "outcome-report_2051"
+      },
+      {
+        "detail": "eligible_case_return_rate for ad_33 is 7.63% (<= 10%). eligible_case_return_rate for ad_34 is 7.25% (<= 10%). Both eligible.",
+        "source_id": "secondary-report_1066"
+      }
+    ],
+    "rationale": "Ad_33 projects 20 qualifying orders at $10.50 contribution each ($210 total) minus $150 reservation = $60 net value. Ad_34 projects 24 qualifying orders at $7.40 contribution each ($177.60 total) minus $150 reservation = $27.60 net value. Ad_33 is selected as it provides higher net value. Both ads meet the return rate guardrail."
+  }
+}

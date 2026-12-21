@@ -1,0 +1,133 @@
+{
+  "case_id": "case_413",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-09",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19259.69,
+  "opened_source_ids": [
+    "ad_127",
+    "ad_128",
+    "campaign_27",
+    "case_413",
+    "delivery_2241",
+    "delivery_2242",
+    "outcome-report_4709",
+    "outcome-report_4711",
+    "scope_1283",
+    "scope_1284",
+    "scope_1285",
+    "secondary-report_2269",
+    "secondary-report_2270"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4281,
+    "completion_tokens": 331,
+    "total_tokens": 4612,
+    "estimated_cost_usd": 0.000561,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_413",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "spend_usd": 923.49,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 333
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "spend_usd": 923.49,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 448
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4709",
+        "detail": "ad_127 achieved a lower cost_per_outcome ($4.66) compared to ad_128 ($5.70) while maintaining a compliant substitution rate (8.11% <= 10%)."
+      },
+      {
+        "source_id": "scope_1284",
+        "detail": "scope_1284 is the only eligible scope for the Northeast region with a $160 spend cap."
+      }
+    ],
+    "rationale": "Ad_127 is the optimal choice as it demonstrates a superior cost_per_outcome of $4.66 compared to ad_128's $5.70, while both ads successfully meet the secondary guardrail of a featured_bar_substitution_rate <= 10%. The entire $160 budget is allocated to ad_127 within the eligible scope_1284 to maximize retained orders. No further testing is proposed at this time as ad_127 provides a clear performance benchmark."
+  }
+}

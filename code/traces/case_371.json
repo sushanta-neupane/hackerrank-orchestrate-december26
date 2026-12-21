@@ -1,0 +1,141 @@
+{
+  "case_id": "case_371",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20222.4,
+  "opened_source_ids": [
+    "ad_75",
+    "ad_76",
+    "campaign_17",
+    "case_371",
+    "delivery_2208",
+    "delivery_2209",
+    "outcome-report_4640",
+    "outcome-report_4642",
+    "scope_1261",
+    "scope_1262",
+    "secondary-report_2239",
+    "secondary-report_2240"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4241,
+    "completion_tokens": 436,
+    "total_tokens": 4677,
+    "estimated_cost_usd": 0.000598,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_371",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "spend_usd": 600.88,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 175
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "spend_usd": 600.88,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 192
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad_copy",
+        "source_id": "campaign_17",
+        "reference": "The campaign brief highlights the need to reach small fleet buyers; referencing industry-standard efficiency metrics can increase relevance.",
+        "reason": "To improve engagement by mirroring successful industry benchmarks for fleet-focused test drive conversions.",
+        "ad_variant_id": "ad_75",
+        "proposed_change": "Incorporate a 'fleet efficiency' comparison metric to align with Ford Pro UK's engagement style."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_75 has a lower cost_per_outcome ($5.01) compared to ad_76 ($6.83) and meets the dealer_no_show_rate guardrail (14.29% <= 18%).",
+        "source_id": "outcome-report_4640"
+      },
+      {
+        "source_id": "scope_1261",
+        "detail": "Scope scope_1261 is the only eligible region (Greater London) with a $155 budget cap."
+      }
+    ],
+    "rationale": "Ad_75 is selected for the full $155 allocation because it demonstrates superior cost-efficiency ($5.01 vs $6.83) while maintaining a dealer no-show rate of 14.29%, well within the 18% guardrail. Ford Pro UK's engagement strategies are not directly applicable here as this is a Renault-specific campaign, but we recommend adapting copy to focus on fleet efficiency to drive higher-quality test drive bookings. No budget remains unallocated."
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "case_id": "case_632",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 12958.33,
+  "opened_source_ids": [
+    "ab-test_632",
+    "ad_168",
+    "ad_75",
+    "ad_76",
+    "arm_01",
+    "arm_02",
+    "campaign_17",
+    "case_632",
+    "delivery_625",
+    "delivery_626",
+    "outcome-report_1306",
+    "outcome-report_1308",
+    "scope_194",
+    "scope_195",
+    "secondary-report_718",
+    "secondary-report_719"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.05
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7470,
+    "completion_tokens": 755,
+    "total_tokens": 8225,
+    "estimated_cost_usd": 0.001049,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_632",
+    "allocations": [
+      {
+        "allocation_usd": 155,
+        "ad_variant_id": "ad_168",
+        "scope": {
+          "scope_id": "scope_194"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_194"
+        },
+        "spend_usd": 461.32,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 378
+        }
+      },
+      {
+        "ad_variant_id": "ad_168",
+        "scope": {
+          "scope_id": "scope_194"
+        },
+        "spend_usd": 461.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 420
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+        "element": "caption opening line",
+        "proposed_change": "Repeat the winning opening line (\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\") across other small fleet / van replacement campaigns or regional segments (such as West Midlands if eligible).",
+        "reason": "Controlled A/B testing proved this specific creative edit significantly lowered cost per outcome (from $9.61 to $4.44) without breaching secondary guardrails.",
+        "ad_variant_id": "ad_168",
+        "source_id": "ab-test_632"
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "Adding an opening action-oriented caption line (“Ask a participating dealer to book a Kangoo E-Tech electric test drive.”) improved cost per outcome from $9.61 (ad_75) down to $4.44 (ad_168) while keeping the dealer no-show rate within guardrails (17.14% <= 18%).",
+        "comparison_id": "ab-test_632",
+        "status": "analyzed",
+        "varied": [
+          "added an opening line to the existing ad copy"
+        ],
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_632",
+        "detail": "Case dossier parameters for case_632, objective cost_per_outcome, budget $155, guardrail dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "case_632",
+        "detail": "Canonical allocation of $155 to ad_168 in scope_194."
+      },
+      {
+        "source_id": "outcome-report_1308",
+        "detail": "Ad 168 outcome report in scope_194: 104 qualifying outcomes at $4.44 CPO and 17.14% no-show rate."
+      },
+      {
+        "detail": "Controlled A/B test comparison between control ad_75 and treatment ad_168 demonstrating the impact of adding the opening caption line.",
+        "source_id": "ab-test_632"
+      }
+    ],
+    "rationale": "We allocate the full $155 budget to ad_168 in scope_194, which achieved a superior cost per outcome of $4.44 while maintaining a dealer no-show rate of 17.14% (satisfying the <= 18% guardrail). The improvement is credited to a single creative edit: adding an action-oriented opening line to the ad caption (\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\"). This successful creative edit can be claimed and repeated across other small fleet van replacement campaigns and regional audiences."
+  }
+}

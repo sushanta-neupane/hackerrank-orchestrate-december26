@@ -1,0 +1,133 @@
+{
+  "case_id": "case_240",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 10239.7,
+  "opened_source_ids": [
+    "ad_135",
+    "ad_136",
+    "campaign_29",
+    "case_240",
+    "delivery_2103",
+    "delivery_2104",
+    "outcome-report_4418",
+    "outcome-report_4420",
+    "scope_1183",
+    "scope_1184",
+    "scope_1185",
+    "secondary-report_2152",
+    "secondary-report_2153"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4261,
+    "completion_tokens": 348,
+    "total_tokens": 4609,
+    "estimated_cost_usd": 0.000565,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_240",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1184"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1184"
+        },
+        "spend_usd": 425.6,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 160
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1184"
+        },
+        "spend_usd": 425.6,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 204
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_135 demonstrated a lower cost_per_outcome ($5.60) compared to ad_136 ($7.09) while maintaining a compliant first_exercise_test_failure_rate (10% <= 12%).",
+        "source_id": "outcome-report_4418"
+      },
+      {
+        "source_id": "case_240",
+        "detail": "Scope scope_1184 is the only eligible scope for the Northeast region with a $125 spend cap."
+      }
+    ],
+    "rationale": "Ad_135 is the optimal choice as it achieved a lower cost_per_outcome of $5.60 compared to ad_136's $7.09, while both ads successfully met the secondary guardrail of a first_exercise_test_failure_rate <= 12%. Given the $125 budget cap for the eligible scope_1184, the entire budget is allocated to ad_135 to maximize the number of first submitted reviews of passing agent changes. No further testing is proposed as the performance difference is clear and the budget is constrained."
+  }
+}

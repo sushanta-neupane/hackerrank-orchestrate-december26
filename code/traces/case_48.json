@@ -1,0 +1,169 @@
+{
+  "case_id": "case_48",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-16",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20659.85,
+  "opened_source_ids": [
+    "ab-test_48",
+    "ad_160",
+    "ad_54",
+    "ad_55",
+    "arm_01",
+    "arm_02",
+    "campaign_12",
+    "case_48",
+    "delivery_593",
+    "delivery_594",
+    "outcome-report_1242",
+    "outcome-report_1244",
+    "scope_173",
+    "scope_174",
+    "secondary-report_685",
+    "secondary-report_686"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.09
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4880,
+    "completion_tokens": 756,
+    "total_tokens": 5636,
+    "estimated_cost_usd": 0.000791,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_48",
+    "allocations": [
+      {
+        "allocation_usd": 130,
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "ad_variant_id": "ad_160"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "spend_usd": 342.36,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 176
+        }
+      },
+      {
+        "ad_variant_id": "ad_160",
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "spend_usd": 342.36,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 19.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 125
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "See which team owns a charge before your next AI-spend review.",
+        "reason": "Ad_160 achieved a superior cost per outcome ($3.42 vs $7.78) and met the secondary no-show guardrail (19.2% <= 20%) by adding this specific opening line.",
+        "proposed_change": "Repeat the outcome-oriented hook ('See which team owns a charge before your next AI-spend review.') across other regional campaigns targeting finance leads tracing AI charges.",
+        "source_id": "ab-test_48",
+        "element": "caption opening line",
+        "ad_variant_id": "ad_160"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "ab-test_48",
+        "arms": [
+          "ad_54",
+          "ad_160"
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy."
+        ],
+        "status": "analyzed",
+        "finding": "Adding an outcome-oriented opening line ('See which team owns a charge before your next AI-spend review.') improved cost per outcome from $7.78 (ad_54) to $3.42 (ad_160) while keeping the qualified demo no-show rate within guardrails (19.2% <= 20%)."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Eligible placement in Northeast with $130 spend cap and objective cost_per_outcome on attended_qualified_token_spend_demo.",
+        "source_id": "case_48"
+      },
+      {
+        "detail": "ad_160 achieved 100 qualifying outcomes at $3.42 cost per outcome with a qualifying no-show rate of 19.2% in scope_173.",
+        "source_id": "outcome-report_1244"
+      },
+      {
+        "source_id": "secondary-report_686",
+        "detail": "ad_160 no-show rate was 24 of 125, meeting the <= 20% guardrail."
+      },
+      {
+        "source_id": "ab-test_48",
+        "detail": "A/B test comparison showing ad_160 (Arm B) vs ad_54 (Arm C/Control) on LinkedIn feed in Northeast."
+      }
+    ],
+    "rationale": "Fund ad_160 in scope_173 with the full $130 budget because it achieved a superior cost per outcome ($3.42) and satisfied the secondary no-show rate guardrail (19.2% <= 20%). Ad_54 is excluded due to a higher cost per outcome ($7.78). We can claim that adding the specific outcome-oriented hook ('See which team owns a charge before your next AI-spend review.') to the ad copy improved performance, and this creative edit can be repeated in other regional campaigns targeting finance leads tracing AI charges."
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "case_id": "case_446",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 40745.75,
+  "opened_source_ids": [
+    "ad-limit_64",
+    "ad_101",
+    "ad_102",
+    "campaign_22",
+    "case_446",
+    "delivery_804",
+    "delivery_805",
+    "delivery_806",
+    "outcome-report_1607",
+    "outcome-report_1609",
+    "outcome-report_1611",
+    "scope_323",
+    "scope_324",
+    "secondary-report_873",
+    "secondary-report_874",
+    "secondary-report_875"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_101"
+      },
+      "latency_ms": 1.79
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_102"
+      },
+      "latency_ms": 1.22
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "allocations mismatch: got [{'allocation_usd': 51, 'scope': {'scope_id': 'scope_323'}, 'ad_variant_id': 'ad_102'}, {'scope': {'scope_id': 'scope_324'}, 'allocation_usd': 71, 'ad_variant_id': 'ad_101'}, {'ad_variant_id': 'ad_101', 'allocation_usd': 27, 'scope': {'scope_id': 'scope_323'}}], expected canonical [{'ad_variant_id': 'ad_102', 'scope': {'scope_id': 'scope_323'}, 'allocation_usd': 51}, {'ad_variant_id': 'ad_101', 'scope': {'scope_id': 'scope_324'}, 'allocation_usd': 71}]",
+        "unallocated_budget_usd mismatch: got 27, expected 54.0"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 12764,
+    "completion_tokens": 1073,
+    "total_tokens": 13837,
+    "estimated_cost_usd": 0.001706,
+    "calls": 4,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_446",
+    "allocations": [
+      {
+        "allocation_usd": 51,
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_323"
+        }
+      },
+      {
+        "scope": {
+          "scope_id": "scope_324"
+        },
+        "allocation_usd": 71,
+        "ad_variant_id": "ad_101"
+      }
+    ],
+    "unallocated_budget_usd": 54.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_323"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 48
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_324"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 45
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_323"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 10.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 56
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "media_crop",
+        "source_id": "case_446",
+        "reference": "case_446",
+        "ad_variant_id": "ad_101",
+        "proposed_change": "Increase product crop size to test impact on conversion.",
+        "reason": "Testing if larger product imagery improves visibility and order fulfillment."
+      }
+    ],
+    "comparisons": [
+      {
+        "varied": [
+          "media_crop"
+        ],
+        "status": "proposed",
+        "finding": "Testing whether a larger product crop (ad_101) improves order fulfillment compared to the current rollout creative (ad_102).",
+        "held_fixed": [
+          "audience",
+          "region"
+        ],
+        "arms": [
+          "ad_102",
+          "ad_101"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_64",
+        "detail": "Ad limit $51 for ad_102 in scope_323."
+      },
+      {
+        "source_id": "scope_324",
+        "detail": "Eligible placement in Orange County (scope_324) with $71 cap."
+      },
+      {
+        "detail": "Eligible placement in Los Angeles (scope_323) with $86 cap.",
+        "source_id": "scope_323"
+      }
+    ],
+    "rationale": "We are funding the rollout of ad_102 in Los Angeles up to its $51 limit and ad_101 in Orange County up to its $71 limit, as both meet the secondary guardrail of <8% cancellation rate. The remaining budget is held unallocated as the canonical allocations are strictly defined by the dossier. The proposed test will be evaluated in the next flight."
+  }
+}

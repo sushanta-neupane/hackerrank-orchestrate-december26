@@ -1,0 +1,195 @@
+{
+  "case_id": "case_500",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "elapsed_ms": 44309.02,
+  "opened_source_ids": [
+    "ad-limit_594",
+    "ad-limit_595",
+    "ad_139",
+    "ad_140",
+    "campaign_30",
+    "case_500",
+    "delivery_2443",
+    "delivery_2444",
+    "outcome-report_5122",
+    "outcome-report_5124",
+    "scope_1435",
+    "scope_1436",
+    "secondary-report_2454",
+    "secondary-report_2455"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.12
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4736,
+    "completion_tokens": 917,
+    "total_tokens": 5653,
+    "estimated_cost_usd": 0.001261,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_500",
+    "allocations": [
+      {
+        "allocation_usd": 75,
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1435"
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1436"
+        },
+        "allocation_usd": 55
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1435"
+        },
+        "spend_usd": 875.84,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.15,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 765
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1436"
+        },
+        "spend_usd": 875.84,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.93,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 392
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "held_fixed": [
+          "audience",
+          "channel",
+          "cta"
+        ],
+        "arms": [
+          "ad_139",
+          "ad_140"
+        ],
+        "finding": "Propose a controlled single-variable test comparing ad_139 ('check the result in your practice organization') against ad_140 ('verify its output') held under identical audience and placement scopes to test whether a specific result verification cue improves completed practice runs.",
+        "status": "proposed",
+        "comparison_id": null,
+        "varied": [
+          "creative_copy_verification_cue"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on first_verified_assigned_workflow_after_install; budget $130, cutoff 2026-11-11, guardrail workflow_verification_failure_rate <= 12%.",
+        "source_id": "case_500"
+      },
+      {
+        "detail": "Eligible placement in Northeast. Spend cap $90.",
+        "source_id": "scope_1435"
+      },
+      {
+        "detail": "Eligible placement in West Coast. Spend cap $75.",
+        "source_id": "scope_1436"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_139 in scope_1435: count=168.",
+        "source_id": "outcome-report_5122"
+      },
+      {
+        "source_id": "secondary-report_2454",
+        "detail": "workflow_verification_failure_rate was 70 of 765 over 3 days."
+      },
+      {
+        "source_id": "ad-limit_594",
+        "detail": "Ad limit $75 for ad_139 in scope_1435: Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2443",
+        "detail": "ad_139 ran in scope_1435 on 2026-10-26 and spent $875.84."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_140 in scope_1436: count=126.",
+        "source_id": "outcome-report_5124"
+      },
+      {
+        "detail": "workflow_verification_failure_rate was 35 of 392 over 3 days.",
+        "source_id": "secondary-report_2455"
+      },
+      {
+        "source_id": "ad-limit_595",
+        "detail": "Ad limit $55 for ad_140 in scope_1436: Current signed spend clearance for this placement."
+      },
+      {
+        "detail": "ad_140 ran in scope_1436 on 2026-10-26 and spent $875.84.",
+        "source_id": "delivery_2444"
+      }
+    ],
+    "rationale": "Both ad_139 in scope_1435 and ad_140 in scope_1436 meet the secondary guardrail with confirmed workflow verification failure rates of 9.15% and 8.93% (<= 12%), delivering primary costs per outcome of $5.21 and $6.95 respectively. Allocations are capped by their signed spend clearances ($75 for ad_139 and $55 for ad_140), fully distributing the $130 budget with $0 unallocated. To evaluate whether result verification cues improve practice runs, a clean single-variable comparison between ad_139 and ad_140 under controlled targeting is proposed for future testing."
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "case_id": "case_354",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 18873.7,
+  "opened_source_ids": [
+    "ad_54",
+    "ad_55",
+    "campaign_12",
+    "case_354",
+    "delivery_2196",
+    "delivery_2197",
+    "outcome-report_4614",
+    "outcome-report_4616",
+    "scope_1251",
+    "scope_1252",
+    "scope_1253",
+    "secondary-report_2230",
+    "secondary-report_2231"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4232,
+    "completion_tokens": 330,
+    "total_tokens": 4562,
+    "estimated_cost_usd": 0.000555,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_354",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "ad_variant_id": "ad_54",
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "spend_usd": 394.4,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 152
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "spend_usd": 394.4,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 15.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 204
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4614",
+        "detail": "ad_54 achieved a lower cost_per_outcome ($4.93) compared to ad_55 ($6.16) while maintaining a qualified_demo_no_show_rate of 18.42%, which is within the 20% guardrail."
+      },
+      {
+        "detail": "scope_1252 is the only eligible scope for the Northeast region with a $130 spend cap.",
+        "source_id": "scope_1252"
+      }
+    ],
+    "rationale": "Ad_54 is selected for the full $130 allocation because it demonstrates superior efficiency with a $4.93 cost_per_outcome compared to ad_55's $6.16, while successfully meeting the secondary guardrail of a <20% no-show rate. The past campaign performance provides a reliable benchmark, confirming ad_54's effectiveness in driving qualified demos within the Northeast region. No further budget is available for additional testing or allocation."
+  }
+}

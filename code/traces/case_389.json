@@ -1,0 +1,149 @@
+{
+  "case_id": "case_389",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 12755.78,
+  "opened_source_ids": [
+    "ad_54",
+    "ad_55",
+    "campaign_12",
+    "case_389",
+    "delivery_1116",
+    "delivery_1117",
+    "outcome-report_2326",
+    "outcome-report_2327",
+    "scope_527",
+    "scope_528",
+    "secondary-report_2509",
+    "secondary-report_2510"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6692,
+    "completion_tokens": 537,
+    "total_tokens": 7229,
+    "estimated_cost_usd": 0.000884,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_389",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "allocation_usd": 130,
+        "scope": {
+          "scope_id": "scope_527"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "spend_usd": 187.77,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 75.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 75.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 80
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "spend_usd": 187.77,
+        "qualifying_outcomes": 57,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 72.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 75.0,
+          "meets_limit": false,
+          "numerator": 72,
+          "denominator": 100
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_55",
+        "reference": "target_company_share_of_booked_demos was 72 of 100 over 7 days.",
+        "source_id": "secondary-report_2510",
+        "element": "ad_copy",
+        "reason": "ad_55 failed the secondary guardrail with a 72% share of booked demos, whereas ad_54 successfully passed at 75%.",
+        "proposed_change": "Refine target company alignment to improve share of booked demos above the 75% guardrail."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_54 achieved target_company_share_of_booked_demos of 75% (60 of 80), meeting the >= 75% guardrail.",
+        "source_id": "secondary-report_2509"
+      },
+      {
+        "detail": "ad_55 failed the secondary guardrail with target_company_share_of_booked_demos of 72% (72 of 100).",
+        "source_id": "secondary-report_2510"
+      },
+      {
+        "detail": "Eligible placement in Northeast (scope_527) has a max spend limit of $130.",
+        "source_id": "scope_527"
+      },
+      {
+        "source_id": "outcome-report_2327",
+        "detail": "ad_54 qualifying outcomes count is 45 in scope_527."
+      }
+    ],
+    "rationale": "Ad ad_54 is funded for the full $130 budget in scope_527 because it successfully satisfies the secondary guardrail with a 75% target company share of booked demos (60/80). Ad ad_55 is excluded despite a lower cost per outcome ($3.29 vs $4.17) because it fails the mandatory guardrail at 72% (72/100). Creative recommendations are provided to improve ad_55's audience targeting alignment."
+  }
+}

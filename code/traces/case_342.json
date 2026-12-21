@@ -1,0 +1,196 @@
+{
+  "case_id": "case_342",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 30202.95,
+  "opened_source_ids": [
+    "ad_101",
+    "ad_102",
+    "campaign_22",
+    "case_342",
+    "delivery_1630",
+    "delivery_1631",
+    "delivery_1632",
+    "delivery_1633",
+    "outcome-report_3429",
+    "outcome-report_3431",
+    "outcome-report_3433",
+    "outcome-report_3435",
+    "scope_859",
+    "scope_860",
+    "scope_861",
+    "secondary-report_1699",
+    "secondary-report_1700",
+    "secondary-report_1701",
+    "secondary-report_1702"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "evidence_refs[0] cites unopened/unknown source_id 'decision_metrics'"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 8673,
+    "completion_tokens": 686,
+    "total_tokens": 9359,
+    "estimated_cost_usd": 0.001142,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_342",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "allocation_usd": 135,
+        "ad_variant_id": "ad_101"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_859"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 472
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_859"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 17.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 1200
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 464
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.58,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 1165
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_101 in scope_860 has the lowest cost_per_outcome ($6.62) among all available options, well below the performance of ad_102 in the same scope ($20.97).",
+        "source_id": "case_342"
+      },
+      {
+        "detail": "The paid_pickup_cancellation_rate for ad_101 in scope_860 is 5.58%, which is within the 8% guardrail limit.",
+        "source_id": "secondary-report_1702"
+      }
+    ],
+    "rationale": "The most efficient delivery for the objective is ad_101 in scope_860, which achieved a cost_per_outcome of $6.62, significantly outperforming ad_102 in the same scope ($20.97). Both ads in scope_860 meet the secondary guardrail of a paid_pickup_cancellation_rate <= 8%. Scope_859 is excluded from further spend due to a $0 spend cap. Therefore, the entire $135 budget is allocated to ad_101 in scope_860."
+  }
+}

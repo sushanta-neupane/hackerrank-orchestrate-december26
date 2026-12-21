@@ -1,0 +1,136 @@
+{
+  "case_id": "case_390",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19578.26,
+  "opened_source_ids": [
+    "ad-limit_107",
+    "ad_117",
+    "ad_118",
+    "campaign_25",
+    "case_390",
+    "delivery_1119",
+    "delivery_1120",
+    "outcome-report_2332",
+    "outcome-report_2333",
+    "scope_529",
+    "secondary-report_1188",
+    "secondary-report_1189"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4239,
+    "completion_tokens": 325,
+    "total_tokens": 4564,
+    "estimated_cost_usd": 0.000554,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_390",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_529"
+        },
+        "allocation_usd": 75
+      }
+    ],
+    "unallocated_budget_usd": 75.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_529"
+        },
+        "spend_usd": 82.11,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 42
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_529"
+        },
+        "spend_usd": 82.11,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 50
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_118 has 11 confirmed qualifying outcomes, meeting the requirement of at least 9 outcomes.",
+        "source_id": "outcome-report_2332"
+      },
+      {
+        "source_id": "secondary-report_1189",
+        "detail": "ad_118 return rate is 8%, which is within the 10% guardrail."
+      },
+      {
+        "detail": "ad_118 is subject to a $75 spend limit in scope_529.",
+        "source_id": "ad-limit_107"
+      }
+    ],
+    "rationale": "Ad_118 is the only variant that meets the requirement of at least 9 confirmed outcomes (11 total) while maintaining a return rate of 8%, which is within the 10% guardrail. Ad_117 is excluded because it has no confirmed outcomes. The allocation for ad_118 is capped at $75 due to the active ad limit in scope_529, leaving $75 unallocated."
+  }
+}

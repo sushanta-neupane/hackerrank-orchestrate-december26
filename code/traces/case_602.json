@@ -1,0 +1,157 @@
+{
+  "case_id": "case_602",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 22236.66,
+  "opened_source_ids": [
+    "ad_131",
+    "ad_132",
+    "campaign_28",
+    "case_602",
+    "delivery_1905",
+    "delivery_1906",
+    "outcome-report_4006",
+    "outcome-report_4008",
+    "scope_1047",
+    "scope_1048",
+    "scope_1049",
+    "secondary-report_1974",
+    "secondary-report_1975"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.22
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4724,
+    "completion_tokens": 1591,
+    "total_tokens": 6315,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_602",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1047"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1047"
+        },
+        "spend_usd": 384.1,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.49,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 4.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 205
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1047"
+        },
+        "spend_usd": 384.1,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.49,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 584
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_602",
+        "detail": "Objective cost_per_outcome on verified_first_sandbox_campaign_published; budget $120, cutoff 2026-08-28, guardrail first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1047",
+        "detail": "Eligible placement in Texas, facebook_feed. Max spend $120. Only eligible scope (scope_1048 and scope_1049 are ineligible)."
+      },
+      {
+        "source_id": "outcome-report_4006",
+        "detail": "ad_131 in scope_1047: 110 qualifying outcomes (verified first sandbox campaign published)."
+      },
+      {
+        "source_id": "secondary-report_1974",
+        "detail": "ad_131 first_sandbox_publish_failure_rate = 10/205 = 4.88%, meets <=10% guardrail."
+      },
+      {
+        "source_id": "delivery_1905",
+        "detail": "ad_131 ran in scope_1047 on 2026-04-16, spent $384.1, cost_per_outcome $3.49 confirmed."
+      },
+      {
+        "source_id": "outcome-report_4008",
+        "detail": "ad_132 in scope_1047: 70 qualifying outcomes, cost_per_outcome $5.49 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1975",
+        "detail": "ad_132 first_sandbox_publish_failure_rate = 44/584 = 7.53%, meets <=10% guardrail."
+      },
+      {
+        "source_id": "delivery_1906",
+        "detail": "ad_132 ran in scope_1047 on 2026-04-16, spent $384.1, cost_per_outcome $5.49 confirmed."
+      }
+    ],
+    "rationale": "ad_131 in scope_1047 is the most efficient qualified delivery: it achieves $3.49 per verified first sandbox campaign published versus ad_132's $5.49, and its failure rate (4.88%) is well under the 10% guardrail. The only eligible scope is scope_1047 (Texas, facebook_feed) with a $120 cap, so the full $120 budget is allocated to ad_131 there; scopes 1048 and 1049 are ineligible and receive no spend. No A/B tests or video segment evidence exist to ground creative changes, so no creative recommendations are proposed."
+  }
+}

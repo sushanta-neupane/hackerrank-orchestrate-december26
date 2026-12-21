@@ -1,0 +1,157 @@
+{
+  "case_id": "case_491",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "elapsed_ms": 26018.1,
+  "opened_source_ids": [
+    "ad_131",
+    "ad_132",
+    "campaign_28",
+    "case_491",
+    "delivery_1783",
+    "delivery_1784",
+    "outcome-report_3746",
+    "outcome-report_3748",
+    "scope_963",
+    "scope_964",
+    "scope_965",
+    "secondary-report_1852",
+    "secondary-report_1853"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.23
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4192,
+    "completion_tokens": 594,
+    "total_tokens": 4786,
+    "estimated_cost_usd": 0.000985,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_491",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_964"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_964"
+        },
+        "spend_usd": 648.76,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 105,
+          "denominator": 1337
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_964"
+        },
+        "spend_usd": 648.76,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 196
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_491",
+        "detail": "Objective cost_per_outcome on verified_first_sandbox_campaign_published; budget $120, cutoff 2026-08-28, guardrail first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "detail": "Eligible placement in Texas. Spend cap $120.",
+        "source_id": "scope_964"
+      },
+      {
+        "source_id": "outcome-report_3746",
+        "detail": "Qualifying outcome report for ad_131 in scope_964: count=91."
+      },
+      {
+        "source_id": "secondary-report_1852",
+        "detail": "first_sandbox_publish_failure_rate was 105 of 1337 over 3 days."
+      },
+      {
+        "source_id": "delivery_1783",
+        "detail": "ad_131 ran in scope_964 on 2026-04-28 and spent $648.76."
+      },
+      {
+        "source_id": "outcome-report_3748",
+        "detail": "Qualifying outcome report for ad_132 in scope_964: count=182."
+      },
+      {
+        "source_id": "secondary-report_1853",
+        "detail": "first_sandbox_publish_failure_rate was 14 of 196 over 3 days."
+      },
+      {
+        "source_id": "delivery_1784",
+        "detail": "ad_132 ran in scope_964 on 2026-04-28 and spent $648.76."
+      }
+    ],
+    "rationale": "Ad ad_132 in scope_964 achieves the most efficient cost per outcome at $3.56 with 182 qualifying outcomes while satisfying the failure rate guardrail at 7.14% (<= 10%). Ad ad_131 is less efficient at $7.13 per outcome despite meeting the guardrail at 7.85%. Therefore, the full $120 budget is allocated to ad_132 in scope_964, leaving $0 unallocated."
+  }
+}

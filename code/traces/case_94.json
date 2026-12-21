@@ -1,0 +1,134 @@
+{
+  "case_id": "case_94",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19810.38,
+  "opened_source_ids": [
+    "ad_71",
+    "ad_72",
+    "campaign_16",
+    "case_94",
+    "delivery_1371",
+    "delivery_1373",
+    "outcome-report_2887",
+    "outcome-report_2891",
+    "scope_689",
+    "scope_690",
+    "scope_691",
+    "scope_692",
+    "secondary-report_1440",
+    "secondary-report_1442"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4262,
+    "completion_tokens": 355,
+    "total_tokens": 4617,
+    "estimated_cost_usd": 0.000568,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_94",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "allocation_usd": 150,
+        "scope": {
+          "scope_id": "scope_692"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_690"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 430
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_692"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 765
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_94",
+        "detail": "ad_71 in scope_692 achieved the lowest cost_per_outcome of $7.04 (qualifying outcomes = 70) while meeting the invalid_campaign_code_rate guardrail (7.84% <= 10%)."
+      },
+      {
+        "detail": "ad_72 in scope_690 had a higher cost_per_outcome of $12.32 (qualifying outcomes = 40) with invalid_campaign_code_rate of 8.14%.",
+        "source_id": "case_94"
+      }
+    ],
+    "rationale": "Ad ad_71 in scope_692 (Nashik) is funded with the full $150 budget because it delivers the most efficient cost_per_outcome ($7.04) while comfortably satisfying the invalid_campaign_code_rate secondary guardrail (7.84% <= 10%). Ad ad_72 in scope_690 (Parbhani) is excluded due to a higher cost_per_outcome ($12.32). Regional breakdown matters as local parlour response rates differ across cities."
+  }
+}

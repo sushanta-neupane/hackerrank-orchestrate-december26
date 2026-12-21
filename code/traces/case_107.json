@@ -1,0 +1,165 @@
+{
+  "case_id": "case_107",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20378.82,
+  "opened_source_ids": [
+    "ab-test_107",
+    "ad_156",
+    "ad_41",
+    "ad_42",
+    "arm_01",
+    "arm_02",
+    "campaign_09",
+    "case_107",
+    "delivery_573",
+    "delivery_574",
+    "delivery_575",
+    "outcome-report_1202",
+    "outcome-report_1204",
+    "outcome-report_1206",
+    "scope_160",
+    "scope_161",
+    "secondary-report_664",
+    "secondary-report_665",
+    "secondary-report_666"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.18
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5103,
+    "completion_tokens": 601,
+    "total_tokens": 5704,
+    "estimated_cost_usd": 0.00075,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_107",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_156",
+        "allocation_usd": 160,
+        "scope": {
+          "scope_id": "scope_160"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 552
+        }
+      },
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 936
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "case_107",
+        "reason": "Drives lower cost per outcome ($3.47 vs $7.28) while maintaining return rate compliance (8.55% <= 10%).",
+        "ad_variant_id": "ad_156",
+        "element": "caption",
+        "proposed_change": "Retain the group chat hook caption 'See what happens to your group chats when you switch to the Fold8.' as validated by ad_156.",
+        "reference": "ad_156 caption variant"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "ab-test_107",
+        "finding": "ad_156 outperforms ad_41 with a superior cost per outcome ($3.47 vs $7.28) while comfortably satisfying the eligible_fold8_return_rate guardrail (8.55% <= 10%).",
+        "varied": [
+          "The incumbent retains the original first sentence.",
+          "The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence."
+        ],
+        "status": "analyzed",
+        "arms": [
+          "ad_41",
+          "ad_156"
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_107",
+        "detail": "ad_156 achieved cost_per_outcome of $3.47 with 168 qualifying outcomes and eligible_fold8_return_rate of 8.55% (<= 10%), earning the California booking allocation."
+      },
+      {
+        "detail": "Scope scope_160 in California permits up to $160 spend.",
+        "source_id": "scope_160"
+      }
+    ],
+    "rationale": "Ad_156 earns the $160 California booking allocation in scope_160 because it delivers superior cost per outcome ($3.47) and satisfies the secondary return rate guardrail (8.55% <= 10%). Ad_41 is excluded due to its higher cost per outcome ($7.28). The winning group chat hook copy from ad_156 carries forward for future optimization."
+  }
+}

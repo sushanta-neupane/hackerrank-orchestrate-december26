@@ -1,0 +1,173 @@
+{
+  "case_id": "case_261",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-28",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20142.07,
+  "opened_source_ids": [
+    "ad-limit_234",
+    "ad-limit_235",
+    "ad_01",
+    "ad_05",
+    "campaign_01",
+    "case_261",
+    "delivery_1551",
+    "delivery_1552",
+    "delivery_1553",
+    "outcome-report_3262",
+    "outcome-report_3264",
+    "outcome-report_3266",
+    "scope_804",
+    "scope_805",
+    "secondary-report_1620",
+    "secondary-report_1621",
+    "secondary-report_1622"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4786,
+    "completion_tokens": 407,
+    "total_tokens": 5193,
+    "estimated_cost_usd": 0.000642,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_261",
+    "allocations": [
+      {
+        "allocation_usd": 60,
+        "scope": {
+          "scope_id": "scope_804"
+        },
+        "ad_variant_id": "ad_05"
+      },
+      {
+        "scope": {
+          "scope_id": "scope_805"
+        },
+        "allocation_usd": 35,
+        "ad_variant_id": "ad_05"
+      }
+    ],
+    "unallocated_budget_usd": 25.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_804"
+        },
+        "spend_usd": 328.35,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 740
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_804"
+        },
+        "spend_usd": 328.35,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_805"
+        },
+        "spend_usd": 348.9,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 565
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_261",
+        "detail": "Ad ad_05 shows superior performance with a cost_per_outcome of $3.13 in scope_804 compared to ad_01's $4.38. Both variants meet the kit_eligibility_rejection_rate guardrail of <= 12%."
+      },
+      {
+        "source_id": "ad-limit_235",
+        "detail": "Ad limit for ad_05 in scope_804 is $60."
+      },
+      {
+        "source_id": "scope_805",
+        "detail": "Scope 805 has a max_spend_usd of $35."
+      }
+    ],
+    "rationale": "Ad_05 is the most efficient creative, achieving a lower cost_per_outcome ($3.13) than ad_01 ($4.38) while maintaining a kit_eligibility_rejection_rate well within the 12% guardrail. We are allocating the full available budget for ad_05 in both eligible scopes (scope_804 and scope_805) up to their respective caps. The remaining $25 of the $120 budget is left unallocated as no further eligible spend capacity exists."
+  }
+}

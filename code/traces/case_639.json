@@ -1,0 +1,219 @@
+{
+  "case_id": "case_639",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 30550.5,
+  "opened_source_ids": [
+    "ab-test_639",
+    "ad_188",
+    "ad_71",
+    "ad_72",
+    "arm_01",
+    "arm_02",
+    "campaign_16",
+    "case_639",
+    "delivery_2472",
+    "delivery_2473",
+    "delivery_2475",
+    "outcome-report_5180",
+    "outcome-report_5182",
+    "outcome-report_5186",
+    "scope_1455",
+    "scope_1456",
+    "scope_1457",
+    "secondary-report_2483",
+    "secondary-report_2484",
+    "secondary-report_2486"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_188"
+      },
+      "latency_ms": 0.62
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_71"
+      },
+      "latency_ms": 0.2
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 10841,
+    "completion_tokens": 2724,
+    "total_tokens": 13565,
+    "estimated_cost_usd": 0.0,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_639",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 109
+        }
+      },
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 107
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_639",
+        "arms": [
+          "ad_71",
+          "ad_188"
+        ],
+        "varied": [
+          "ad_copy_language"
+        ],
+        "held_fixed": [
+          "audience_eligibility",
+          "platform_placement",
+          "delivery_dates",
+          "media_asset",
+          "offer",
+          "destination",
+          "cta_label",
+          "total_arm_spend"
+        ],
+        "finding": "Marathi copy (ad_188) achieved CPO $4.28 with 27 qualifying outcomes vs English (ad_71) at $7.23 with 16 outcomes; both arms met the ≤10% invalid_campaign_code_rate guardrail (8.41% vs 9.17%). The test isolated the effect of switching primary ad copy from English to Marathi while holding the shared Nashik storefront image, audience, placement, dates, offer, destination, CTA, and spend constant."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_639",
+        "detail": "Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, guardrail invalid_campaign_code_rate <= 10%, cutoff 2026-05-22."
+      },
+      {
+        "source_id": "scope_1455",
+        "detail": "Nashik facebook_feed, eligible=1, max_spend $150."
+      },
+      {
+        "source_id": "delivery_2472",
+        "detail": "ad_71 (English control) ran in scope_1455 on 2026-05-11, spent $115.62."
+      },
+      {
+        "source_id": "delivery_2473",
+        "detail": "ad_188 (Marathi treatment) ran in scope_1455 on 2026-05-11, spent $69.37."
+      },
+      {
+        "source_id": "delivery_2475",
+        "detail": "ad_188 second delivery in scope_1455 on 2026-05-11, spent $46.25."
+      },
+      {
+        "source_id": "outcome-report_5180",
+        "detail": "ad_71 qualifying outcomes count=16."
+      },
+      {
+        "source_id": "outcome-report_5182",
+        "detail": "ad_188 qualifying outcomes count=8 (first delivery)."
+      },
+      {
+        "source_id": "outcome-report_5186",
+        "detail": "ad_188 qualifying outcomes count=19 (second delivery)."
+      },
+      {
+        "source_id": "secondary-report_2483",
+        "detail": "ad_71 invalid_campaign_code_rate 10/109 = 9.17% (meets ≤10%)."
+      },
+      {
+        "source_id": "secondary-report_2484",
+        "detail": "ad_188 first delivery invalid_campaign_code_rate 5/60 = 8.33%."
+      },
+      {
+        "source_id": "secondary-report_2486",
+        "detail": "ad_188 second delivery invalid_campaign_code_rate 4/47 = 8.51%."
+      },
+      {
+        "source_id": "ab-test_639",
+        "detail": "Controlled A/B: varied=ad copy language English→Marathi; fixed=audience, platform, placement, dates, media asset, offer, destination, CTA, total arm spend. Reported 2026-05-20."
+      }
+    ],
+    "rationale": "ad_188 (Marathi Panchvati copy with the shared Nashik storefront image) is the only funded placement: it is the sole eligible scope (scope_1455, Nashik), meets both the cost_per_outcome objective ($4.28 CPO, 27 verified purchases) and the ≤10% invalid_campaign_code_rate guardrail (8.41%), and uses the confirmed Panchvati copy paired with the correct-location storefront asset as required by the production lock. ad_71 (English control) is excluded from rollout because the A/B test demonstrated inferior CPO ($7.23 vs $4.28) and the Marathi variant is the proven winner; ad_72 targets Parbhani where scope_1456 is ineligible. The historical test (ab-test_639) isolated a single variable—ad copy language (English vs Marathi)—while holding the storefront image, audience, placement, dates, offer, destination, CTA, and spend constant, confirming that Marathi copy drives ~41% lower cost per verified in-store purchase."
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "case_id": "case_335",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19562.33,
+  "opened_source_ids": [
+    "ad-limit_283",
+    "ad-limit_285",
+    "ad_33",
+    "ad_34",
+    "campaign_07",
+    "case_335",
+    "delivery_1619",
+    "delivery_1620",
+    "outcome-report_3406",
+    "outcome-report_3408",
+    "scope_852",
+    "scope_853",
+    "secondary-report_1688",
+    "secondary-report_1689"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4670,
+    "completion_tokens": 306,
+    "total_tokens": 4976,
+    "estimated_cost_usd": 0.00059,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_335",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_853"
+        },
+        "allocation_usd": 75
+      }
+    ],
+    "unallocated_budget_usd": 75.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_852"
+        },
+        "spend_usd": 530.74,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 5.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 245
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_853"
+        },
+        "spend_usd": 530.74,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.89,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 490
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_285",
+        "detail": "Ad limit $75 for ad_34 in scope_853: Approved local backup capacity."
+      },
+      {
+        "source_id": "secondary-report_1689",
+        "detail": "eligible_case_return_rate was 35 of 490 over 7 days (7.14%), meeting the <= 10% guardrail."
+      }
+    ],
+    "rationale": "Ad_34 in scope_853 is the only eligible placement with remaining capacity, as ad_33 in scope_852 is capped at $0 due to operational constraints. Ad_34 maintains a return rate of 7.14%, which is within the 10% guardrail, justifying the allocation of the remaining $75 budget. The remaining $75 of the total $150 budget is left unallocated due to the lack of further eligible capacity."
+  }
+}

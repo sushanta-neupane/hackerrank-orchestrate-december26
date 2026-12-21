@@ -1,0 +1,168 @@
+{
+  "case_id": "case_47",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20073.34,
+  "opened_source_ids": [
+    "ab-test_47",
+    "ad_162",
+    "ad_58",
+    "ad_61",
+    "arm_01",
+    "arm_02",
+    "campaign_13",
+    "case_47",
+    "delivery_599",
+    "delivery_600",
+    "outcome-report_1254",
+    "outcome-report_1256",
+    "scope_177",
+    "scope_178",
+    "secondary-report_691",
+    "secondary-report_692"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.12
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4761,
+    "completion_tokens": 632,
+    "total_tokens": 5393,
+    "estimated_cost_usd": 0.000729,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_47",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "allocation_usd": 135,
+        "ad_variant_id": "ad_162"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": 453.12,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 11.24,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 356
+        }
+      },
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": 453.12,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 372
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_162",
+        "element": "caption opening line",
+        "proposed_change": "Keep the opening line 'Open the preview and check both publishing destinations.' in future placements targeting similar teams.",
+        "source_id": "ab-test_47",
+        "reference": "Arm B caption opening line",
+        "reason": "The controlled A/B test demonstrated superior cost_per_outcome ($4.36 vs $9.44) while meeting the two-channel publication failure rate guardrail (10.75% <= 12%)."
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "Adding the opening line 'Open the preview and check both publishing destinations.' improved first verified two-channel cross-posts and lowered cost per outcome ($4.36 vs $9.44) while maintaining the failure rate guardrail (10.75% <= 12%).",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_47",
+        "detail": "Ad ad_162 achieved cost_per_outcome of $4.36 with a qualifying outcome count of 104 and a two_channel_publication_failure_rate of 10.75% (meeting the <= 12% guardrail)."
+      },
+      {
+        "detail": "Controlled A/B test ab-test_47 compared control ad_58 and treatment ad_162, showing the single creative edit in ad_162 improved outcomes.",
+        "source_id": "ab-test_47"
+      }
+    ],
+    "rationale": "Ad_162 is fully funded at its $135 cap in scope_177 because it delivered superior cost per outcome ($4.36) and safely met the two-channel publication failure rate guardrail (10.75% <= 12%). Ad_58 is excluded due to higher cost per outcome ($9.44). We claim that adding the preview-focused opening line to the caption successfully improved cross-post verification, and this creative edit can be repeated in future US Eastern campaigns targeting small marketing teams."
+  }
+}

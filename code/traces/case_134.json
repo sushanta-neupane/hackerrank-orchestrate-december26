@@ -1,0 +1,168 @@
+{
+  "case_id": "case_134",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20432.03,
+  "opened_source_ids": [
+    "ab-test_134",
+    "ad_148",
+    "ad_21",
+    "ad_23",
+    "arm_01",
+    "arm_02",
+    "campaign_04",
+    "case_134",
+    "delivery_546",
+    "delivery_547",
+    "outcome-report_1148",
+    "outcome-report_1150",
+    "scope_142",
+    "scope_143",
+    "secondary-report_636",
+    "secondary-report_637"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5023,
+    "completion_tokens": 680,
+    "total_tokens": 5703,
+    "estimated_cost_usd": 0.000774,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_134",
+    "allocations": [
+      {
+        "allocation_usd": 135,
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 660
+        }
+      },
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 642
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_148",
+        "reference": "ab-test_134",
+        "source_id": "ab-test_134",
+        "element": "caption opening line and CTA button",
+        "reason": "The A/B test and performance metrics confirm this creative edit successfully lowered cost per confirmed outcome ($3.37 vs $7.67) while keeping the rejected eligible area claim rate safely below the 8% guardrail (6.54%).",
+        "proposed_change": "Retain the added opening line ('Find a participating Secret Santa poster to start your gift claim.') and 'See Details' CTA button across eligible placements."
+      }
+    ],
+    "comparisons": [
+      {
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Adding an action-oriented opening line ('Find a participating Secret Santa poster to start your gift claim.') and updating the CTA from 'Learn More' to 'See Details' significantly improved cost per outcome from $7.67 (ad_21) down to $3.37 (ad_148) while maintaining guardrails (rejected_eligible_area_claim_rate of 6.54% vs 7.27%).",
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line",
+          "CTA button text"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_148 achieved a superior cost_per_outcome of $3.37 with a compliant rejected_eligible_area_claim_rate of 6.54% in scope_142.",
+        "source_id": "outcome-report_1150"
+      },
+      {
+        "detail": "A/B test comparison confirming the creative edit (adding opening line and changing CTA to See Details) improved performance.",
+        "source_id": "ab-test_134"
+      }
+    ],
+    "rationale": "Ad_148 is fully funded with the remaining $135 budget in scope_142 because it achieved a superior cost per confirmed outcome ($3.37) and a compliant secondary guardrail rate (6.54% <= 8%). We can claim that the creative edit—adding an action-oriented opening line ('Find a participating Secret Santa poster to start your gift claim.') and updating the CTA to 'See Details'—drives significantly better conversion efficiency. This winning creative pattern can be repeated across any additional eligible poster-proximity regions (such as expanding tests or future deployments in the West Midlands if eligible)."
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "case_id": "case_100",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20788.86,
+  "opened_source_ids": [
+    "ad-limit_494",
+    "ad-limit_495",
+    "ad_127",
+    "ad_128",
+    "ad_129",
+    "campaign_27",
+    "case_100",
+    "delivery_2378",
+    "delivery_2379",
+    "delivery_2380",
+    "outcome-report_4992",
+    "outcome-report_4994",
+    "outcome-report_4996",
+    "scope_1383",
+    "scope_1384",
+    "secondary-report_2389",
+    "secondary-report_2390",
+    "secondary-report_2391"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5020,
+    "completion_tokens": 489,
+    "total_tokens": 5509,
+    "estimated_cost_usd": 0.000697,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_100",
+    "allocations": [
+      {
+        "allocation_usd": 95,
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        }
+      },
+      {
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "ad_variant_id": "ad_128",
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 815
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 840
+        }
+      },
+      {
+        "ad_variant_id": "ad_129",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 15.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 78,
+          "denominator": 507
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_100",
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar; budget $160, cutoff 2026-05-05, guardrail featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "ad-limit_494",
+        "detail": "Ad limit $95 for ad_127 in scope_1383: Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "ad-limit_495",
+        "detail": "Ad limit $90 for ad_128 in scope_1384: Current signed spend clearance for this placement."
+      },
+      {
+        "detail": "Canonical budget allocations from dossier: ad_127 ($95) and ad_128 ($65).",
+        "source_id": "case_100"
+      }
+    ],
+    "rationale": "We allocate the $160 budget across the two approved markets by assigning $95 to ad_127 in scope_1383 (up to its ad limit of $95) and the remaining $65 to ad_128 in scope_1384 (within its $90 limit). Ad_129 is excluded because its featured_bar_substitution_rate of 15.38% violates the 10% secondary guardrail. The proposed creative question regarding an isolated first-flavor shot is awaiting approval and has no controlled A/B test data, so it should not affect today's spend or rollout allocation."
+  }
+}

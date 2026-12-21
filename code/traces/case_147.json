@@ -1,0 +1,149 @@
+{
+  "case_id": "case_147",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19746.54,
+  "opened_source_ids": [
+    "ad_54",
+    "ad_55",
+    "campaign_12",
+    "case_147",
+    "delivery_909",
+    "delivery_910",
+    "outcome-report_1848",
+    "outcome-report_1850",
+    "scope_391",
+    "scope_392",
+    "secondary-report_978",
+    "secondary-report_979"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.24
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4152,
+    "completion_tokens": 505,
+    "total_tokens": 4657,
+    "estimated_cost_usd": 0.000617,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_147",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "ad_variant_id": "ad_55",
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "spend_usd": 307.44,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 21.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": false,
+          "numerator": 42,
+          "denominator": 200
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "spend_usd": 307.44,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.49,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 100
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "cta",
+        "source_id": "secondary-report_979",
+        "ad_variant_id": "ad_55",
+        "reference": "secondary-report_979",
+        "reason": "ad_55 meets the no-show guardrail while ad_54 fails.",
+        "proposed_change": "Keep 'Request a demo' CTA as it aligns with qualified attendee conversion."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_55 meets the qualified_demo_no_show_rate guardrail of 18% <= 20% in scope_391, whereas ad_54 fails with 21% no-show rate.",
+        "source_id": "secondary-report_979"
+      },
+      {
+        "detail": "Eligible placement in Northeast has a maximum spend cap of $130 for scope_391.",
+        "source_id": "scope_391"
+      },
+      {
+        "source_id": "outcome-report_1850",
+        "detail": "Outcome report for ad_55 shows 56 qualifying outcomes in scope_391."
+      },
+      {
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo; budget $130, cutoff 2026-01-17, guardrail qualified_demo_no_show_rate <= 20%.",
+        "source_id": "case_147"
+      }
+    ],
+    "rationale": "Ad_55 is funded with the full $130 budget in scope_391 because it meets the secondary guardrail with a qualified demo no-show rate of 18% (<= 20%). Ad_54 is disqualified from receiving the new budget allocation because its no-show rate of 21% exceeds the 20% limit. There are no active controlled A/B tests or remaining unallocated budget."
+  }
+}

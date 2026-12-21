@@ -1,0 +1,140 @@
+{
+  "case_id": "case_487",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-27",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "elapsed_ms": 25557.81,
+  "opened_source_ids": [
+    "ad-limit_114",
+    "ad_01",
+    "ad_05",
+    "campaign_01",
+    "case_487",
+    "delivery_1190",
+    "delivery_1191",
+    "outcome-report_2490",
+    "outcome-report_2491",
+    "scope_576",
+    "secondary-report_1259",
+    "secondary-report_1260"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4217,
+    "completion_tokens": 426,
+    "total_tokens": 4643,
+    "estimated_cost_usd": 0.000888,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_487",
+    "allocations": [
+      {
+        "allocation_usd": 60,
+        "scope": {
+          "scope_id": "scope_576"
+        },
+        "ad_variant_id": "ad_05"
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_576"
+        },
+        "spend_usd": 89.35,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 105
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_576"
+        },
+        "spend_usd": 89.35,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 81
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_05 achieved 11 qualifying outcomes with a confirmed cost per outcome of $8.12 in scope_576, satisfying the primary objective and minimum outcome requirement of 9.",
+        "source_id": "outcome-report_2490"
+      },
+      {
+        "source_id": "secondary-report_1260",
+        "detail": "ad_05 achieved a confirmed kit eligibility rejection rate of 9.88% (8 of 81), which meets the secondary guardrail threshold of <= 12%."
+      },
+      {
+        "detail": "ad_05 is subject to an active ad limit ceiling of $60 in scope_576.",
+        "source_id": "ad-limit_114"
+      },
+      {
+        "detail": "ad_01 primary cost per outcome status is pending with null confirmed outcomes, excluding it from funding.",
+        "source_id": "outcome-report_2491"
+      }
+    ],
+    "rationale": "Ad ad_05 in scope_576 is funded at its active approved spend ceiling of $60 because it meets the minimum outcome threshold with 11 confirmed outcomes ($8.12 cost per outcome) and satisfies the secondary rejection rate guardrail at 9.88% (<= 12%). Ad ad_01 is excluded from budget allocation because its primary cost per outcome status is pending without confirmed outcomes. The remaining $60 of the total $120 budget remains unallocated due to the $60 cap on ad_05."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 24280.59,
+  "opened_source_ids": [
+    "ad-limit_626",
+    "ad-limit_629",
+    "ad_12",
+    "ad_13",
+    "ad_146",
+    "campaign_03",
+    "case_236",
+    "delivery_2097",
+    "delivery_2098",
+    "outcome-report_4406",
+    "outcome-report_4408",
+    "scope_1179",
+    "scope_1180",
+    "secondary-report_2146",
+    "secondary-report_2147",
+    "video-segment_449",
+    "video-segment_450",
+    "video-segment_451",
+    "video-segment_475"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5102,
+    "completion_tokens": 484,
+    "total_tokens": 5586,
+    "estimated_cost_usd": 0.000704,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_236",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "spend_usd": 666.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 408
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "spend_usd": 666.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 368
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Focus on the 4000ms-7800ms segment for the opening.",
+        "ad_variant_id": "ad_12",
+        "element": "video_opening",
+        "reference": "video-segment_451",
+        "reason": "The video segment report shows the highest CTA clicks (244) in the 4000ms-7800ms segment compared to the initial 0-3000ms segment (114 clicks). Bringing this high-performing segment to the opening should improve engagement.",
+        "source_id": "video-segment_451"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_629",
+        "detail": "Seattle mobile video clearance allows $130 for ad_12. ad_13 is capped at $105. ad_12 meets the seven_day_uninstall_rate guardrail (6.52% <= 10%)."
+      },
+      {
+        "source_id": "video-segment_451",
+        "detail": "Video segment report shows segment 4000ms-7800ms (video-segment_451) has the highest CTA clicks (244)."
+      }
+    ],
+    "rationale": "Ad_12 is selected for the final Seattle slot because it has a higher spend limit ($130) compared to ad_13 ($105) and meets all performance guardrails, including a 6.52% seven-day uninstall rate. Ad_13 is excluded due to its lower spend cap. For future testing, I recommend moving the high-performing 4000ms-7800ms video segment to the opening, as it generated significantly more CTA clicks than the current opening segment."
+  }
+}

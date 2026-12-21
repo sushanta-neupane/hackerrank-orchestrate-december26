@@ -1,0 +1,148 @@
+{
+  "case_id": "case_188",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 22795.34,
+  "opened_source_ids": [
+    "ad-limit_662",
+    "ad-limit_665",
+    "ad_153",
+    "ad_33",
+    "ad_34",
+    "campaign_07",
+    "case_188",
+    "delivery_2065",
+    "delivery_2066",
+    "outcome-report_4340",
+    "outcome-report_4342",
+    "scope_1156",
+    "scope_1157",
+    "secondary-report_2119",
+    "secondary-report_2120"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.22
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5193,
+    "completion_tokens": 512,
+    "total_tokens": 5705,
+    "estimated_cost_usd": 0.000724,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_188",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "spend_usd": 539.52,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 400
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "spend_usd": 539.52,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 424
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "image_content",
+        "proposed_change": "Use a single image showing a real hand holding the dark-red case with the camera cutout visible. Remove all other colorway variations.",
+        "source_id": "ad-limit_665",
+        "ad_variant_id": "ad_33",
+        "reason": "The ad limit explicitly requires a single image of the dark-red case with a visible camera cutout, prohibiting the multi-colorway cover.",
+        "reference": "ad-limit_665"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_188",
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order; budget $150, cutoff 2026-05-15, guardrail eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1156",
+        "detail": "Eligible placement in Mumbai. Spend cap $150."
+      },
+      {
+        "detail": "Ad limit $150 for ad_33 in scope_1156: The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.",
+        "source_id": "ad-limit_665"
+      }
+    ],
+    "rationale": "Ad_33 is selected for the Mumbai placement (scope_1156) as it meets the return rate guardrail (8% <= 10%) and aligns with the $150 budget limit. The creative must be restricted to a single image of the dark-red case with a visible camera cutout, as mandated by the ad limit, to ensure compliance with the approved render. Ad_34 is excluded due to a lower spend cap ($118) and higher return rate (7.55% vs 8% for ad_33)."
+  }
+}

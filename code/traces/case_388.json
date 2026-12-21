@@ -1,0 +1,185 @@
+{
+  "case_id": "case_388",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-19",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20084.67,
+  "opened_source_ids": [
+    "ab-test_388",
+    "ad-limit_915",
+    "ad-limit_916",
+    "ad_216",
+    "ad_217",
+    "ad_90",
+    "arm_01",
+    "arm_02",
+    "campaign_19",
+    "case_388",
+    "delivery_2226",
+    "delivery_2227",
+    "outcome-report_5266",
+    "outcome-report_5267",
+    "scope_1273",
+    "scope_1274",
+    "secondary-report_2254",
+    "secondary-report_2255"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5437,
+    "completion_tokens": 660,
+    "total_tokens": 6097,
+    "estimated_cost_usd": 0.000808,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_388",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1273"
+        },
+        "ad_variant_id": "ad_216",
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1273"
+        },
+        "spend_usd": 509.04,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 469
+        }
+      },
+      {
+        "ad_variant_id": "ad_217",
+        "scope": {
+          "scope_id": "scope_1273"
+        },
+        "spend_usd": 509.04,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 448
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad_copy",
+        "reason": "The current English copy is performing well; testing a stronger hook could further lower the cost_per_outcome.",
+        "reference": "ad_216 copy: 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.'",
+        "proposed_change": "Test a more direct, benefit-driven headline while keeping the English body copy.",
+        "source_id": "ad_216",
+        "ad_variant_id": "ad_216"
+      }
+    ],
+    "comparisons": [
+      {
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination"
+        ],
+        "varied": [
+          "ad_copy_language"
+        ],
+        "arms": [
+          "ad_216",
+          "ad_217"
+        ],
+        "comparison_id": "ab-test_388",
+        "status": "analyzed",
+        "finding": "ad_216 (English copy) outperformed ad_217 (Telugu copy) with a lower cost_per_outcome (5.47 vs 7.38) while maintaining a safe delivery failure rate."
+      },
+      {
+        "arms": [
+          "ad_216",
+          "ad_216_v2"
+        ],
+        "finding": "Proposing a follow-up test to optimize the English copy for higher conversion.",
+        "varied": [
+          "ad_copy_headline"
+        ],
+        "status": "proposed",
+        "held_fixed": [
+          "ad_copy_language",
+          "media_path",
+          "cta"
+        ],
+        "comparison_id": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_216 outperformed ad_217 in cost_per_outcome (5.47 vs 7.38) and meets the delivery failure rate guardrail (7.46% <= 10%).",
+        "source_id": "outcome-report_5266"
+      },
+      {
+        "source_id": "ab-test_388",
+        "detail": "ab-test_388 confirms the performance difference between English and Telugu copy variants."
+      }
+    ],
+    "rationale": "Ad_216 is the clear winner based on the analyzed A/B test, delivering a lower cost_per_outcome of 5.47 compared to 7.38 for ad_217. Both ads meet the secondary guardrail for delivery failure rate. I am allocating the full $120 budget to ad_216 to maximize performance in the Hyderabad scope. A follow-up test is proposed to refine the English copy headline to further improve conversion efficiency."
+  }
+}

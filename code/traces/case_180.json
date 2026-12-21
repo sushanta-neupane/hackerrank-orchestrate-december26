@@ -1,0 +1,128 @@
+{
+  "case_id": "case_180",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20810.57,
+  "opened_source_ids": [
+    "ad_50",
+    "ad_51",
+    "campaign_11",
+    "case_180",
+    "delivery_940",
+    "delivery_941",
+    "outcome-report_1919",
+    "outcome-report_1921",
+    "scope_411",
+    "scope_412",
+    "secondary-report_1009",
+    "secondary-report_1010"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4182,
+    "completion_tokens": 283,
+    "total_tokens": 4465,
+    "estimated_cost_usd": 0.000532,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_180",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_411"
+        },
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_50"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_411"
+        },
+        "spend_usd": 1048.08,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "net_value",
+          "value": 4385.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 650
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_411"
+        },
+        "spend_usd": 1048.08,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "net_value",
+          "value": 2955.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 1100
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_50 achieved a higher net_value (4385.92) compared to ad_51 (2955.92) while maintaining a late_gift_delivery_rate of 8%, which meets the <= 8% guardrail.",
+        "source_id": "case_180"
+      }
+    ],
+    "rationale": "Ad_50 is selected for the $125 allocation because it demonstrates superior performance in net_value (4385.92) compared to ad_51 (2955.92) while remaining within the 8% late_gift_delivery_rate guardrail. Ad_51, while also compliant with the guardrail, yields lower net contribution. The allocation is restricted to scope_411 as it is the only eligible scope for the campaign."
+  }
+}

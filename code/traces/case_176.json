@@ -1,0 +1,141 @@
+{
+  "case_id": "case_176",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 22077.31,
+  "opened_source_ids": [
+    "ad_41",
+    "ad_42",
+    "campaign_09",
+    "case_176",
+    "delivery_2061",
+    "delivery_2062",
+    "outcome-report_4331",
+    "outcome-report_4333",
+    "scope_1154",
+    "scope_1155",
+    "secondary-report_2116",
+    "secondary-report_2117"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4242,
+    "completion_tokens": 420,
+    "total_tokens": 4662,
+    "estimated_cost_usd": 0.000592,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_176",
+    "allocations": [
+      {
+        "allocation_usd": 160,
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "ad_variant_id": "ad_41"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "spend_usd": 1205.36,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 507
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "spend_usd": 1205.36,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 693
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The current copy focuses on group chats; adding a specific competitor comparison can address user friction points regarding file migration.",
+        "proposed_change": "Incorporate a 'Google Pixel' comparison to highlight the ease of transferring photos and files.",
+        "ad_variant_id": "ad_41",
+        "reference": "The campaign brief emphasizes making the switch feel easier for people moving from another phone brand.",
+        "source_id": "campaign_09",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_41 has a lower cost_per_outcome ($6.18) compared to ad_42 ($8.43) and meets the return rate guardrail (7.69% <= 10%).",
+        "source_id": "outcome-report_4331"
+      },
+      {
+        "source_id": "campaign_09",
+        "detail": "The campaign brief defines the qualifying outcome as one paid, fulfilled order per household after returns settle."
+      }
+    ],
+    "rationale": "Ad_41 is the optimal choice for the remaining $160 budget because it demonstrates a superior cost_per_outcome ($6.18) and maintains a healthy return rate (7.69%) well within the 10% guardrail. Ad_42 is excluded due to its higher cost_per_outcome. A creative recommendation is proposed to test a 'Google Pixel' comparison to further reduce friction for switchers, aligning with the campaign's goal of making the switch easier."
+  }
+}

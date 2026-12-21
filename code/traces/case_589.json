@@ -1,0 +1,170 @@
+{
+  "case_id": "case_589",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20093.89,
+  "opened_source_ids": [
+    "ad-limit_461",
+    "ad-limit_463",
+    "ad_50",
+    "ad_51",
+    "campaign_11",
+    "case_589",
+    "delivery_1888",
+    "delivery_1889",
+    "outcome-report_3971",
+    "outcome-report_3973",
+    "scope_1037",
+    "scope_1038",
+    "secondary-report_1957",
+    "secondary-report_1958"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.18
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4995,
+    "completion_tokens": 2072,
+    "total_tokens": 7067,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_589",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1037"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1037"
+        },
+        "spend_usd": 1646.88,
+        "qualifying_outcomes": 352,
+        "primary": {
+          "name": "net_value",
+          "value": 7505.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 945
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1038"
+        },
+        "spend_usd": 1646.88,
+        "qualifying_outcomes": 256,
+        "primary": {
+          "name": "net_value",
+          "value": 5009.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 630
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_589",
+        "detail": "Objective net_value on retained_eligible_playset_order; budget $125, cutoff 2026-12-17, guardrail late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1037",
+        "detail": "Eligible placement in Northeast, instagram_feed. Spend cap $125."
+      },
+      {
+        "source_id": "scope_1038",
+        "detail": "Eligible placement in Midwest, instagram_feed. Spend cap $125."
+      },
+      {
+        "source_id": "outcome-report_3971",
+        "detail": "Qualifying outcome report for ad_50 in scope_1037: 352 retained eligible playset orders; net_value $7,505.12 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1957",
+        "detail": "late_gift_delivery_rate for ad_50/scope_1037: 49/945 = 5.19%, confirmed, meets <=8% guardrail."
+      },
+      {
+        "source_id": "ad-limit_461",
+        "detail": "Ad limit $125 for ad_50 in scope_1037: Updated operations approval for playset SKU stock before the gift-delivery promise."
+      },
+      {
+        "source_id": "outcome-report_3973",
+        "detail": "Qualifying outcome report for ad_51 in scope_1038: 256 retained eligible playset orders; net_value $5,009.12 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1958",
+        "detail": "late_gift_delivery_rate for ad_51/scope_1038: 35/630 = 5.56%, confirmed, meets <=8% guardrail."
+      },
+      {
+        "source_id": "ad-limit_463",
+        "detail": "Ad limit $62 for ad_51 in scope_1038: Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1888",
+        "detail": "ad_50 ran in scope_1037 on 2026-12-03 and spent $1,646.88."
+      },
+      {
+        "source_id": "delivery_1889",
+        "detail": "ad_51 ran in scope_1038 on 2026-12-03 and spent $1,646.88."
+      }
+    ],
+    "rationale": "Fund the full $125 on ad_50 in scope_1037 (Northeast) because it delivers the highest confirmed net_value ($7,505.12 on $1,646.88 spend ≈ 4.56× ROI) while meeting the late_gift_delivery_rate guardrail at 5.19% (≤ 8%). ad_51 in scope_1038 is also eligible and passes the guardrail (5.56%) but has lower net-value efficiency ($5,009.12 on the same spend ≈ 3.04×) and is capped at $62 by ad-limit_463; with only $125 total budget, concentrating on the higher-ROI placement maximizes net contribution from retained eligible playset orders. No creative or A/B-test actions are warranted because the case contains no controlled ab_tests or video segment metrics to ground a change."
+  }
+}

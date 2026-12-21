@@ -1,0 +1,168 @@
+{
+  "case_id": "case_458",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 18867.25,
+  "opened_source_ids": [
+    "ab-test_458",
+    "ad_159",
+    "ad_50",
+    "ad_51",
+    "arm_01",
+    "arm_02",
+    "campaign_11",
+    "case_458",
+    "delivery_587",
+    "delivery_588",
+    "outcome-report_1230",
+    "outcome-report_1232",
+    "scope_169",
+    "scope_170",
+    "secondary-report_678",
+    "secondary-report_679"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4947,
+    "completion_tokens": 577,
+    "total_tokens": 5524,
+    "estimated_cost_usd": 0.000725,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_458",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_169"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_169"
+        },
+        "spend_usd": 728.28,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "net_value",
+          "value": 1819.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 43,
+          "denominator": 602
+        }
+      },
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_169"
+        },
+        "spend_usd": 728.28,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "net_value",
+          "value": 3457.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 678
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Retain the opening line: 'Check when the Cozy Cottage playset can arrive before ordering.'",
+        "reference": "ab-test_458",
+        "source_id": "ab-test_458",
+        "reason": "The A/B test confirmed this copy variation significantly improved net_value while keeping late_gift_delivery_rate within the 8% guardrail.",
+        "ad_variant_id": "ad_159",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "comparison_id": "ab-test_458",
+        "finding": "The treatment (ad_159) outperformed the control (ad_50) in net_value ($3457.72 vs $1819.72) while maintaining a safe late_gift_delivery_rate (7.08% vs 7.14%), both well within the 8% guardrail. The creative edit is effective and safe for deployment.",
+        "arms": [
+          "ad_50",
+          "ad_159"
+        ],
+        "varied": [
+          "opening line of ad copy"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_458",
+        "detail": "A/B test comparison of ad_50 and ad_159 in scope_169."
+      },
+      {
+        "source_id": "case_458",
+        "detail": "Net value and late_gift_delivery_rate performance for ad_159."
+      }
+    ],
+    "rationale": "The A/B test (ab-test_458) demonstrates that the creative edit in ad_159 significantly improves net_value compared to the control (ad_50) while successfully maintaining the late_gift_delivery_rate below the 8% guardrail. Consequently, the team is cleared to apply this creative edit in the Northeast region. The full $125 budget is allocated to ad_159 to maximize performance in the final flight."
+  }
+}

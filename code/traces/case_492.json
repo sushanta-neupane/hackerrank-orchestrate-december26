@@ -1,0 +1,146 @@
+{
+  "case_id": "case_492",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "elapsed_ms": 26253.8,
+  "opened_source_ids": [
+    "ad-limit_387",
+    "ad-limit_389",
+    "ad_123",
+    "ad_124",
+    "campaign_26",
+    "case_492",
+    "delivery_1787",
+    "delivery_1788",
+    "outcome-report_3754",
+    "outcome-report_3756",
+    "scope_966",
+    "scope_967",
+    "secondary-report_1856",
+    "secondary-report_1857"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.2
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4428,
+    "completion_tokens": 497,
+    "total_tokens": 4925,
+    "estimated_cost_usd": 0.000962,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_492",
+    "allocations": [
+      {
+        "allocation_usd": 77,
+        "scope": {
+          "scope_id": "scope_967"
+        },
+        "ad_variant_id": "ad_124"
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_966"
+        },
+        "spend_usd": 943.32,
+        "qualifying_outcomes": 276,
+        "primary": {
+          "name": "net_value",
+          "value": 10648.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 504
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_967"
+        },
+        "spend_usd": 943.32,
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "net_value",
+          "value": 7624.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 276
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_492",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order; budget $155, cutoff 2026-06-18, guardrail coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "outcome-report_3756",
+        "detail": "Qualifying outcome report for ad_124 in scope_967: count=204."
+      },
+      {
+        "source_id": "secondary-report_1857",
+        "detail": "coastal_collection_return_rate was 12 of 276 over 7 days."
+      },
+      {
+        "detail": "Ad limit $77 for ad_124 in scope_967: Approved local backup capacity.",
+        "source_id": "ad-limit_389"
+      },
+      {
+        "detail": "Ad limit $0 for ad_123 in scope_966: Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.",
+        "source_id": "ad-limit_387"
+      }
+    ],
+    "rationale": "Both scopes meet the return rate guardrail of <= 8% (ad_123 is 4.76% and ad_124 is 4.35%), but ad_123 in scope_966 is capped at $0 spend per ad_limit_387 due to local inventory availability. Variant ad_124 in scope_967 delivers positive net value ($7,624.68) and is funded up to its active ad limit of $77 (ad_limit_389). The remaining $78 of the $155 budget is left unallocated due to these hard operational limits."
+  }
+}

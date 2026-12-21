@@ -1,0 +1,174 @@
+{
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19859.37,
+  "opened_source_ids": [
+    "ab-test_128",
+    "ad_09",
+    "ad_11",
+    "ad_145",
+    "arm_01",
+    "arm_02",
+    "campaign_02",
+    "case_128",
+    "delivery_532",
+    "delivery_533",
+    "outcome-report_1120",
+    "outcome-report_1122",
+    "scope_133",
+    "scope_134",
+    "secondary-report_621",
+    "secondary-report_622"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4922,
+    "completion_tokens": 827,
+    "total_tokens": 5749,
+    "estimated_cost_usd": 0.000823,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_128",
+    "allocations": [
+      {
+        "allocation_usd": 125,
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "ad_variant_id": "ad_09"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "spend_usd": 814.87,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 91,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 637
+        }
+      },
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "spend_usd": 814.87,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 154,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The A/B test shows higher confirmed outcomes (154 vs 91), but the late gift fulfillment rate status is pending at the 2026-12-19 cutoff and cannot be verified until settlement on 2026-12-23.",
+        "reference": "ab-test_128",
+        "proposed_change": "Keep the caption opening line 'Check holiday pickup availability for this Apple Watch before you order.' pending final settlement verification after 2026-12-23.",
+        "element": "caption opening line",
+        "source_id": "ab-test_128",
+        "ad_variant_id": "ad_145"
+      }
+    ],
+    "comparisons": [
+      {
+        "varied": [
+          "caption opening line / check holiday pickup availability copy"
+        ],
+        "status": "analyzed",
+        "arms": [
+          "ad_09",
+          "ad_145"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Ad 145 (Arm B) achieved 154 confirmed outcomes compared to Ad 09 (Arm A / control) at 91 confirmed outcomes. However, Ad 145's secondary guardrail metric (late_gift_fulfillment_rate) is pending and does not settle until 2026-12-23 (after the 2026-12-19 cutoff). Therefore, the team cannot apply or scale the proposed creative edit before the next flight under the current decision cutoff.",
+        "comparison_id": "ab-test_128"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_621",
+        "detail": "ad_09 has confirmed late_gift_fulfillment_rate of 5.49% (35/637), meeting the <= 6% guardrail, and 91 confirmed outcomes."
+      },
+      {
+        "source_id": "secondary-report_622",
+        "detail": "ad_145 has pending late_gift_fulfillment_rate status settling on 2026-12-23, past the 2026-12-19 cutoff."
+      },
+      {
+        "source_id": "ab-test_128",
+        "detail": "ab-test_128 compares ad_09 (Arm A control) and ad_145 (Arm B treatment with holiday pickup availability copy)."
+      },
+      {
+        "source_id": "scope_133",
+        "detail": "Scope scope_133 in Twin Cities has a max spend limit of $125."
+      }
+    ],
+    "rationale": "We allocate the full $125 budget to ad_09 in scope_133 because it has confirmed outcomes (91) and a confirmed secondary guardrail (late_gift_fulfillment_rate of 5.49% <= 6%). Although ad_145 (Arm B) generated 154 confirmed outcomes, its secondary guardrail status is pending and will not settle until December 23, 2026—after our December 19, 2026 cutoff. Consequently, the team cannot yet apply the proposed creative edit in Twin Cities before the next flight until settlement is reached."
+  }
+}

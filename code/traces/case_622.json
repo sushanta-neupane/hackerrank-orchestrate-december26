@@ -1,0 +1,162 @@
+{
+  "case_id": "case_622",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19936.8,
+  "opened_source_ids": [
+    "ad-limit_476",
+    "ad-limit_478",
+    "ad_97",
+    "ad_98",
+    "campaign_21",
+    "case_622",
+    "delivery_1945",
+    "delivery_1946",
+    "outcome-report_4089",
+    "outcome-report_4091",
+    "scope_1070",
+    "scope_1071",
+    "secondary-report_2014",
+    "secondary-report_2015"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4962,
+    "completion_tokens": 1616,
+    "total_tokens": 6578,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_622",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1070"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1070"
+        },
+        "spend_usd": 1642.35,
+        "qualifying_outcomes": 315,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 735
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1071"
+        },
+        "spend_usd": 1642.35,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 930
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_622",
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install; budget $130, cutoff 2026-10-15, guardrail seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1070",
+        "detail": "Eligible placement in Colorado. Spend cap $130."
+      },
+      {
+        "source_id": "scope_1071",
+        "detail": "Eligible placement in Texas. Spend cap $115."
+      },
+      {
+        "source_id": "outcome-report_4089",
+        "detail": "Qualifying outcome report for ad_97 in scope_1070: count=315, CPO $5.21 confirmed."
+      },
+      {
+        "source_id": "secondary-report_2014",
+        "detail": "seven_day_uninstall_rate was 45 of 735 (6.12%) for ad_97, meets <=10% guardrail."
+      },
+      {
+        "source_id": "ad-limit_476",
+        "detail": "Ad limit $130 for ad_97 in scope_1070: Updated operations approval for eligible first-order stock while drop is live."
+      },
+      {
+        "source_id": "outcome-report_4091",
+        "detail": "Qualifying outcome report for ad_98 in scope_1071: count=225, CPO $7.30 confirmed."
+      },
+      {
+        "source_id": "secondary-report_2015",
+        "detail": "seven_day_uninstall_rate was 60 of 930 (6.45%) for ad_98, meets <=10% guardrail."
+      },
+      {
+        "source_id": "ad-limit_478",
+        "detail": "Ad limit $65 for ad_98 in scope_1071: Approved local backup capacity."
+      }
+    ],
+    "rationale": "All $130 is allocated to ad_97 in scope_1070 (Colorado) because it delivers the lowest confirmed cost per fulfilled first app order at $5.21, well below ad_98's $7.30, and its 6.12% seven-day uninstall rate comfortably meets the ≤10% guardrail. The ad-limit_476 cap of $130 and the scope_1070 cap of $130 both permit the full budget. ad_98 in scope_1071 is eligible and passes the guardrail but is unfunded because the entire $130 budget is consumed by the superior-cost ad_97; its $65 ad limit would have been the binding constraint had residual budget existed. No A/B tests or video segment data are available to ground creative changes."
+  }
+}

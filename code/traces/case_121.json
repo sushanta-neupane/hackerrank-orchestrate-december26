@@ -1,0 +1,215 @@
+{
+  "case_id": "case_121",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 21119.11,
+  "opened_source_ids": [
+    "ad-limit_58",
+    "ad_92",
+    "ad_93",
+    "campaign_20",
+    "case_121",
+    "delivery_798",
+    "delivery_799",
+    "delivery_800",
+    "outcome-report_1595",
+    "outcome-report_1597",
+    "outcome-report_1599",
+    "scope_319",
+    "scope_320",
+    "secondary-report_867",
+    "secondary-report_868",
+    "secondary-report_869"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.12
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4771,
+    "completion_tokens": 863,
+    "total_tokens": 5634,
+    "estimated_cost_usd": 0.000822,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_121",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_319"
+        },
+        "ad_variant_id": "ad_92",
+        "allocation_usd": 52
+      },
+      {
+        "allocation_usd": 70,
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_320"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 62.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_319"
+        },
+        "spend_usd": 92.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 53
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_320"
+        },
+        "spend_usd": 92.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 8.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 49
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_319"
+        },
+        "spend_usd": 92.0,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 13.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 8,
+          "denominator": 61
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad_copy",
+        "reference": "ad_92 copy and secondary report 867",
+        "proposed_change": "Incorporate early size guidance and fit advisory directly into the primary ad copy for California.",
+        "ad_variant_id": "ad_92",
+        "reason": "Give buyers a size cue earlier to reduce returns and maintain adherence to the <= 10% eligible_air_monarch_iv_return_rate guardrail.",
+        "source_id": "case_121"
+      }
+    ],
+    "comparisons": [
+      {
+        "varied": [
+          "early_size_cue_copy"
+        ],
+        "finding": "Test whether introducing a size cue earlier in ad_92 for California shoppers yields lower return rates and viable cost_per_outcome under $27 media per arm plus $6 setup fee ($60 total).",
+        "arms": [
+          "ad_92_early_size_cue",
+          "ad_92_standard"
+        ],
+        "held_fixed": [
+          "region_ca",
+          "channel_facebook_feed",
+          "budget_cap"
+        ],
+        "comparison_id": null,
+        "status": "proposed"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_58",
+        "detail": "Ad limit $52 for ad_92 in scope_319: Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "scope_320",
+        "detail": "Eligible placement in New York. Spend cap $70."
+      },
+      {
+        "source_id": "outcome-report_1595",
+        "detail": "Qualifying outcome report for ad_92 in scope_319: count=26."
+      },
+      {
+        "detail": "eligible_air_monarch_iv_return_rate was 4 of 53 over 7 days (7.55%, meets <= 10% guardrail).",
+        "source_id": "secondary-report_867"
+      },
+      {
+        "source_id": "outcome-report_1597",
+        "detail": "Qualifying outcome report for ad_93 in scope_320: count=19."
+      },
+      {
+        "source_id": "secondary-report_868",
+        "detail": "eligible_air_monarch_iv_return_rate was 4 of 49 over 7 days (8.16%, meets <= 10% guardrail)."
+      },
+      {
+        "source_id": "secondary-report_869",
+        "detail": "ad_93 in scope_319 exceeded guardrail with 13.11% return rate (8 of 61), thus disqualified for funding in scope_319."
+      }
+    ],
+    "rationale": "Ad_92 in California (scope_319) is funded up to its active ad limit cap of $52, satisfying the primary cost_per_outcome objective while meeting the <= 10% return rate guardrail (7.55%). Ad_93 in New York (scope_320) is funded up to its $70 cap, meeting the return rate guardrail (8.16%). Ad_93 in California is disqualified due to exceeding the return rate guardrail (13.11%). The remaining $60 balance ($184 total budget minus $122 allocated) perfectly supports a separate test slot in California comparing early size cues, meeting the $27 per arm minimum plus $6 setup fee."
+  }
+}

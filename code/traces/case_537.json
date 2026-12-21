@@ -1,0 +1,201 @@
+{
+  "case_id": "case_537",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-14",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19994.38,
+  "opened_source_ids": [
+    "ad-limit_414",
+    "ad-limit_415",
+    "ad_54",
+    "ad_55",
+    "campaign_12",
+    "case_537",
+    "delivery_1829",
+    "delivery_1830",
+    "delivery_1831",
+    "outcome-report_3844",
+    "outcome-report_3846",
+    "outcome-report_3848",
+    "scope_996",
+    "scope_997",
+    "secondary-report_1898",
+    "secondary-report_1899",
+    "secondary-report_1900"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.21
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5289,
+    "completion_tokens": 1490,
+    "total_tokens": 6779,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_537",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_996"
+        },
+        "allocation_usd": 65
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_997"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_996"
+        },
+        "spend_usd": 480.15,
+        "qualifying_outcomes": 35,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 46,
+          "denominator": 256
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_996"
+        },
+        "spend_usd": 480.15,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 15.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 135
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_997"
+        },
+        "spend_usd": 510.15,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 25.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 51,
+          "denominator": 288
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_537",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo; budget $130, cutoff 2026-01-14, guardrail qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_996",
+        "detail": "Eligible placement in Northeast. Spend cap $65."
+      },
+      {
+        "source_id": "scope_997",
+        "detail": "Eligible placement in West Coast. Spend cap $35."
+      },
+      {
+        "source_id": "outcome-report_3846",
+        "detail": "Qualifying outcome report for ad_55 in scope_996: count=65, CPO $7.39."
+      },
+      {
+        "source_id": "secondary-report_1899",
+        "detail": "qualified_demo_no_show_rate was 21 of 135 (15.56%) over 3 days for ad_55 in scope_996."
+      },
+      {
+        "source_id": "ad-limit_415",
+        "detail": "Ad limit $65 for ad_55 in scope_996: Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1830",
+        "detail": "ad_55 ran in scope_996 on 2026-01-02 and spent $480.15."
+      },
+      {
+        "source_id": "outcome-report_3848",
+        "detail": "Qualifying outcome report for ad_55 in scope_997: count=20, CPO $25.51."
+      },
+      {
+        "source_id": "secondary-report_1900",
+        "detail": "qualified_demo_no_show_rate was 51 of 288 (17.71%) over 3 days for ad_55 in scope_997."
+      },
+      {
+        "source_id": "delivery_1831",
+        "detail": "ad_55 ran in scope_997 on 2026-01-02 and spent $510.15."
+      }
+    ],
+    "rationale": "ad_55 (\"Request a demo\" CTA) is the clear winner: it delivered 65 qualifying attended demos in scope_996 at $7.39 CPO (vs. ad_54's $13.72) and 20 in scope_997 at $25.51, both well under the 20% no-show guardrail (15.56% and 17.71% respectively). We fund ad_55 to the full $65 cap in scope_996 (Northeast) and the full $35 cap in scope_997 (West Coast), totaling $100; the remaining $30 stays unallocated because no additional eligible scope or ad-limit room exists. ad_54 is excluded from funding because ad_55 dominates it on cost_per_outcome in the same scope."
+  }
+}

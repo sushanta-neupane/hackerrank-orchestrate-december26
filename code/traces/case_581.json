@@ -1,0 +1,157 @@
+{
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 30157.35,
+  "opened_source_ids": [
+    "ad_67",
+    "ad_68",
+    "ad_70",
+    "campaign_15",
+    "case_581",
+    "delivery_2325",
+    "delivery_2326",
+    "outcome-report_4883",
+    "outcome-report_4885",
+    "scope_1344",
+    "scope_1345",
+    "secondary-report_2341",
+    "secondary-report_2342"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_67"
+      },
+      "latency_ms": 0.31
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 8068,
+    "completion_tokens": 4294,
+    "total_tokens": 12362,
+    "estimated_cost_usd": 0.0,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_581",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "spend_usd": 609.76,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "spend_usd": 609.76,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 400
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_581",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order; budget $145, cutoff 2026-12-18, guardrail stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1344",
+        "detail": "Eligible placement in Greater London, facebook_feed, max spend $145."
+      },
+      {
+        "source_id": "outcome-report_4883",
+        "detail": "ad_67 in scope_1344: 136 qualifying fulfilled featured multipack orders, cost_per_outcome $4.48 confirmed."
+      },
+      {
+        "source_id": "secondary-report_2341",
+        "detail": "ad_67 stock_related_cancellation_rate 5.0% (24/480), confirmed, meets <=8% guardrail."
+      },
+      {
+        "source_id": "delivery_2325",
+        "detail": "ad_67 ran in scope_1344 on 2026-12-02, spent $609.76."
+      },
+      {
+        "source_id": "case_581",
+        "detail": "ad_67 creative: 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.' Media: festive-plans-1-1141689365129194.mp4 (festive get-together multipack video)."
+      }
+    ],
+    "rationale": "Fund ad_67 in scope_1344 (Greater London) at the full $145 budget: it is the only eligible scope, ad_67 has a confirmed cost_per_outcome of $4.48 and a confirmed stock_related_cancellation_rate of 5.0% (well within the 8% guardrail), and its shipped creative uses the required festive get-together multipack video (festive-plans-1). The copy keeps the festive get-together hook (\"Getting together over the holidays?\") before retailer availability (\"at a participating retailer\"), so retailer availability does NOT appear before the festive montage. scope_1345 (West Midlands) is ineligible and receives no spend; no A/B tests or video-segment evidence exist to warrant creative changes."
+  }
+}

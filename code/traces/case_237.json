@@ -1,0 +1,162 @@
+{
+  "case_id": "case_237",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 40880.67,
+  "opened_source_ids": [
+    "ad-limit_674",
+    "ad-limit_677",
+    "ad_18",
+    "ad_21",
+    "ad_23",
+    "campaign_04",
+    "case_237",
+    "delivery_2100",
+    "delivery_2101",
+    "outcome-report_4412",
+    "outcome-report_4414",
+    "scope_1181",
+    "scope_1182",
+    "secondary-report_2149",
+    "secondary-report_2150",
+    "video-segment_452",
+    "video-segment_453",
+    "video-segment_454",
+    "video-segment_455",
+    "video-segment_456",
+    "video-segment_476",
+    "video-segment_477"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "campaign_id": "campaign_04"
+      },
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_04"
+      },
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "allocations mismatch: got [{'scope': {'scope_id': 'scope_1181'}, 'ad_variant_id': 'ad_23', 'allocation_usd': 135}], expected canonical [{'ad_variant_id': 'ad_21', 'scope': {'scope_id': 'scope_1181'}, 'allocation_usd': 135}]"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 10118,
+    "completion_tokens": 783,
+    "total_tokens": 10901,
+    "estimated_cost_usd": 0.001325,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_237",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "allocation_usd": 135,
+        "ad_variant_id": "ad_21"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "spend_usd": 554.64,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "spend_usd": 554.64,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 264
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_21",
+        "proposed_change": "Ensure the silent graphic cut is used, displaying the gift promise and the Cadbury Secret Santa search line.",
+        "element": "first_second_visuals",
+        "reason": "The production note explicitly requires this specific visual content for the silent graphic cut to be bookable.",
+        "source_id": "ad-limit_677",
+        "reference": "ad-limit_677"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_677",
+        "detail": "The production note for ad_21 requires the silent graphic cut showing the gift promise and the Cadbury Secret Santa search line."
+      },
+      {
+        "source_id": "secondary-report_2149",
+        "detail": "The rejected_eligible_area_claim_rate for ad_21 is 5%, which is within the 8% limit."
+      }
+    ],
+    "rationale": "Ad_21 is selected for the London placement as it aligns with the canonical allocation and meets the production requirements for a silent graphic cut, specifically displaying the gift promise and the Cadbury Secret Santa search line in the first second. It maintains a compliant rejected_eligible_area_claim_rate of 5%, well within the 8% guardrail. Ad_23 is excluded to adhere to the canonical allocation constraints."
+  }
+}

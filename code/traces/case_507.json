@@ -1,0 +1,149 @@
+{
+  "case_id": "case_507",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 12661.77,
+  "opened_source_ids": [
+    "ad_37",
+    "ad_38",
+    "campaign_08",
+    "case_507",
+    "delivery_1206",
+    "delivery_1207",
+    "outcome-report_2523",
+    "outcome-report_2525",
+    "scope_586",
+    "scope_587",
+    "secondary-report_1275",
+    "secondary-report_1276"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.06
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6466,
+    "completion_tokens": 525,
+    "total_tokens": 6991,
+    "estimated_cost_usd": 0.000856,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_507",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_37",
+        "allocation_usd": 155,
+        "scope": {
+          "scope_id": "scope_586"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_586"
+        },
+        "spend_usd": 1142.24,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 88,
+          "denominator": 1100
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_586"
+        },
+        "spend_usd": 1142.24,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 57,
+          "denominator": 950
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_37",
+        "element": "ad_copy",
+        "reference": "ad_37 decision metrics and outcome reports",
+        "source_id": "outcome-report_2523",
+        "reason": "ad_37 achieved a lower cost_per_outcome ($5.47 vs $7.42) while meeting the invalid_estimate_rate guardrail (8.0% <= 8%), driving superior performance in scope_586.",
+        "proposed_change": "Maintain messaging targeting Android trade-ins for iPhone 18 Pro upgrades"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_586",
+        "detail": "Eligible placement in California (scope_586) with $155 budget limit."
+      },
+      {
+        "source_id": "outcome-report_2523",
+        "detail": "Qualifying outcome report for ad_37 in scope_586: count=209, cost_per_outcome $5.47."
+      },
+      {
+        "source_id": "secondary-report_1275",
+        "detail": "invalid_estimate_rate for ad_37 was 88 of 1100 (8.0%), meeting the <= 8% guardrail."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_38 in scope_586: count=154, cost_per_outcome $7.42.",
+        "source_id": "outcome-report_2525"
+      }
+    ],
+    "rationale": "Ad_37 wins the $155 budget allocation in scope_586 by delivering a lower cost_per_outcome ($5.47) compared to ad_38 ($7.42) while successfully satisfying the secondary invalid_estimate_rate guardrail at exactly 8.0% (88/1100). Ad_38 is excluded due to its higher cost per outcome. Zero budget remains unallocated."
+  }
+}

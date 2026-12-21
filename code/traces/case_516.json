@@ -1,0 +1,145 @@
+{
+  "case_id": "case_516",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "provider": "gemini",
+  "model": "gemini-4-hydrogen",
+  "elapsed_ms": 26732.46,
+  "opened_source_ids": [
+    "ad_09",
+    "ad_11",
+    "ad_145",
+    "campaign_02",
+    "case_516",
+    "delivery_2298",
+    "delivery_2299",
+    "outcome-report_4827",
+    "outcome-report_4829",
+    "scope_1325",
+    "scope_1326",
+    "secondary-report_2317",
+    "secondary-report_2318"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.22
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4488,
+    "completion_tokens": 449,
+    "total_tokens": 5224,
+    "estimated_cost_usd": 0.000943,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_516",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "spend_usd": 721.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "spend_usd": 721.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 510
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_516",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit; budget $125, cutoff 2026-12-18, guardrail late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "detail": "Eligible placement in Twin Cities. Spend cap $125.",
+        "source_id": "scope_1325"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_09 in scope_1325: count=170.",
+        "source_id": "outcome-report_4827"
+      },
+      {
+        "source_id": "secondary-report_2317",
+        "detail": "late_gift_fulfillment_rate was 20 of 480 over 3 days (4.17%)."
+      },
+      {
+        "source_id": "delivery_2298",
+        "detail": "ad_09 ran in scope_1325 on 2026-12-07 and spent $721.8."
+      }
+    ],
+    "rationale": "Fund ad_09 in eligible scope_1325 (Twin Cities, google_display) for the full $125 budget, leaving $0 unallocated. ad_09 achieved 170 confirmed net_fulfilled_featured_apple_unit outcomes and a 4.17% late_gift_fulfillment_rate (20/480), which satisfies the <= 6% guardrail. scope_1326 (Chicago) is ineligible and excluded."
+  }
+}

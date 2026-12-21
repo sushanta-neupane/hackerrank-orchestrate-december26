@@ -1,0 +1,148 @@
+{
+  "case_id": "case_551",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19860.83,
+  "opened_source_ids": [
+    "ad_135",
+    "ad_136",
+    "campaign_29",
+    "case_551",
+    "delivery_1248",
+    "delivery_1249",
+    "outcome-report_2618",
+    "outcome-report_2620",
+    "scope_613",
+    "scope_614",
+    "secondary-report_1317",
+    "secondary-report_1318"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4707,
+    "completion_tokens": 1096,
+    "total_tokens": 5803,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_551",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "spend_usd": 307.74,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 13.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false,
+          "numerator": 26,
+          "denominator": 200
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "spend_usd": 307.74,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 260
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_551",
+        "detail": "Budget $125, objective cost_per_outcome, guardrail first_exercise_test_failure_rate <= 12%, cutoff 2026-10-10."
+      },
+      {
+        "source_id": "scope_613",
+        "detail": "Eligible Northeast linkedin_feed scope with max_spend_usd $125."
+      },
+      {
+        "source_id": "outcome-report_2620",
+        "detail": "ad_136 in scope_613: 51 qualifying outcomes, cost_per_outcome $6.03 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1318",
+        "detail": "ad_136 first_exercise_test_failure_rate = 26/260 = 10.0%, meets <= 12% guardrail."
+      },
+      {
+        "source_id": "secondary-report_1317",
+        "detail": "ad_135 first_exercise_test_failure_rate = 26/200 = 13.0%, exceeds 12% guardrail — disqualified."
+      },
+      {
+        "source_id": "delivery_1249",
+        "detail": "ad_136 ran in scope_613 on 2026-09-26, spent $307.74, 51 outcomes."
+      }
+    ],
+    "rationale": "ad_136 is the only variant that satisfies both the primary objective (confirmed cost_per_outcome of $6.03) and the secondary guardrail (first_exercise_test_failure_rate 10.0% ≤ 12%). ad_135, despite a lower cost_per_outcome ($4.66), is disqualified because its 13.0% failure rate exceeds the 12% cap. The full $125 is allocated to ad_136 in scope_613 (the sole eligible scope, capped at $125), leaving $0 unallocated. No A/B tests or video segment evidence exist to ground creative changes."
+  }
+}

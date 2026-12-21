@@ -1,0 +1,189 @@
+{
+  "case_id": "case_169",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 7048.37,
+  "opened_source_ids": [
+    "ad_46",
+    "ad_47",
+    "campaign_10",
+    "case_169",
+    "delivery_1428",
+    "delivery_1429",
+    "delivery_1430",
+    "delivery_1431",
+    "outcome-report_3007",
+    "outcome-report_3009",
+    "outcome-report_3011",
+    "outcome-report_3013",
+    "scope_732",
+    "scope_733",
+    "scope_734",
+    "secondary-report_1497",
+    "secondary-report_1498",
+    "secondary-report_1499",
+    "secondary-report_1500"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.21
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.05
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7701,
+    "completion_tokens": 304,
+    "total_tokens": 8005,
+    "estimated_cost_usd": 0.000892,
+    "calls": 3,
+    "retries": 2
+  },
+  "final_output": {
+    "case_id": "case_169",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_733"
+        },
+        "ad_variant_id": "ad_47",
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_732"
+        },
+        "spend_usd": 231.81,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 189
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_732"
+        },
+        "spend_usd": 231.81,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 144
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_733"
+        },
+        "spend_usd": 231.81,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 426
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_733"
+        },
+        "spend_usd": 231.81,
+        "qualifying_outcomes": 63,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 429
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Canonical budget allocation funds ad_47 in scope_733 with $120.",
+        "source_id": "case_169"
+      },
+      {
+        "source_id": "case_169",
+        "detail": "ad_47 in scope_733 achieved a cost per outcome of $3.68 with failed_guide_delivery_rate of 6.29% (meeting the <= 8% guardrail)."
+      }
+    ],
+    "rationale": "Ad_47 in scope_733 achieved the most efficient cost per outcome ($3.68) while keeping the failed_guide_delivery_rate at 6.29%, well within the 8% guardrail. Scope_733 provides the eligible spending capacity of $120, whereas scope_732 has a max spend of $0. The audience/region breakdown matters because ad performance and delivery rates vary significantly between scopes and ad variants."
+  }
+}

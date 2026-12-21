@@ -1,0 +1,251 @@
+{
+  "case_id": "case_592",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 39907.92,
+  "opened_source_ids": [
+    "ad-limit_52",
+    "ad_75",
+    "ad_76",
+    "campaign_17",
+    "case_592",
+    "delivery_792",
+    "delivery_793",
+    "delivery_794",
+    "outcome-report_1583",
+    "outcome-report_1585",
+    "outcome-report_1587",
+    "scope_315",
+    "scope_316",
+    "secondary-report_861",
+    "secondary-report_862",
+    "secondary-report_863"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.2
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 16462,
+    "completion_tokens": 9014,
+    "total_tokens": 25476,
+    "estimated_cost_usd": 0.0,
+    "calls": 4,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_592",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "allocation_usd": 69
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_316"
+        },
+        "allocation_usd": 78
+      }
+    ],
+    "unallocated_budget_usd": 57.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 50
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_316"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 7,
+          "denominator": 46
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 20.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": false,
+          "numerator": 12,
+          "denominator": 58
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "cta",
+        "reference": "Book Now",
+        "proposed_change": "Replace 'Learn More' CTA with 'Book Now' and add explicit 'with a participating Renault dealer' booking language to the body copy",
+        "reason": "ad_76's direct 'Book Now' CTA and explicit dealer-booking copy better serve the campaign objective of driving attended test drives; ad_75's 'Learn More' is a weaker booking cue that may underperform on cost_per_outcome",
+        "source_id": "ad_76"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "arms": [
+          "ad_75",
+          "ad_75_book_now_variant"
+        ],
+        "varied": [
+          "cta_text",
+          "booking_cue_clarity"
+        ],
+        "held_fixed": [
+          "audience",
+          "region",
+          "channel",
+          "headline",
+          "media_creative"
+        ],
+        "finding": "Proposed single-variable test of Learn More vs Book Now CTA on ad_75 in scope_315 Greater London. Switching justified if Book Now arm achieves CPO at or below $4.52 while maintaining dealer_no_show_rate at or below 18 percent. NOT fundable: scope_315 remaining capacity is $34 ($103 cap minus $69 allocated), below the $56 minimum ($28 per arm times 2 arms). No stated review date before the 2026-04-26 decision deadline supports a meaningful readout."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_592",
+        "detail": "Budget $204, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, guardrail dealer_no_show_rate at or below 18%, cutoff 2026-04-22, deadline 2026-04-26."
+      },
+      {
+        "source_id": "scope_315",
+        "detail": "Greater London facebook_feed, eligible, max_spend $103."
+      },
+      {
+        "source_id": "scope_316",
+        "detail": "West Midlands facebook_feed, eligible, max_spend $78."
+      },
+      {
+        "source_id": "ad-limit_52",
+        "detail": "ad_75 in scope_315 capped at $69 (signed placement clearance for current rollout)."
+      },
+      {
+        "source_id": "outcome-report_1583",
+        "detail": "ad_75 in scope_315: 23 qualifying outcomes, CPO $4.52 confirmed."
+      },
+      {
+        "source_id": "secondary-report_861",
+        "detail": "ad_75 in scope_315: dealer_no_show_rate 8/50 = 16% (meets guardrail)."
+      },
+      {
+        "source_id": "outcome-report_1585",
+        "detail": "ad_76 in scope_316: 16 qualifying outcomes, CPO $6.50 confirmed."
+      },
+      {
+        "source_id": "secondary-report_862",
+        "detail": "ad_76 in scope_316: dealer_no_show_rate 7/46 = 15.22% (meets guardrail)."
+      },
+      {
+        "source_id": "outcome-report_1587",
+        "detail": "ad_76 in scope_315: 30 qualifying outcomes, CPO $3.47 confirmed."
+      },
+      {
+        "source_id": "secondary-report_863",
+        "detail": "ad_76 in scope_315: dealer_no_show_rate 12/58 = 20.69% (FAILS guardrail)."
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "CTA 'Learn More'; copy: 'Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.'"
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "CTA 'Book Now'; copy: 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.'"
+      }
+    ],
+    "rationale": "Fund ad_75 in scope_315 at $69 (capped by ad-limit_52 signed placement clearance) and ad_76 in scope_316 at $78 (scope cap), both meeting the dealer_no_show_rate at-or-below-18% guardrail with confirmed CPO of $4.52 and $6.50 respectively. ad_76 in scope_315 is excluded from funding because its 20.69% no-show rate breaches the 18% guardrail. The proposed Book Now CTA test in scope_315 cannot be funded: remaining scope capacity is $34 ($103 cap minus $69 allocated), below the $56 minimum for two $28 arms, and no review date is stated before the 2026-04-26 decision deadline. $57 remains unallocated pending a future budget or scope-cap increase."
+  }
+}

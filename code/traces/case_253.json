@@ -1,0 +1,136 @@
+{
+  "case_id": "case_253",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19396.1,
+  "opened_source_ids": [
+    "ad-limit_96",
+    "ad_67",
+    "ad_68",
+    "campaign_15",
+    "case_253",
+    "delivery_1003",
+    "delivery_1004",
+    "outcome-report_2064",
+    "outcome-report_2066",
+    "scope_453",
+    "secondary-report_1072",
+    "secondary-report_1073"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4207,
+    "completion_tokens": 342,
+    "total_tokens": 4549,
+    "estimated_cost_usd": 0.000557,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_253",
+    "allocations": [
+      {
+        "allocation_usd": 145,
+        "scope": {
+          "scope_id": "scope_453"
+        },
+        "ad_variant_id": "ad_67"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_453"
+        },
+        "spend_usd": 104.45,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 96
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_453"
+        },
+        "spend_usd": 104.45,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 74
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_67 has 22 qualifying outcomes, exceeding the 11-outcome threshold for proven performance.",
+        "source_id": "outcome-report_2066"
+      },
+      {
+        "source_id": "secondary-report_1072",
+        "detail": "ad_67 maintains a stock_related_cancellation_rate of 6.25%, which is within the 8% guardrail."
+      },
+      {
+        "source_id": "ad-limit_96",
+        "detail": "ad_68 is capped at $72, limiting its ability to utilize the full $145 budget."
+      }
+    ],
+    "rationale": "Ad_67 is the optimal choice as it has proven performance with 22 qualifying outcomes (exceeding the 11-outcome requirement) and maintains a healthy cancellation rate of 6.25%. Ad_68 is excluded from the full allocation due to a $72 spend cap and higher cost-per-outcome. The full $145 budget is allocated to ad_67 to maximize fulfilled featured multipack orders within the scope_453 limit."
+  }
+}

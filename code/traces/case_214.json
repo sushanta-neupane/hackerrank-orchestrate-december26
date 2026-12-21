@@ -1,0 +1,133 @@
+{
+  "case_id": "case_214",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 23812.05,
+  "opened_source_ids": [
+    "ad_85",
+    "ad_86",
+    "campaign_19",
+    "case_214",
+    "delivery_1507",
+    "delivery_1508",
+    "outcome-report_3170",
+    "outcome-report_3172",
+    "scope_777",
+    "scope_778",
+    "scope_779",
+    "secondary-report_1576",
+    "secondary-report_1577"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4205,
+    "completion_tokens": 301,
+    "total_tokens": 4506,
+    "estimated_cost_usd": 0.000541,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_214",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_86",
+        "allocation_usd": 120,
+        "scope": {
+          "scope_id": "scope_778"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_778"
+        },
+        "spend_usd": 956.3,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 580
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_778"
+        },
+        "spend_usd": 956.3,
+        "qualifying_outcomes": 230,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 150,
+          "denominator": 1940
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_3172",
+        "detail": "ad_86 has a significantly lower cost_per_outcome ($4.16) compared to ad_85 ($9.56) while maintaining a safe first_order_delivery_failure_rate (7.73% <= 10%)."
+      },
+      {
+        "source_id": "scope_778",
+        "detail": "scope_778 is the only eligible scope for the $120 budget."
+      }
+    ],
+    "rationale": "Ad_86 is the most efficient performer with a cost_per_outcome of $4.16, well below ad_85's $9.56. Both ads meet the secondary guardrail of a first_order_delivery_failure_rate <= 10%. Therefore, the entire $120 budget is allocated to ad_86 within the eligible scope_778."
+  }
+}

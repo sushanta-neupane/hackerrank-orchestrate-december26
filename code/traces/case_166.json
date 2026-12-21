@@ -1,0 +1,176 @@
+{
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 13157.88,
+  "opened_source_ids": [
+    "ab-test_166",
+    "ad_113",
+    "ad_114",
+    "ad_179",
+    "arm_01",
+    "arm_02",
+    "campaign_24",
+    "case_166",
+    "delivery_669",
+    "delivery_670",
+    "outcome-report_1394",
+    "outcome-report_1396",
+    "scope_223",
+    "scope_224",
+    "secondary-report_764",
+    "secondary-report_765"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.05
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.05
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7450,
+    "completion_tokens": 760,
+    "total_tokens": 8210,
+    "estimated_cost_usd": 0.001049,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_166",
+    "allocations": [
+      {
+        "allocation_usd": 145,
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "ad_variant_id": "ad_179"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 99,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 99,
+          "denominator": 1125
+        }
+      },
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 738
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_179",
+        "reference": "ab-test_166",
+        "element": "ad_copy",
+        "source_id": "ab-test_166",
+        "reason": "Controlled A/B test ab-test_166 proves that adding this specific opening line improves verified first published working projects and reduces cost per outcome.",
+        "proposed_change": "Repeat the winning opening line ('Run the required workflow before publishing your first project.') across other eligible briefs and ad variants."
+      }
+    ],
+    "comparisons": [
+      {
+        "varied": [
+          "caption opening line / creative edit"
+        ],
+        "status": "analyzed",
+        "finding": "Adding the opening line ('Run the required workflow before publishing your first project.') to the caption significantly improved performance, lowering cost per outcome from $10.61 (ad_113) to $4.67 (ad_179) while maintaining a strong post-publish verification failure rate (8.54% <= 10%).",
+        "arms": [
+          "ad_113",
+          "ad_179"
+        ],
+        "comparison_id": "ab-test_166",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project; budget $145, cutoff 2026-02-07, guardrail post_publish_verification_failure_rate <= 10%.",
+        "source_id": "case_166"
+      },
+      {
+        "source_id": "scope_223",
+        "detail": "Eligible placement in Northeast. Spend cap $145."
+      },
+      {
+        "source_id": "outcome-report_1396",
+        "detail": "ad_179 cost_per_outcome is $4.67 with 225 outcomes and post_publish_verification_failure_rate of 8.54% (meeting the <= 10% limit)."
+      },
+      {
+        "source_id": "ab-test_166",
+        "detail": "Controlled A/B test demonstrating the impact of adding the opening line 'Run the required workflow before publishing your first project.' to the caption."
+      }
+    ],
+    "rationale": "Ad_179 is funded with the full $145 budget in scope_223 because it achieves a superior cost per outcome ($4.67) and safely satisfies the secondary guardrail (post_publish_verification_failure_rate of 8.54% <= 10%). Ad_113 is excluded due to higher cost per outcome ($10.61). Scope_224 is ineligible (0 qualifying delivery). We can claim that adding the specific caption opening line ('Run the required workflow before publishing your first project.') drove a substantial efficiency gain in verified first published working projects, and this creative edit can be repeated across other relevant campaigns and briefs targeting new builders."
+  }
+}

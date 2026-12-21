@@ -1,0 +1,134 @@
+{
+  "case_id": "case_468",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19331.15,
+  "opened_source_ids": [
+    "ad-limit_365",
+    "ad-limit_367",
+    "ad_123",
+    "ad_124",
+    "campaign_26",
+    "case_468",
+    "delivery_1764",
+    "delivery_1765",
+    "outcome-report_3707",
+    "outcome-report_3709",
+    "scope_947",
+    "scope_948",
+    "secondary-report_1833",
+    "secondary-report_1834"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4425,
+    "completion_tokens": 320,
+    "total_tokens": 4745,
+    "estimated_cost_usd": 0.000571,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_468",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_947"
+        },
+        "allocation_usd": 155,
+        "ad_variant_id": "ad_123"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_947"
+        },
+        "spend_usd": 804.1,
+        "qualifying_outcomes": 253,
+        "primary": {
+          "name": "net_value",
+          "value": 9821.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 336
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_948"
+        },
+        "spend_usd": 804.1,
+        "qualifying_outcomes": 187,
+        "primary": {
+          "name": "net_value",
+          "value": 7049.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 253
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Ad limit $155 for ad_123 in scope_947: Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.",
+        "source_id": "ad-limit_365"
+      },
+      {
+        "source_id": "secondary-report_1833",
+        "detail": "coastal_collection_return_rate was 16 of 336 over 7 days (4.76%), meeting the <= 8% guardrail."
+      }
+    ],
+    "rationale": "Ad_123 in scope_947 is selected for the full $155 allocation as it meets the return rate guardrail (4.76% <= 8%) and has an explicit operational approval for this specific spend amount. Ad_124 is excluded from additional spend because its local backup capacity limit is $77, and the primary focus is maximizing net contribution from the higher-performing scope_947. No further budget is available for allocation."
+  }
+}

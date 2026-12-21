@@ -1,0 +1,133 @@
+{
+  "case_id": "case_306",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-19",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 17889.03,
+  "opened_source_ids": [
+    "ad_63",
+    "ad_64",
+    "campaign_14",
+    "case_306",
+    "delivery_2169",
+    "delivery_2170",
+    "outcome-report_4556",
+    "outcome-report_4558",
+    "scope_1231",
+    "scope_1232",
+    "scope_1233",
+    "secondary-report_2209",
+    "secondary-report_2210"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4231,
+    "completion_tokens": 325,
+    "total_tokens": 4556,
+    "estimated_cost_usd": 0.000553,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_306",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1232"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1232"
+        },
+        "spend_usd": 1292.2,
+        "qualifying_outcomes": 266,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 546
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1232"
+        },
+        "spend_usd": 1292.2,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 672
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_63 demonstrated a lower cost_per_outcome ($4.86) compared to ad_64 ($6.15) in scope_1232.",
+        "source_id": "case_306"
+      },
+      {
+        "detail": "Both ads meet the install_eligibility_rejection_rate guardrail (<= 5%). ad_63 is at 2.56% and ad_64 is at 2.08%.",
+        "source_id": "secondary-report_2209"
+      }
+    ],
+    "rationale": "ad_63 is the optimal choice for the $140 budget allocation because it achieved a lower cost_per_outcome ($4.86) than ad_64 ($6.15) while remaining well within the install_eligibility_rejection_rate guardrail. Scope_1232 is the only eligible scope for this campaign. No further testing is proposed as ad_63's performance is statistically superior based on the provided delivery metrics."
+  }
+}

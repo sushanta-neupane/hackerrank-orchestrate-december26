@@ -1,0 +1,173 @@
+{
+  "case_id": "case_334",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-10",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 18972.44,
+  "opened_source_ids": [
+    "ad-limit_280",
+    "ad-limit_281",
+    "ad_21",
+    "ad_23",
+    "campaign_04",
+    "case_334",
+    "delivery_1616",
+    "delivery_1617",
+    "delivery_1618",
+    "outcome-report_3399",
+    "outcome-report_3401",
+    "outcome-report_3403",
+    "scope_850",
+    "scope_851",
+    "secondary-report_1685",
+    "secondary-report_1686",
+    "secondary-report_1687"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4887,
+    "completion_tokens": 411,
+    "total_tokens": 5298,
+    "estimated_cost_usd": 0.000653,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_334",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_850"
+        },
+        "allocation_usd": 67
+      },
+      {
+        "allocation_usd": 35,
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_851"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 33.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_850"
+        },
+        "spend_usd": 1119.43,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 637
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_850"
+        },
+        "spend_usd": 1119.43,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 988
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_851"
+        },
+        "spend_usd": 1189.5,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 18.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 637
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Ad_23 demonstrates superior performance with a cost_per_outcome of 6.15 USD in scope_850 compared to 10.76 USD for ad_21.",
+        "source_id": "case_334"
+      },
+      {
+        "source_id": "secondary-report_1686",
+        "detail": "Ad_23 meets the secondary guardrail (rejected_eligible_area_claim_rate <= 8%) in both scope_850 (5.26%) and scope_851 (6.12%)."
+      },
+      {
+        "source_id": "outcome-report_3401",
+        "detail": "Ad_23 is the most efficient creative for confirmed free-gift claims."
+      }
+    ],
+    "rationale": "Ad_23 is the most efficient creative, delivering a significantly lower cost_per_outcome (6.15 USD) compared to ad_21 (10.76 USD) in the primary scope. Ad_23 also maintains a rejected_eligible_area_claim_rate well within the 8% guardrail across both eligible regions. Consequently, we are allocating the maximum available budget to ad_23 in both scope_850 and scope_851 to maximize confirmed gift claims."
+  }
+}

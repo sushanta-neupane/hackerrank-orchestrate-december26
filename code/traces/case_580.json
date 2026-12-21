@@ -1,0 +1,152 @@
+{
+  "case_id": "case_580",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19932.28,
+  "opened_source_ids": [
+    "ad_81",
+    "ad_82",
+    "campaign_18",
+    "case_580",
+    "delivery_1281",
+    "delivery_1282",
+    "outcome-report_2693",
+    "outcome-report_2695",
+    "scope_634",
+    "scope_635",
+    "secondary-report_1350",
+    "secondary-report_1351"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4639,
+    "completion_tokens": 1089,
+    "total_tokens": 5728,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_580",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_634"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_634"
+        },
+        "spend_usd": 1198.68,
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 121,
+          "denominator": 1100
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_634"
+        },
+        "spend_usd": 1198.68,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 96,
+          "denominator": 1200
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_580",
+        "detail": "Objective cost_per_outcome on fulfilled_eligible_first_grocery_order; budget $160, cutoff 2026-07-05, guardrail substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_634",
+        "detail": "Eligible placement in Atlanta, instagram_reels, max spend $160."
+      },
+      {
+        "source_id": "outcome-report_2693",
+        "detail": "ad_81 in scope_634: 204 qualifying outcomes, cost_per_outcome $5.88 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1350",
+        "detail": "ad_81 substitution_rate = 121/1100 = 11.0%, exceeds 10% guardrail (meets_limit: false)."
+      },
+      {
+        "source_id": "outcome-report_2695",
+        "detail": "ad_82 in scope_634: 144 qualifying outcomes, cost_per_outcome $8.32 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1351",
+        "detail": "ad_82 substitution_rate = 96/1200 = 8.0%, within 10% guardrail (meets_limit: true)."
+      },
+      {
+        "source_id": "delivery_1282",
+        "detail": "ad_82 ran in scope_634 on 2026-06-22, spent $1198.68."
+      }
+    ],
+    "rationale": "ad_81 is disqualified because its confirmed substitution_rate of 11.0% exceeds the 10% guardrail, despite its lower cost_per_outcome of $5.88. ad_82 is the only variant that satisfies both the primary objective (cost_per_outcome $8.32, confirmed) and the secondary guardrail (substitution_rate 8.0% ≤ 10%), so the full $160 is allocated to ad_82 in the sole eligible scope (scope_634, Atlanta). No creative recommendations or A/B comparisons are warranted as no controlled tests or video segment data exist in this case."
+  }
+}

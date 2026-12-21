@@ -1,0 +1,156 @@
+{
+  "case_id": "case_339",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 13455.8,
+  "opened_source_ids": [
+    "ad_50",
+    "ad_51",
+    "campaign_11",
+    "case_339",
+    "delivery_1072",
+    "delivery_1073",
+    "outcome-report_2223",
+    "outcome-report_2225",
+    "scope_498",
+    "scope_499",
+    "secondary-report_1141",
+    "secondary-report_1142"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.05
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6525,
+    "completion_tokens": 586,
+    "total_tokens": 7111,
+    "estimated_cost_usd": 0.000887,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_339",
+    "allocations": [
+      {
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_498"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": 1368.15,
+        "qualifying_outcomes": 390,
+        "primary": {
+          "name": "net_value",
+          "value": 8771.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 91,
+          "denominator": 1703
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": 1368.15,
+        "qualifying_outcomes": 300,
+        "primary": {
+          "name": "net_value",
+          "value": 6431.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 1125
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_339",
+        "detail": "Objective net_value on retained_eligible_playset_order; budget $125, cutoff 2026-12-18, guardrail late_gift_delivery_rate <= 8%."
+      },
+      {
+        "detail": "Eligible placement in Northeast. Spend cap $125.",
+        "source_id": "scope_498"
+      },
+      {
+        "source_id": "outcome-report_2223",
+        "detail": "Qualifying outcome report for ad_50 in scope_498: count=390."
+      },
+      {
+        "detail": "late_gift_delivery_rate was 91 of 1703 over 3 days.",
+        "source_id": "secondary-report_1141"
+      },
+      {
+        "source_id": "delivery_1072",
+        "detail": "ad_50 ran in scope_498 on 2026-12-03 and spent $1368.15."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_51 in scope_498: count=300.",
+        "source_id": "outcome-report_2225"
+      },
+      {
+        "detail": "late_gift_delivery_rate was 60 of 1125 over 3 days.",
+        "source_id": "secondary-report_1142"
+      },
+      {
+        "source_id": "delivery_1073",
+        "detail": "ad_51 ran in scope_498 on 2026-12-03 and spent $1368.15."
+      }
+    ],
+    "rationale": "Ad 50 outperforms ad 51 on net value ($8,771.85 vs $6,431.85) and qualifying outcomes (390 vs 300) in scope_498 while comfortably meeting the late gift delivery rate guardrail (5.34% <= 8%). Therefore, the $125 remaining budget is allocated entirely to ad 50 in scope_498. Carts/orders placed differ from final results due to returns and fulfillment windows through the return period."
+  }
+}

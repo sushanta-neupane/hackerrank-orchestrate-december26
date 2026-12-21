@@ -1,0 +1,145 @@
+{
+  "case_id": "case_131",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19156.23,
+  "opened_source_ids": [
+    "ad_09",
+    "ad_11",
+    "campaign_02",
+    "case_131",
+    "delivery_2021",
+    "delivery_2022",
+    "outcome-report_4246",
+    "outcome-report_4248",
+    "scope_1125",
+    "scope_1126",
+    "secondary-report_2083",
+    "secondary-report_2084"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4264,
+    "completion_tokens": 460,
+    "total_tokens": 4724,
+    "estimated_cost_usd": 0.000611,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_131",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_09",
+        "allocation_usd": 125,
+        "scope": {
+          "scope_id": "scope_1125"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1125"
+        },
+        "spend_usd": 815.2,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 200,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 370
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1125"
+        },
+        "spend_usd": 815.2,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 160,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 500
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_09",
+        "reason": "Best Buy's promotional pacing provides a valid benchmark for setting clear fulfillment and engagement targets in upcoming creative iterations.",
+        "source_id": "case_131",
+        "reference": "Best Buy peer retail campaign positioning and delivery timing anchors",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate a clear engagement or savings target inspired by peer retail promotions (such as Best Buy's advertised service guarantees or pricing anchors) to benchmark customer expectations on gift delivery."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Eligible placement in Twin Cities (scope_1125). Spend cap $125.",
+        "source_id": "scope_1125"
+      },
+      {
+        "source_id": "outcome-report_4246",
+        "detail": "Qualifying outcome report for ad_09 in scope_1125: count=200."
+      },
+      {
+        "detail": "late_gift_fulfillment_rate was 10 of 370 over 3 days (2.7%, meeting <= 6% guardrail).",
+        "source_id": "secondary-report_2083"
+      }
+    ],
+    "rationale": "We allocate the full $125 budget to ad_09 in scope_1125 because it successfully generated 200 confirmed net fulfilled featured Apple units while maintaining a late gift fulfillment rate of 2.7% (well below the 6% guardrail limit). Ad_11 is excluded due to lower confirmed outcomes (160) under the limited budget cap. Best Buy's retail benchmarks can be used to set engagement and fulfillment targets for future creative tests."
+  }
+}

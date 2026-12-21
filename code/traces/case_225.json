@@ -1,0 +1,145 @@
+{
+  "case_id": "case_225",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 28116.72,
+  "opened_source_ids": [
+    "ad-limit_91",
+    "ad_71",
+    "ad_72",
+    "campaign_16",
+    "case_225",
+    "delivery_970",
+    "delivery_971",
+    "outcome-report_1988",
+    "outcome-report_1989",
+    "scope_431",
+    "scope_432",
+    "secondary-report_1039",
+    "secondary-report_1040"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "campaign_id": "campaign_16"
+      },
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_16"
+      },
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "allocations mismatch: got [{'scope': {'scope_id': 'scope_432'}, 'ad_variant_id': 'ad_71', 'allocation_usd': 7.06}], expected canonical [{'ad_variant_id': 'ad_71', 'scope': {'scope_id': 'scope_432'}, 'allocation_usd': 75}]",
+        "unallocated_budget_usd mismatch: got 142.94, expected 75.0"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7699,
+    "completion_tokens": 611,
+    "total_tokens": 8310,
+    "estimated_cost_usd": 0.001015,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_225",
+    "allocations": [
+      {
+        "allocation_usd": 75,
+        "scope": {
+          "scope_id": "scope_432"
+        },
+        "ad_variant_id": "ad_71"
+      }
+    ],
+    "unallocated_budget_usd": 75.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_431"
+        },
+        "spend_usd": 67.94,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 119
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_432"
+        },
+        "spend_usd": 67.94,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 113
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_71 has 10 confirmed outcomes, meeting the requirement of at least 8. It is currently capped at $75, with $67.94 spent. The allocation is set to the full $75 limit.",
+        "source_id": "outcome-report_1988"
+      },
+      {
+        "source_id": "outcome-report_1989",
+        "detail": "ad_72 has 0 confirmed outcomes, failing the requirement of at least 8 outcomes before funding."
+      }
+    ],
+    "rationale": "Ad_71 is the only variant meeting the performance requirement of at least 8 confirmed outcomes. I have allocated the full $75 limit to ad_71. Ad_72 is excluded from funding as it has zero confirmed outcomes, failing the requirement to prove performance before further investment. The remaining $75 is left unallocated due to the existing ad limit on ad_71 and lack of performance for ad_72."
+  }
+}

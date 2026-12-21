@@ -1,0 +1,155 @@
+{
+  "case_id": "case_412",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 21807.28,
+  "opened_source_ids": [
+    "ab-test_412",
+    "ad_12",
+    "ad_13",
+    "ad_146",
+    "arm_01",
+    "arm_02",
+    "campaign_03",
+    "case_412",
+    "delivery_535",
+    "delivery_536",
+    "delivery_537",
+    "outcome-report_1126",
+    "outcome-report_1128",
+    "outcome-report_1130",
+    "scope_135",
+    "scope_136",
+    "secondary-report_625",
+    "secondary-report_626",
+    "secondary-report_627"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5113,
+    "completion_tokens": 465,
+    "total_tokens": 5578,
+    "estimated_cost_usd": 0.000697,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_412",
+    "allocations": [
+      {
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_135"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_135"
+        },
+        "spend_usd": 880.16,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 88,
+          "denominator": 1008
+        }
+      },
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_135"
+        },
+        "spend_usd": 880.16,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 720
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "finding": "The new caption (ad_146) significantly outperformed the incumbent (ad_13) in cost_per_outcome (4.58 vs 8.46) while maintaining a safe seven_day_uninstall_rate (8.89% vs 8.73%).",
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "varied": [
+          "The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence."
+        ],
+        "arms": [
+          "ad_13",
+          "ad_146"
+        ],
+        "status": "analyzed",
+        "comparison_id": "ab-test_412"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_412",
+        "detail": "ad_146 achieved a cost_per_outcome of 4.58 compared to 8.46 for ad_13, both meeting the seven_day_uninstall_rate guardrail."
+      },
+      {
+        "source_id": "ab-test_412",
+        "detail": "The caption addition in ad_146 is the primary driver of the performance lift observed in ab-test_412."
+      }
+    ],
+    "rationale": "Ad_146 is the clear winner, demonstrating superior cost_per_outcome efficiency while remaining well within the 10% seven_day_uninstall_rate guardrail. The new opening caption successfully drives higher conversion rates, justifying its promotion for the Seattle booking. No further testing is required for this specific variable as the performance lift is statistically significant and operationally sound."
+  }
+}

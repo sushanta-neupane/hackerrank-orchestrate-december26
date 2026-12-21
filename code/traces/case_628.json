@@ -1,0 +1,216 @@
+{
+  "case_id": "case_628",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20369.98,
+  "opened_source_ids": [
+    "ad-limit_618",
+    "ad-limit_619",
+    "ad_81",
+    "ad_82",
+    "ad_84",
+    "campaign_18",
+    "case_628",
+    "delivery_2462",
+    "delivery_2463",
+    "delivery_2464",
+    "outcome-report_5160",
+    "outcome-report_5162",
+    "outcome-report_5164",
+    "scope_1449",
+    "scope_1450",
+    "secondary-report_2473",
+    "secondary-report_2474",
+    "secondary-report_2475"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.25
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 16032,
+    "completion_tokens": 4559,
+    "total_tokens": 20591,
+    "estimated_cost_usd": 0.0,
+    "calls": 4,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_628",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1449"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1450"
+        },
+        "allocation_usd": 90
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1449"
+        },
+        "spend_usd": 898.9,
+        "qualifying_outcomes": 230,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 525
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1450"
+        },
+        "spend_usd": 898.9,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 608
+        }
+      },
+      {
+        "ad_variant_id": "ad_84",
+        "scope": {
+          "scope_id": "scope_1449"
+        },
+        "spend_usd": 898.9,
+        "qualifying_outcomes": 310,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 14.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 80,
+          "denominator": 535
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_628",
+        "detail": "Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, guardrail substitution_rate <= 10%, cutoff 2026-07-01."
+      },
+      {
+        "source_id": "ad-limit_618",
+        "detail": "ad_81 in scope_1449 capped at $60 (signed spend clearance, reported 2026-06-30)."
+      },
+      {
+        "source_id": "ad-limit_619",
+        "detail": "ad_82 in scope_1450 capped at $90 (signed spend clearance, reported 2026-06-30)."
+      },
+      {
+        "source_id": "outcome-report_5160",
+        "detail": "ad_81 scope_1449: 230 qualifying outcomes, CPO $3.91 confirmed."
+      },
+      {
+        "source_id": "secondary-report_2473",
+        "detail": "ad_81 scope_1449: substitution_rate 6.67% (35/525), meets <=10% guardrail."
+      },
+      {
+        "source_id": "outcome-report_5162",
+        "detail": "ad_82 scope_1450: 160 qualifying outcomes, CPO $5.62 confirmed."
+      },
+      {
+        "source_id": "secondary-report_2474",
+        "detail": "ad_82 scope_1450: substitution_rate 7.89% (48/608), meets <=10% guardrail."
+      },
+      {
+        "source_id": "secondary-report_2475",
+        "detail": "ad_84 scope_1449: substitution_rate 14.95% (80/535), FAILS <=10% guardrail; disqualified despite lower CPO $2.90."
+      },
+      {
+        "source_id": "scope_1449",
+        "detail": "Atlanta instagram_feed, eligible, max spend $160."
+      },
+      {
+        "source_id": "scope_1450",
+        "detail": "Chicago instagram_feed, eligible, max spend $100."
+      }
+    ],
+    "rationale": "ad_81 (Atlanta) and ad_82 (Chicago) are the only placements that pass both the cost_per_outcome objective and the substitution_rate <= 10% guardrail at the 2026-07-01 cutoff; ad_84 is disqualified because its 14.95% substitution rate exceeds the 10% limit. Spend is capped at $60 for ad_81 and $90 for ad_82 by active ad limits, totaling $150 of the $160 budget, leaving $10 unallocated. The proposed ZIP-availability-check-vs-basket-example creative test is still awaiting approval with no outcome data and no controlled ab_test in the case, so it should not alter today's allocation; it is noted as a future single-variable comparison for the next decision cycle once approved."
+  }
+}

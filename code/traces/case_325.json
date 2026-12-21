@@ -1,0 +1,129 @@
+{
+  "case_id": "case_325",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-23",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 17608.74,
+  "opened_source_ids": [
+    "ad_46",
+    "ad_47",
+    "campaign_10",
+    "case_325",
+    "delivery_2177",
+    "delivery_2178",
+    "outcome-report_4573",
+    "outcome-report_4575",
+    "scope_1237",
+    "scope_1238",
+    "scope_1239",
+    "secondary-report_2215",
+    "secondary-report_2216"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.08
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4204,
+    "completion_tokens": 280,
+    "total_tokens": 4484,
+    "estimated_cost_usd": 0.000532,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_325",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "spend_usd": 291.36,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 98
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "spend_usd": 291.36,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 147
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_325",
+        "detail": "ad_46 demonstrated a lower cost_per_outcome ($4.86) compared to ad_47 ($6.07) while maintaining a superior failed_guide_delivery_rate (4.08% vs 6.12%). Both are well within the 8% guardrail."
+      }
+    ],
+    "rationale": "Ad_46 is the clear performance leader for the unique confirmed AI factory guide download objective, delivering a lower cost per outcome and a safer failed guide delivery rate compared to ad_47. Given the $120 budget cap for scope_1238, all funds are allocated to ad_46 to maximize efficiency. No further testing is proposed at this time as ad_46 is already meeting the primary and secondary performance criteria."
+  }
+}

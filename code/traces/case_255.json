@@ -1,0 +1,146 @@
+{
+  "case_id": "case_255",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 12948.94,
+  "opened_source_ids": [
+    "ad_58",
+    "ad_61",
+    "campaign_13",
+    "case_255",
+    "delivery_1541",
+    "delivery_1542",
+    "outcome-report_3240",
+    "outcome-report_3242",
+    "scope_797",
+    "scope_798",
+    "scope_799",
+    "secondary-report_1610",
+    "secondary-report_1611"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.12
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6561,
+    "completion_tokens": 500,
+    "total_tokens": 7061,
+    "estimated_cost_usd": 0.000856,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_255",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_61",
+        "allocation_usd": 135,
+        "scope": {
+          "scope_id": "scope_798"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_798"
+        },
+        "spend_usd": 256.68,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 256
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_798"
+        },
+        "spend_usd": 256.68,
+        "qualifying_outcomes": 92,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 324
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Keep checklist-oriented ad copy structure as featured in ad_61.",
+        "ad_variant_id": "ad_61",
+        "reference": "ad_61 ad copy includes 'Open on the scheduled post preview' and 'Scheduling checklist'.",
+        "element": "ad_copy",
+        "reason": "ad_61 achieved superior cost_per_outcome ($2.79 vs $6.42 for ad_58) while meeting the secondary failure rate guardrail (9.88% <= 12%).",
+        "source_id": "case_255"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_61 achieved cost_per_outcome of $2.79 in scope_798 with 92 qualifying outcomes and a two_channel_publication_failure_rate of 9.88% (meeting the <= 12% guardrail).",
+        "source_id": "case_255"
+      },
+      {
+        "source_id": "case_255",
+        "detail": "ad_58 had a higher cost_per_outcome of $6.42 with 40 qualifying outcomes and 9.38% failure rate in scope_798."
+      },
+      {
+        "source_id": "case_255",
+        "detail": "Scope scope_798 allows a max_spend_usd of $135."
+      }
+    ],
+    "rationale": "Spend is allocated entirely to ad_61 in scope_798 ($135) because it delivers superior cost efficiency ($2.79 per outcome vs $6.42 for ad_58) while fully satisfying the secondary guardrail (9.88% failure rate <= 12%). ad_58 is excluded due to higher acquisition cost. No remaining spend is available after allocating the maximum budget cap for scope_798."
+  }
+}

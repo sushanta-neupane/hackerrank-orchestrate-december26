@@ -1,0 +1,141 @@
+{
+  "case_id": "case_141",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20162.07,
+  "opened_source_ids": [
+    "ad_101",
+    "ad_102",
+    "campaign_22",
+    "case_141",
+    "delivery_903",
+    "delivery_904",
+    "outcome-report_1835",
+    "outcome-report_1837",
+    "scope_387",
+    "scope_388",
+    "secondary-report_972",
+    "secondary-report_973"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4185,
+    "completion_tokens": 410,
+    "total_tokens": 4595,
+    "estimated_cost_usd": 0.000583,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_141",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "spend_usd": 898.7,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false,
+          "numerator": 45,
+          "denominator": 500
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "spend_usd": 898.7,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 750
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Update creative image to align with the visual framing of ad_101 while keeping copy identical.",
+        "source_id": "secondary-report_972",
+        "element": "image",
+        "ad_variant_id": "ad_102",
+        "reason": "ad_102 exceeded the paid pickup cancellation rate guardrail (9% vs <=8% limit), making ad_101 the only compliant variant for funding.",
+        "reference": "secondary-report_972"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_101 met the secondary guardrail with a paid_pickup_cancellation_rate of 6% (45/750), whereas ad_102 failed at 9% (45/500).",
+        "source_id": "secondary-report_973"
+      },
+      {
+        "detail": "Eligible placement in Los Angeles (scope_387) with a maximum spend cap of $135.",
+        "source_id": "scope_387"
+      }
+    ],
+    "rationale": "Variant ad_101 is fully funded with the remaining $135 budget in scope_387 because it successfully satisfies the secondary guardrail of paid_pickup_cancellation_rate <= 8% (achieving 6%). Variant ad_102 is excluded from funding as it breached the guardrail with a 9% cancellation rate. No budget remains unallocated."
+  }
+}

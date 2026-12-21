@@ -1,0 +1,221 @@
+{
+  "case_id": "case_547",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20295.88,
+  "opened_source_ids": [
+    "ad_123",
+    "ad_124",
+    "campaign_26",
+    "case_547",
+    "delivery_1852",
+    "delivery_1853",
+    "delivery_1854",
+    "delivery_1855",
+    "outcome-report_3893",
+    "outcome-report_3895",
+    "outcome-report_3897",
+    "outcome-report_3899",
+    "scope_1010",
+    "scope_1011",
+    "scope_1012",
+    "secondary-report_1921",
+    "secondary-report_1922",
+    "secondary-report_1923",
+    "secondary-report_1924"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.19
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5353,
+    "completion_tokens": 2072,
+    "total_tokens": 7425,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_547",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1011"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1010"
+        },
+        "spend_usd": 673.28,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": 6718.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 51,
+          "denominator": 884
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1010"
+        },
+        "spend_usd": 673.28,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 4030.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 544
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1011"
+        },
+        "spend_usd": 673.28,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "net_value",
+          "value": 3694.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 695
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1011"
+        },
+        "spend_usd": 673.28,
+        "qualifying_outcomes": 208,
+        "primary": {
+          "name": "net_value",
+          "value": 8062.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 320
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_547",
+        "detail": "Budget $155, objective net_value on retained_eligible_coastal_collection_order, guardrail coastal_collection_return_rate <= 8%, cutoff 2026-06-20."
+      },
+      {
+        "source_id": "scope_1010",
+        "detail": "Eligible placement in New York but max_spend_usd = $0, so no new spend can be allocated here."
+      },
+      {
+        "source_id": "scope_1011",
+        "detail": "Eligible placement in New York, max_spend_usd = $155 — the only fundable scope."
+      },
+      {
+        "source_id": "scope_1012",
+        "detail": "Massachusetts placement is not eligible (eligible=0), excluded from allocation."
+      },
+      {
+        "source_id": "outcome-report_3899",
+        "detail": "ad_124 in scope_1011: 208 qualifying outcomes, net_value $8,062.72 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1924",
+        "detail": "ad_124 in scope_1011: coastal_collection_return_rate 16/320 = 5.0%, meets <= 8% guardrail."
+      },
+      {
+        "source_id": "outcome-report_3897",
+        "detail": "ad_123 in scope_1011: 104 qualifying outcomes, net_value $3,694.72 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1923",
+        "detail": "ad_123 in scope_1011: coastal_collection_return_rate 40/695 = 5.76%, meets <= 8% guardrail."
+      },
+      {
+        "source_id": "delivery_1855",
+        "detail": "ad_124 ran in scope_1011 on 2026-06-02, spent $673.28."
+      },
+      {
+        "source_id": "delivery_1854",
+        "detail": "ad_123 ran in scope_1011 on 2026-06-02, spent $673.28."
+      }
+    ],
+    "rationale": "All $155 goes to ad_124 (QuietComfort Coastal Collection video) in scope_1011 (NY facebook_feed) because it is the only eligible, non-capped placement and ad_124 delivers the highest net contribution efficiency there: $8,062.72 net value on $673.28 spend (≈12× ROAS) with 208 qualifying paid-fulfilled orders after returns, versus ad_123's $3,694.72 (≈5.5×) and 104 orders. Both variants pass the ≤ 8% return-rate guardrail (5.0% vs 5.76%), but ad_124's nearly 2× net-value advantage and lower return rate make it the clear winner. scope_1010 is capped at $0 and scope_1012 is ineligible, so no other placement can receive spend; $0 remains unallocated."
+  }
+}

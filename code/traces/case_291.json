@@ -1,0 +1,138 @@
+{
+  "case_id": "case_291",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20310.28,
+  "opened_source_ids": [
+    "ad-limit_761",
+    "ad-limit_763",
+    "ad_127",
+    "ad_128",
+    "campaign_27",
+    "case_291",
+    "delivery_1037",
+    "delivery_1038",
+    "outcome-report_2143",
+    "outcome-report_2145",
+    "scope_475",
+    "scope_476",
+    "secondary-report_1106",
+    "secondary-report_1107"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.22
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4769,
+    "completion_tokens": 501,
+    "total_tokens": 5270,
+    "estimated_cost_usd": 0.000678,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_291",
+    "allocations": [
+      {
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_475"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "spend_usd": 1059.52,
+        "qualifying_outcomes": 308,
+        "primary": {
+          "name": "net_value",
+          "value": 49.3,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 75,
+          "denominator": 975
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "spend_usd": 1059.52,
+        "qualifying_outcomes": 242,
+        "primary": {
+          "name": "net_value",
+          "value": 88.4,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 737
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_763",
+        "detail": "Ad limit $160 for ad_128 in scope_475: Contribution is $7.55 per qualifying order. Historical outcomes per dollar: 242 / 1059.52 = 0.2284. Projected outcomes: 160 * 0.2284 = 36.54 -> 36. Net value: (36 * 7.55) - 160 = 111.80."
+      },
+      {
+        "detail": "Ad limit $160 for ad_127 in scope_475: Contribution is $5.20 per qualifying order. Historical outcomes per dollar: 308 / 1059.52 = 0.2907. Projected outcomes: 160 * 0.2907 = 46.51 -> 46. Net value: (46 * 5.20) - 160 = 79.20.",
+        "source_id": "ad-limit_761"
+      },
+      {
+        "source_id": "secondary-report_1107",
+        "detail": "featured_bar_substitution_rate for ad_128 is 7.46% (<= 10%)."
+      }
+    ],
+    "rationale": "Both ad_127 and ad_128 meet the featured_bar_substitution_rate guardrail. Ad_128 is selected because it yields a higher projected net value ($111.80) compared to ad_127 ($79.20) based on the provided contribution per order and projected qualifying outcomes. The full $160 budget is allocated to ad_128."
+  }
+}

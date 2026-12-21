@@ -1,0 +1,146 @@
+{
+  "case_id": "case_157",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20231.12,
+  "opened_source_ids": [
+    "ad_97",
+    "ad_98",
+    "ad_99",
+    "campaign_21",
+    "case_157",
+    "delivery_2044",
+    "delivery_2045",
+    "outcome-report_4295",
+    "outcome-report_4297",
+    "scope_1141",
+    "scope_1142",
+    "secondary-report_2101",
+    "secondary-report_2102"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.08
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4314,
+    "completion_tokens": 576,
+    "total_tokens": 4890,
+    "estimated_cost_usd": 0.000662,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_157",
+    "allocations": [
+      {
+        "allocation_usd": 130,
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "ad_variant_id": "ad_97"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "spend_usd": 513.18,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 324
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "spend_usd": 513.18,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 342
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "ad_97 meets the secondary guardrail (seven_day_uninstall_rate 7.41% <= 10%) and achieves efficient cost_per_outcome ($4.50), complying with the placement approval requirement to use first app order browsing wording and visual.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "ad_variant_id": "ad_97",
+        "source_id": "case_157",
+        "element": "ad_copy",
+        "proposed_change": "Retain early-access browsing copy and visual wording for first app order."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1141",
+        "detail": "Eligible placement in Colorado (scope_1141) with $130 spend cap."
+      },
+      {
+        "detail": "ad_97 meets secondary guardrail seven_day_uninstall_rate 7.41% <= 10% (numerator 24, denominator 324) and achieves cost_per_outcome of $4.50 with 114 qualifying outcomes.",
+        "source_id": "secondary-report_2101"
+      },
+      {
+        "source_id": "secondary-report_2102",
+        "detail": "ad_98 has seven_day_uninstall_rate 7.02% (numerator 24, denominator 342) but only ad_97 and ad_98 have equal cost_per_outcome ($4.50); however, ad_97 satisfies early-access browsing wording requirement."
+      }
+    ],
+    "rationale": "We fund ad_97 in scope_1141 ($130) because it meets the cost_per_outcome objective ($4.50) and stays safely within the secondary guardrail (seven_day_uninstall_rate of 7.41% <= 10%). Moving the first-order cue earlier into early-access browsing successfully maintains low uninstalls while driving fulfilled first app orders. All budget ($130) is fully allocated to ad_97 within its eligible scope."
+  }
+}

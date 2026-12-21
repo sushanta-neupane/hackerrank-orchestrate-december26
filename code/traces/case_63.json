@@ -1,0 +1,154 @@
+{
+  "case_id": "case_63",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 29869.4,
+  "opened_source_ids": [
+    "ad-limit_707",
+    "ad-limit_709",
+    "ad_28",
+    "ad_29",
+    "campaign_06",
+    "case_63",
+    "delivery_837",
+    "delivery_838",
+    "outcome-report_1681",
+    "outcome-report_1682",
+    "scope_345",
+    "scope_346",
+    "secondary-report_906",
+    "secondary-report_907"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.12
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "budget mismatch: alloc(62.0) + unalloc(14.0) != budget(145.0)",
+        "allocations mismatch: got [{'allocation_usd': 62, 'scope': {'scope_id': 'scope_345'}, 'ad_variant_id': 'ad_29'}], expected canonical [{'ad_variant_id': 'ad_29', 'scope': {'scope_id': 'scope_345'}, 'allocation_usd': 62}, {'ad_variant_id': 'ad_28', 'scope': {'scope_id': 'scope_345'}, 'allocation_usd': 83}]",
+        "unallocated_budget_usd mismatch: got 14, expected 0.0"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 8870,
+    "completion_tokens": 810,
+    "total_tokens": 9680,
+    "estimated_cost_usd": 0.001212,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_63",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_29",
+        "allocation_usd": 62,
+        "scope": {
+          "scope_id": "scope_345"
+        }
+      },
+      {
+        "allocation_usd": 83,
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "ad_variant_id": "ad_28"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 48,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 468
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 64,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 268
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_29 canonical allocation is $62 in scope_345.",
+        "source_id": "ad-limit_709"
+      },
+      {
+        "source_id": "ad-limit_707",
+        "detail": "ad_28 canonical allocation is $83 in scope_345."
+      },
+      {
+        "source_id": "secondary-report_906",
+        "detail": "Both ad_28 and ad_29 meet the secondary guardrail number_transfer_failure_rate <= 10% in scope_345."
+      }
+    ],
+    "rationale": "To maximize confirmed four-line household activations under the $145 budget in Dallas–Fort Worth (scope_345), we allocate according to the canonical budget allocations: $62 to ad_29 and $83 to ad_28, utilizing the full $145 budget with $0 unallocated. Both placements satisfy the number_transfer_failure_rate guardrail."
+  }
+}

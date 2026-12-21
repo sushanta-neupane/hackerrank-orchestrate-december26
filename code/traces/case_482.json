@@ -1,0 +1,150 @@
+{
+  "case_id": "case_482",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "elapsed_ms": 16548.46,
+  "opened_source_ids": [
+    "ad-limit_113",
+    "ad_101",
+    "ad_102",
+    "campaign_22",
+    "case_482",
+    "delivery_1187",
+    "delivery_1188",
+    "outcome-report_2482",
+    "outcome-report_2484",
+    "scope_574",
+    "scope_575",
+    "secondary-report_1256",
+    "secondary-report_1257"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.25
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4357,
+    "completion_tokens": 527,
+    "total_tokens": 4884,
+    "estimated_cost_usd": 0.00097,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_482",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "allocation_usd": 67
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "spend_usd": 454.72,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 324
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "spend_usd": 540.0,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 303
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_102",
+        "proposed_change": "Replace media/chagee/tiramisu-teas-1-1714832280077078-01.jpg with a new creative asset.",
+        "reason": "The current cohort for ad_102 has a settled count of zero qualifying outcomes, triggering the account note recommendation for a follow-up creative test.",
+        "reference": "Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero.",
+        "element": "media_path",
+        "source_id": "outcome-report_2484"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_101 has a confirmed cost_per_outcome of $11.25 and meets the secondary guardrail (5.94% <= 8%).",
+        "source_id": "outcome-report_2482"
+      },
+      {
+        "detail": "ad_101 is capped at $67 by ad-limit_113.",
+        "source_id": "ad-limit_113"
+      },
+      {
+        "detail": "ad_102 has 0 qualifying outcomes, making its cost_per_outcome unavailable.",
+        "source_id": "outcome-report_2484"
+      },
+      {
+        "source_id": "secondary-report_1256",
+        "detail": "ad_102 meets the secondary guardrail (5.56% <= 8%)."
+      }
+    ],
+    "rationale": "Ad_101 is funded up to its $67 limit as it meets all guardrails with a confirmed cost per outcome of $11.25. Ad_102 is excluded from funding because it failed to generate any qualifying outcomes (count=0), rendering its primary metric unavailable. Per the account note, a follow-up creative test is recommended for ad_102 due to this zero-outcome result."
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "case_id": "case_37",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 16943.29,
+  "opened_source_ids": [
+    "ad-limit_131",
+    "ad-limit_132",
+    "ad_97",
+    "ad_98",
+    "campaign_21",
+    "case_37",
+    "delivery_1314",
+    "delivery_1315",
+    "delivery_1316",
+    "outcome-report_2768",
+    "outcome-report_2770",
+    "outcome-report_2772",
+    "scope_655",
+    "scope_656",
+    "secondary-report_1383",
+    "secondary-report_1384",
+    "secondary-report_1385"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4775,
+    "completion_tokens": 567,
+    "total_tokens": 5342,
+    "estimated_cost_usd": 0.000705,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_37",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "allocation_usd": 65,
+        "ad_variant_id": "ad_98"
+      },
+      {
+        "allocation_usd": 35,
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "ad_variant_id": "ad_98"
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045.0,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.91,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 88,
+          "denominator": 1112
+        }
+      },
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045.0,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 561
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "spend_usd": 1110.34,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 352
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "ad_98 achieved superior cost_per_outcome ($6.79 vs $11.88 in scope_655) while successfully meeting the seven_day_uninstall_rate guardrail (7.91% <= 10%).",
+        "reference": "ad_98 ad_copy and decision_metrics",
+        "ad_variant_id": "ad_98",
+        "source_id": "case_37",
+        "proposed_change": "Retain shopping-focused app copy highlighting first app orders and exclusive browsing.",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_98 achieved a superior cost_per_outcome of $6.79 in scope_655 with a 7.91% seven_day_uninstall_rate, outperforming ad_97 ($11.88 cost_per_outcome).",
+        "source_id": "case_37"
+      },
+      {
+        "source_id": "ad-limit_131",
+        "detail": "Ad limit ad-limit_131 establishes a $65 max spend cap for ad_98 in scope_655."
+      },
+      {
+        "source_id": "case_37",
+        "detail": "Canonical allocation structure funds ad_98 in scope_655 up to $65 and scope_656 up to $35, leaving $30 unallocated."
+      }
+    ],
+    "rationale": "We fund ad_98 in Colorado (scope_655) up to its $65 ad limit and in Texas (scope_656) up to $35, because ad_98 demonstrates superior cost_per_outcome efficiency ($6.79) compared to ad_97 ($11.88) while comfortably satisfying the seven_day_uninstall_rate guardrail (7.91% <= 10%). The remaining $30 of the $130 case budget is left unallocated in accordance with approved placement caps and historical delivery data."
+  }
+}

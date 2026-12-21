@@ -1,0 +1,192 @@
+{
+  "case_id": "case_450",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 29831.88,
+  "opened_source_ids": [
+    "ad_127",
+    "ad_128",
+    "campaign_27",
+    "case_450",
+    "delivery_1739",
+    "delivery_1740",
+    "delivery_1741",
+    "delivery_1742",
+    "outcome-report_3656",
+    "outcome-report_3658",
+    "outcome-report_3660",
+    "outcome-report_3662",
+    "scope_932",
+    "scope_933",
+    "scope_934",
+    "secondary-report_1808",
+    "secondary-report_1809",
+    "secondary-report_1810",
+    "secondary-report_1811"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "evidence_refs[0] cites unopened/unknown source_id 'decision_metrics'"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 8554,
+    "completion_tokens": 524,
+    "total_tokens": 9078,
+    "estimated_cost_usd": 0.001065,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_450",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_933"
+        },
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_128"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_932"
+        },
+        "spend_usd": 523.8,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.21,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 536
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_932"
+        },
+        "spend_usd": 523.8,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 420
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_933"
+        },
+        "spend_usd": 523.8,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_933"
+        },
+        "spend_usd": 523.8,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 420
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_450",
+        "detail": "ad_128 in scope_933 has the lowest cost_per_outcome ($4.99) and meets the featured_bar_substitution_rate guardrail (8.33% <= 10%)."
+      }
+    ],
+    "rationale": "Ad_128 in scope_933 is the most efficient placement, delivering a cost_per_outcome of $4.99 while maintaining a featured_bar_substitution_rate of 8.33%, which is well within the 10% guardrail. Scope_932 is excluded due to a $0 spend cap. The primary breakdown that matters is the cost_per_outcome per scope, as it directly measures the efficiency of retaining orders containing the featured Creme Bar."
+  }
+}

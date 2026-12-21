@@ -1,0 +1,168 @@
+{
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20836.23,
+  "opened_source_ids": [
+    "ab-test_474",
+    "ad_123",
+    "ad_124",
+    "ad_182",
+    "arm_01",
+    "arm_02",
+    "campaign_26",
+    "case_474",
+    "delivery_681",
+    "delivery_682",
+    "outcome-report_1418",
+    "outcome-report_1420",
+    "scope_231",
+    "scope_232",
+    "secondary-report_777",
+    "secondary-report_778"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4871,
+    "completion_tokens": 566,
+    "total_tokens": 5437,
+    "estimated_cost_usd": 0.000714,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_474",
+    "allocations": [
+      {
+        "allocation_usd": 155,
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "spend_usd": 642.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "net_value",
+          "value": 3725.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 605
+        }
+      },
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "spend_usd": 642.32,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": 6749.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 7.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 56,
+          "denominator": 744
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Retain the current opening line: 'Check availability for the Coastal Collection open earbuds first.'",
+        "reference": "ab-test_474",
+        "ad_variant_id": "ad_182",
+        "reason": "The A/B test confirmed this copy variant drives higher net contribution while remaining within the return rate guardrail.",
+        "source_id": "ab-test_474",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [
+      {
+        "varied": [
+          "opening line of ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "finding": "Arm B (ad_182) outperformed the control (ad_123) in net_value (6749.68 vs 3725.68) while maintaining a return rate (7.53%) below the 8% guardrail. The creative edit in ad_182 is effective and safe to deploy.",
+        "status": "analyzed"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "A/B test results for ad_182 vs ad_123 in scope_231.",
+        "source_id": "ab-test_474"
+      },
+      {
+        "detail": "Net value and return rate metrics for ad_182 in scope_231.",
+        "source_id": "outcome-report_1420"
+      }
+    ],
+    "rationale": "Ad_182 is the top-performing variant in New York, delivering a net value of $6,749.68 with a return rate of 7.53%, which satisfies the 8% guardrail. The A/B test (ab-test_474) confirms that the creative edit in ad_182 significantly improves performance compared to the control. Therefore, the team should proceed with the current creative edit in New York for the next flight."
+  }
+}

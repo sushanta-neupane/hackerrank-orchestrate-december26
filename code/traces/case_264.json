@@ -1,0 +1,170 @@
+{
+  "case_id": "case_264",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 21267.95,
+  "opened_source_ids": [
+    "ad-limit_526",
+    "ad-limit_527",
+    "ad_24",
+    "ad_25",
+    "campaign_05",
+    "case_264",
+    "delivery_2400",
+    "delivery_2401",
+    "outcome-report_5036",
+    "outcome-report_5038",
+    "scope_1400",
+    "scope_1401",
+    "secondary-report_2411",
+    "secondary-report_2412"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4748,
+    "completion_tokens": 593,
+    "total_tokens": 5341,
+    "estimated_cost_usd": 0.000712,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_264",
+    "allocations": [
+      {
+        "allocation_usd": 80,
+        "scope": {
+          "scope_id": "scope_1400"
+        },
+        "ad_variant_id": "ad_24"
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "allocation_usd": 60,
+        "scope": {
+          "scope_id": "scope_1401"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1400"
+        },
+        "spend_usd": 336.12,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 261
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1401"
+        },
+        "spend_usd": 336.12,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 264
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "case_264",
+        "element": "ad_copy",
+        "reason": "The client requested testing if finance-specific examples make the guide easier to recognize.",
+        "reference": "Draft creative question: 'could finance-specific examples make the right guide easier to recognize?'",
+        "proposed_change": "Highlight specific finance-industry API governance challenges to test if relevance increases download intent.",
+        "ad_variant_id": "ad_25"
+      }
+    ],
+    "comparisons": [
+      {
+        "held_fixed": [
+          "campaign_05"
+        ],
+        "arms": [
+          "ad_24",
+          "ad_25"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "status": "proposed",
+        "comparison_id": null,
+        "finding": "The current ads target general platform engineering (ad_24) versus finance-specific (ad_25) audiences. A controlled test will determine if finance-specific examples improve conversion rates for the intended guide."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_526",
+        "detail": "Ad limit $80 for ad_24 in scope_1400."
+      },
+      {
+        "source_id": "ad-limit_527",
+        "detail": "Ad limit $60 for ad_25 in scope_1401."
+      },
+      {
+        "detail": "Objective cost_per_outcome on unique_confirmed_intended_guide_download; budget $140, cutoff 2026-02-18, guardrail failed_guide_delivery_rate <= 8%.",
+        "source_id": "case_264"
+      }
+    ],
+    "rationale": "The $140 budget is fully allocated to ad_24 ($80) and ad_25 ($60) based on their respective spend limits and performance metrics, both of which currently meet the failed_guide_delivery_rate guardrail. A proposed comparison between ad_24 and ad_25 will evaluate whether the finance-specific copy in ad_25 drives higher conversion efficiency compared to the general platform engineering copy in ad_24. No budget remains for additional testing this week, so this comparison is proposed for future cycles."
+  }
+}

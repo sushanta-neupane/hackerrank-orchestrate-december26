@@ -1,0 +1,140 @@
+{
+  "case_id": "case_254",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19388.38,
+  "opened_source_ids": [
+    "ad-limit_97",
+    "ad_127",
+    "ad_128",
+    "campaign_27",
+    "case_254",
+    "delivery_1005",
+    "delivery_1006",
+    "outcome-report_2069",
+    "outcome-report_2070",
+    "scope_454",
+    "secondary-report_1074",
+    "secondary-report_1075"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4248,
+    "completion_tokens": 356,
+    "total_tokens": 4604,
+    "estimated_cost_usd": 0.000568,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_254",
+    "allocations": [
+      {
+        "allocation_usd": 80,
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_454"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_454"
+        },
+        "spend_usd": 81.74,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 55
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_454"
+        },
+        "spend_usd": 81.74,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 74
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2069",
+        "detail": "ad_128 has 13 qualifying outcomes, meeting the 11-outcome threshold for proven performance."
+      },
+      {
+        "detail": "ad_128 substitution rate is 8.11%, meeting the <= 10% guardrail.",
+        "source_id": "secondary-report_1075"
+      },
+      {
+        "detail": "ad_127 has 0 qualifying outcomes, failing the 11-outcome threshold for funding.",
+        "source_id": "outcome-report_2070"
+      },
+      {
+        "detail": "ad_128 is capped at $80 in scope_454.",
+        "source_id": "ad-limit_97"
+      }
+    ],
+    "rationale": "Ad_128 is the only proven performer with 13 qualifying outcomes, exceeding the 11-outcome requirement, and maintains a compliant 8.11% substitution rate. Ad_127 is excluded as it has zero qualifying outcomes. The remaining $80 is unallocated due to the existing $80 spend cap on ad_128 in scope_454."
+  }
+}

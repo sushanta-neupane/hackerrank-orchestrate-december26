@@ -1,0 +1,142 @@
+{
+  "case_id": "case_190",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 16366.05,
+  "opened_source_ids": [
+    "ad_101",
+    "ad_102",
+    "campaign_22",
+    "case_190",
+    "delivery_2068",
+    "delivery_2069",
+    "outcome-report_4346",
+    "outcome-report_4348",
+    "scope_1158",
+    "scope_1159",
+    "scope_1160",
+    "secondary-report_2122",
+    "secondary-report_2123"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4314,
+    "completion_tokens": 458,
+    "total_tokens": 4772,
+    "estimated_cost_usd": 0.000614,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_190",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "ad_variant_id": "ad_102",
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "spend_usd": 657.76,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 230
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "spend_usd": 657.76,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad_copy",
+        "reference": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+        "proposed_change": "Incorporate a specific engagement call-to-action (e.g., 'Vote for your favorite') to align with the engagement target strategy.",
+        "source_id": "ad_101",
+        "reason": "The peer creative (ad_101) uses a question-based hook; adding a clear engagement prompt can help drive higher interaction rates for the next creative test.",
+        "ad_variant_id": "ad_102"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_102 outperformed ad_101 with a lower cost_per_outcome ($4.33 vs $5.48) and met the secondary guardrail (4.35% <= 8%).",
+        "source_id": "outcome-report_4346"
+      },
+      {
+        "source_id": "campaign_22",
+        "detail": "Campaign brief specifies the objective as cost_per_outcome on fulfilled paid featured-drink orders."
+      }
+    ],
+    "rationale": "Ad_102 is the optimal choice for the $135 budget as it demonstrated a superior cost_per_outcome of $4.33 compared to ad_101's $5.48, while maintaining a safe cancellation rate of 4.35%. Gong cha Vietnam is not a relevant benchmark for this CHAGEE campaign, so we focus on internal performance metrics. The creative recommendation leverages the existing question-based hook from ad_101 to drive better engagement in future tests."
+  }
+}

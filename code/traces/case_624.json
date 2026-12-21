@@ -1,0 +1,157 @@
+{
+  "case_id": "case_624",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19576.96,
+  "opened_source_ids": [
+    "ad_117",
+    "ad_118",
+    "campaign_25",
+    "case_624",
+    "delivery_1949",
+    "delivery_1950",
+    "outcome-report_4097",
+    "outcome-report_4099",
+    "scope_1074",
+    "scope_1075",
+    "scope_1076",
+    "secondary-report_2018",
+    "secondary-report_2019"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4761,
+    "completion_tokens": 1317,
+    "total_tokens": 6078,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_624",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1074"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1074"
+        },
+        "spend_usd": 1059.12,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 945
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1074"
+        },
+        "spend_usd": 1059.12,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.24,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 1020
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_624",
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order; budget $150, cutoff 2026-07-17, guardrail eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1074",
+        "detail": "Eligible placement in California, facebook_feed, JBL shoppers who opened the clips fit guide. Spend cap $150."
+      },
+      {
+        "source_id": "outcome-report_4097",
+        "detail": "Qualifying outcome report for ad_117 in scope_1074: 180 retained Soundgear Clips orders."
+      },
+      {
+        "source_id": "secondary-report_2018",
+        "detail": "eligible_soundgear_clips_return_rate for ad_117: 72/945 = 7.62%, meets <=10% guardrail."
+      },
+      {
+        "source_id": "delivery_1949",
+        "detail": "ad_117 ran in scope_1074 on 2026-02-01, spent $1059.12, cost_per_outcome $5.88 confirmed."
+      },
+      {
+        "source_id": "outcome-report_4099",
+        "detail": "Qualifying outcome report for ad_118 in scope_1074: 84 retained Soundgear Clips orders."
+      },
+      {
+        "source_id": "secondary-report_2019",
+        "detail": "eligible_soundgear_clips_return_rate for ad_118: 84/1020 = 8.24%, meets <=10% guardrail."
+      },
+      {
+        "source_id": "delivery_1950",
+        "detail": "ad_118 ran in scope_1074 on 2026-02-01, spent $1059.12, cost_per_outcome $12.61 confirmed."
+      }
+    ],
+    "rationale": "ad_117 in scope_1074 is the most efficient qualified delivery at $5.88 per retained Soundgear Clips order versus ad_118's $12.61, a 53% cost advantage on the same eligible California facebook_feed placement. Both ads meet the return-rate guardrail (7.62% and 8.24% respectively, both <= 10%), but ad_117's superior cost_per_outcome makes it the clear winner for the full $150 budget. Scopes 1075 and 1076 are ineligible (eligible=0), so no spend is directed there; the $150 scope cap on scope_1074 exactly matches the available budget, leaving $0 unallocated."
+  }
+}

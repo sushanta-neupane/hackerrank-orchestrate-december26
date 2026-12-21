@@ -1,0 +1,172 @@
+{
+  "case_id": "case_52",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20914.17,
+  "opened_source_ids": [
+    "ab-test_52",
+    "ad-limit_703",
+    "ad-limit_704",
+    "ad_167",
+    "ad_71",
+    "ad_72",
+    "arm_01",
+    "arm_02",
+    "campaign_16",
+    "case_52",
+    "delivery_621",
+    "delivery_622",
+    "outcome-report_1298",
+    "outcome-report_1300",
+    "scope_191",
+    "scope_192",
+    "scope_193",
+    "secondary-report_714",
+    "secondary-report_715"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.1
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5430,
+    "completion_tokens": 770,
+    "total_tokens": 6200,
+    "estimated_cost_usd": 0.000851,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_52",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "allocation_usd": 150,
+        "scope": {
+          "scope_id": "scope_191"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_191"
+        },
+        "spend_usd": 352.23,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 327
+        }
+      },
+      {
+        "ad_variant_id": "ad_167",
+        "scope": {
+          "scope_id": "scope_191"
+        },
+        "spend_usd": 211.32,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 180
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_71",
+        "reference": "ad-limit_703",
+        "proposed_change": "Render the common storefront photo cropped to the top 76% of its height, maintaining the supplied Nashik caption and CTA unchanged.",
+        "reason": "The signed storefront artwork clearance for the next booking strictly requires the top 76% render of the common storefront photo with no address changes or caption/CTA alterations.",
+        "element": "artwork_and_caption",
+        "source_id": "ad-limit_703"
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "comparison_id": "ab-test_52",
+        "status": "analyzed",
+        "finding": "ad_71 (incumbent control) achieved a lower cost per outcome ($7.34 vs $8.80) and met the invalid campaign code guardrail (9.17% <= 10%), making it the superior performing variant.",
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1298",
+        "detail": "ad_71 in scope_191 achieved cost_per_outcome of $7.34 with 48 qualifying outcomes and invalid_campaign_code_rate of 9.17% (meeting <= 10%), within the $150 ad limit and budget."
+      },
+      {
+        "source_id": "outcome-report_1300",
+        "detail": "ad_167 in scope_191 had a higher cost_per_outcome of $8.80 with invalid_campaign_code_rate of 8.33%."
+      },
+      {
+        "source_id": "ab-test_52",
+        "detail": "Receipt counts reconcile within each delivery only due to supplemental store-code batch assignment; no cross-list receipt or shopper key has been signed off."
+      },
+      {
+        "detail": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded.",
+        "source_id": "ad-limit_703"
+      }
+    ],
+    "rationale": "Fund incumbent ad_71 in scope_191 with the full $150 budget as it delivers superior cost per outcome ($7.34) compared to treatment ad_167 ($8.80) while successfully satisfying the invalid campaign code guardrail (9.17% <= 10%). Because receipt counts reconcile strictly within each delivery and no cross-list receipt or shopper key has been signed off, only receipts native to the control delivery can be credited to the opening line. For the next booking, the signed storefront artwork clearance strictly mandates displaying only the top 76% of the common storefront photo height with the original Nashik caption and CTA unchanged, excluding any uncropped images or alternative store addresses."
+  }
+}

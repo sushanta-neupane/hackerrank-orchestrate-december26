@@ -1,0 +1,175 @@
+{
+  "case_id": "case_302",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 14704.65,
+  "opened_source_ids": [
+    "ab-test_302",
+    "ad_117",
+    "ad_118",
+    "ad_181",
+    "arm_01",
+    "arm_02",
+    "campaign_25",
+    "case_302",
+    "delivery_678",
+    "delivery_679",
+    "outcome-report_1412",
+    "outcome-report_1414",
+    "scope_229",
+    "scope_230",
+    "secondary-report_773",
+    "secondary-report_774"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.08
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7432,
+    "completion_tokens": 813,
+    "total_tokens": 8245,
+    "estimated_cost_usd": 0.001068,
+    "calls": 3,
+    "retries": 4
+  },
+  "final_output": {
+    "case_id": "case_302",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_229"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_229"
+        },
+        "spend_usd": 896.07,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 9.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 590
+        }
+      },
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_229"
+        },
+        "spend_usd": 896.07,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The secondary return rate guardrail status for ad_181 is pending as of the 2026-07-17 cutoff, meaning it cannot be verified before the next flight.",
+        "proposed_change": "Hold off on applying the proposed creative edit for ad_181 until its return rate guardrail settles on 2026-07-21.",
+        "element": "ad_copy",
+        "source_id": "secondary-report_774",
+        "ad_variant_id": "ad_181",
+        "reference": "secondary-report_774"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "ab-test_302",
+        "finding": "ad_181 (Arm B) has a pending secondary guardrail status with return rate settling on 2026-07-21, past the as-of cutoff of 2026-07-17. Therefore, the team cannot apply the proposed creative edit in California before the next flight.",
+        "varied": [
+          "This is the JBL control in California. The caption opens with “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.” The button reads “Shop now”. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The JBL control ran on Instagram feed in California on 2026-07-03."
+        ],
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_302",
+        "detail": "Case objective and cutoff details."
+      },
+      {
+        "detail": "Eligible scope in California with $150 spend cap.",
+        "source_id": "scope_229"
+      },
+      {
+        "detail": "ad_117 confirmed qualifying outcome count (84) and confirmed secondary return rate (9.32% <= 10%).",
+        "source_id": "outcome-report_1412"
+      },
+      {
+        "detail": "ad_117 secondary return rate numerator and denominator (55 of 590).",
+        "source_id": "secondary-report_773"
+      },
+      {
+        "detail": "ad_181 secondary guardrail status is pending (settles 2026-07-21).",
+        "source_id": "secondary-report_774"
+      },
+      {
+        "detail": "A/B comparison details for ad_117 (control) and ad_181 (treatment).",
+        "source_id": "ab-test_302"
+      }
+    ],
+    "rationale": "Fund ad_117 in scope_229 with $150 as it has confirmed status and meets the secondary guardrail (return rate 9.32% <= 10%). Exclude ad_181 because its secondary return rate guardrail status is pending until 2026-07-21, which is past the 2026-07-17 cutoff. Consequently, the team cannot apply the proposed creative edit in California before the next flight."
+  }
+}

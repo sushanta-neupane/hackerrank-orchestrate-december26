@@ -1,0 +1,145 @@
+{
+  "case_id": "case_359",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-18",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20916.55,
+  "opened_source_ids": [
+    "ad_117",
+    "ad_118",
+    "campaign_25",
+    "case_359",
+    "delivery_2200",
+    "delivery_2201",
+    "outcome-report_4622",
+    "outcome-report_4624",
+    "scope_1255",
+    "scope_1256",
+    "secondary-report_2233",
+    "secondary-report_2234"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4248,
+    "completion_tokens": 526,
+    "total_tokens": 4774,
+    "estimated_cost_usd": 0.000635,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_359",
+    "allocations": [
+      {
+        "allocation_usd": 150,
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1255"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1255"
+        },
+        "spend_usd": 779.13,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 396
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1255"
+        },
+        "spend_usd": 779.13,
+        "qualifying_outcomes": 121,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 420
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The current copy focuses on general fit; referencing a competitor's known form factor can help set a clearer engagement target for prospective buyers.",
+        "proposed_change": "Incorporate a direct comparison of the open-ear fit against Anker soundcore models to highlight the unique Soundgear Clips design.",
+        "reference": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+        "ad_variant_id": "ad_117",
+        "element": "ad_copy",
+        "source_id": "ad_117"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order; budget $150, cutoff 2026-07-18, guardrail eligible_soundgear_clips_return_rate <= 10%.",
+        "source_id": "case_359"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_117 in scope_1255: cost_per_outcome 4.72 USD.",
+        "source_id": "outcome-report_4622"
+      },
+      {
+        "detail": "eligible_soundgear_clips_return_rate for ad_117 was 8.33%, which meets the <= 10% guardrail.",
+        "source_id": "secondary-report_2233"
+      }
+    ],
+    "rationale": "Ad_117 is selected for the $150 allocation because it demonstrates a superior cost_per_outcome ($4.72) compared to ad_118 ($6.44) while maintaining a return rate of 8.33%, well within the 10% guardrail. Anker soundcore can be used as a benchmark for engagement targets by contrasting the open-ear fit of Soundgear Clips against their standard earbud designs. No further spend is allocated to ad_118 due to its higher cost per outcome."
+  }
+}

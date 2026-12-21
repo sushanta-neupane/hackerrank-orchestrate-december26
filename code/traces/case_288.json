@@ -1,0 +1,137 @@
+{
+  "case_id": "case_288",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-15",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20226.42,
+  "opened_source_ids": [
+    "ad_28",
+    "ad_29",
+    "campaign_06",
+    "case_288",
+    "delivery_2152",
+    "delivery_2153",
+    "outcome-report_4520",
+    "outcome-report_4522",
+    "scope_1219",
+    "scope_1220",
+    "scope_1221",
+    "secondary-report_2194",
+    "secondary-report_2195"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "case_id": "case_288"
+      },
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_06"
+      },
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4356,
+    "completion_tokens": 337,
+    "total_tokens": 4693,
+    "estimated_cost_usd": 0.000571,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_288",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1220"
+        },
+        "ad_variant_id": "ad_28",
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1220"
+        },
+        "spend_usd": 566.5,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 225
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1220"
+        },
+        "spend_usd": 566.5,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 300
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_28 demonstrated a lower cost_per_outcome ($5.40) compared to ad_29 ($6.66) in scope_1220.",
+        "source_id": "case_288"
+      },
+      {
+        "detail": "Both ads met the number_transfer_failure_rate guardrail of <= 10% (both at 6.67%).",
+        "source_id": "secondary-report_2194"
+      }
+    ],
+    "rationale": "Ad_28 is the optimal choice for scope_1220 as it achieved a lower cost_per_outcome ($5.40) than ad_29 ($6.66) while maintaining a compliant number_transfer_failure_rate of 6.67%. The full $145 budget is allocated to ad_28 to maximize qualifying outcomes in the Dallas–Fort Worth region. No further testing is proposed as the performance difference is clear based on the provided delivery data."
+  }
+}

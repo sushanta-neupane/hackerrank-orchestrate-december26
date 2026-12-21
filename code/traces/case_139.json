@@ -1,0 +1,140 @@
+{
+  "case_id": "case_139",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19786.58,
+  "opened_source_ids": [
+    "ad-limit_85",
+    "ad_41",
+    "ad_42",
+    "campaign_09",
+    "case_139",
+    "delivery_901",
+    "delivery_902",
+    "outcome-report_1831",
+    "outcome-report_1832",
+    "scope_386",
+    "secondary-report_970",
+    "secondary-report_971"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4228,
+    "completion_tokens": 414,
+    "total_tokens": 4642,
+    "estimated_cost_usd": 0.000589,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_139",
+    "allocations": [
+      {
+        "allocation_usd": 80,
+        "scope": {
+          "scope_id": "scope_386"
+        },
+        "ad_variant_id": "ad_42"
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_386"
+        },
+        "spend_usd": 72.82,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 28
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_386"
+        },
+        "spend_usd": 72.82,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 27
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1831",
+        "detail": "ad_42 achieved 11 confirmed qualifying outcomes in scope_386, meeting the requirement of at least 9 confirmed outcomes before funding an unproven option."
+      },
+      {
+        "source_id": "secondary-report_971",
+        "detail": "ad_42 met the secondary guardrail with an eligible_fold8_return_rate of 7.41% (2/27), satisfying the <= 10% limit."
+      },
+      {
+        "source_id": "ad-limit_85",
+        "detail": "ad_42 is subject to an ad limit of $80 spend in scope_386."
+      },
+      {
+        "detail": "ad_41 has a pending primary status and cannot be funded since it lacks the required 9 confirmed outcomes.",
+        "source_id": "outcome-report_1832"
+      }
+    ],
+    "rationale": "Fund ad_42 with $80 in scope_386, fully utilizing its $80 ad limit because it confirmed 11 qualifying outcomes (satisfying the requirement of at least 9 confirmed outcomes) and maintained a safe 7.41% return rate well under the 10% guardrail. Exclude ad_41 due to its pending status and lack of confirmed outcomes. Leave the remaining $80 of the $160 budget unallocated due to the ad limit ceiling on ad_42."
+  }
+}

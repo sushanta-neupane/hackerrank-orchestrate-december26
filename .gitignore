@@ -1,0 +1,22 @@
+# Generated submission & local artifacts (keep out of version control per SUBMISSION.md & AGENTS.md)
+output.csv
+code.zip
+chat_transcript.zip
+agent-trace.zip
+agent-trace/
+log.txt
+submission-stage/
+out/
+.env
+.env.*
+!.env.example
+docs/INTERVIEW_PREP.md
+docs/INTERVIEW_CHAT.md
+
+# Python / OS caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store

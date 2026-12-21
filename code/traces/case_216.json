@@ -1,0 +1,193 @@
+{
+  "case_id": "case_216",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 15417.35,
+  "opened_source_ids": [
+    "ab-test_216",
+    "ad-limit_783",
+    "ad-limit_784",
+    "ad_194",
+    "ad_195",
+    "ad_45",
+    "arm_01",
+    "arm_02",
+    "campaign_09",
+    "case_216",
+    "delivery_2083",
+    "delivery_2084",
+    "outcome-report_5222",
+    "outcome-report_5223",
+    "scope_1169",
+    "scope_1170",
+    "secondary-report_2134",
+    "secondary-report_2135",
+    "video-segment_519",
+    "video-segment_520",
+    "video-segment_521",
+    "video-segment_522",
+    "video-segment_523",
+    "video-segment_524"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6003,
+    "completion_tokens": 697,
+    "total_tokens": 6700,
+    "estimated_cost_usd": 0.000879,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_216",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_195",
+        "allocation_usd": 160,
+        "scope": {
+          "scope_id": "scope_1169"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1169"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 427
+        }
+      },
+      {
+        "ad_variant_id": "ad_194",
+        "scope": {
+          "scope_id": "scope_1169"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 536
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The current cast-led opening is performing well, but isolating the opening sequence will determine if the cast or the product features are the primary driver of the observed lift.",
+        "source_id": "video-segment_520",
+        "reference": "video-segment_520",
+        "proposed_change": "Test a product-focused opening against the current cast-led opening.",
+        "element": "opening_sequence",
+        "ad_variant_id": "ad_195"
+      }
+    ],
+    "comparisons": [
+      {
+        "varied": [
+          "presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination"
+        ],
+        "status": "analyzed",
+        "finding": "ad_195 (arm_02) outperformed ad_194 (arm_01) with a lower cost_per_outcome (8.34 vs 11.24) and met the return rate guardrail.",
+        "comparison_id": "ab-test_216",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ]
+      },
+      {
+        "varied": [
+          "opening_sequence"
+        ],
+        "finding": "Proposing a follow-up test to isolate the impact of the cast-led opening vs. the product-focused opening within the ad_195 creative framework.",
+        "arms": [
+          "ad_195_v1",
+          "ad_195_v2"
+        ],
+        "status": "proposed",
+        "comparison_id": null,
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_5222",
+        "detail": "ad_195 achieved a cost_per_outcome of 8.34, which is superior to ad_194 (11.24). Both met the return rate guardrail."
+      },
+      {
+        "source_id": "video-segment_520",
+        "detail": "The cast-led opening segment (9147ms-10789ms) in ad_195 (delivery_2083) showed high engagement (91 clicks)."
+      }
+    ],
+    "rationale": "Ad_195 is the clear winner based on the primary cost_per_outcome metric (8.34 vs 11.24) while maintaining a healthy return rate of 6.56%. The team should renew ad_195 for the California placement as it effectively drives switcher orders. A follow-up A/B test is proposed to isolate the impact of the cast-led opening sequence (identified at 9147ms-10789ms) versus a product-focused alternative to further optimize performance."
+  }
+}

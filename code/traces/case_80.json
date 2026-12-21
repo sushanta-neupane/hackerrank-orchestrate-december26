@@ -1,0 +1,172 @@
+{
+  "case_id": "case_80",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-24",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20265.25,
+  "opened_source_ids": [
+    "ab-test_80",
+    "ad_107",
+    "ad_108",
+    "ad_178",
+    "arm_01",
+    "arm_02",
+    "campaign_23",
+    "case_80",
+    "delivery_666",
+    "delivery_667",
+    "outcome-report_1388",
+    "outcome-report_1390",
+    "scope_221",
+    "scope_222",
+    "secondary-report_761",
+    "secondary-report_762"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4919,
+    "completion_tokens": 746,
+    "total_tokens": 5665,
+    "estimated_cost_usd": 0.00079,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_80",
+    "allocations": [
+      {
+        "allocation_usd": 140,
+        "scope": {
+          "scope_id": "scope_221"
+        },
+        "ad_variant_id": "ad_178"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_221"
+        },
+        "spend_usd": 369.9,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.99,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 303
+        }
+      },
+      {
+        "ad_variant_id": "ad_178",
+        "scope": {
+          "scope_id": "scope_221"
+        },
+        "spend_usd": 369.9,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 315
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The controlled A/B test demonstrated improved cost_per_outcome ($4.40 vs $8.81) with live_mode_misrouting_rate remaining well within guardrails (0.95% <= 2%).",
+        "reference": "Arm B variant (ad_178) vs Control (ad_107) in ab-test_80.",
+        "ad_variant_id": "ad_178",
+        "element": "ad copy and CTA",
+        "proposed_change": "Repeat the winning creative edit (adding the opening line 'Open the assigned Payment Link in test mode before starting checkout.' and changing CTA to 'Learn More') across relevant campaigns targeting small merchants.",
+        "source_id": "ab-test_80"
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "finding": "Adding an opening line instructing merchants to 'Open the assigned Payment Link in test mode before starting checkout' and updating the CTA from 'Sign Up' to 'Learn More' successfully reduced cost per outcome (ad_178 cost_per_outcome of $4.40 vs ad_107 cost_per_outcome of $8.81) while maintaining safe guardrails (live_mode_misrouting_rate of 0.95% <= 2%).",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "status": "analyzed",
+        "comparison_id": "ab-test_80",
+        "varied": [
+          "opening line added to ad copy",
+          "CTA changed from 'Sign Up' to 'Learn More'"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_178 achieves superior cost_per_outcome ($4.40) compared to ad_107 ($8.81) in scope_221.",
+        "source_id": "case_80"
+      },
+      {
+        "detail": "Controlled A/B test ab-test_80 confirms the creative edit (opening line addition + CTA change to Learn More) successfully improves performance.",
+        "source_id": "ab-test_80"
+      },
+      {
+        "detail": "live_mode_misrouting_rate for ad_178 is 0.95% (3 of 315), meeting the <= 2% guardrail.",
+        "source_id": "secondary-report_762"
+      }
+    ],
+    "rationale": "Fund ad_178 in scope_221 with the full remaining $140 budget because it delivers superior cost-per-outcome efficiency ($4.40) and safely meets the live mode misrouting guardrail (0.95% <= 2%). The controlled test proves the single creative edit (adding the introductory test-mode instruction and updating the CTA to 'Learn More') drives the performance improvement, which can be repeated across similar merchant acquisition campaigns. Unallocated budget is $0."
+  }
+}

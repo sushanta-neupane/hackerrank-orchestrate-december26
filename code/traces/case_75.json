@@ -1,0 +1,172 @@
+{
+  "case_id": "case_75",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 5423.05,
+  "opened_source_ids": [
+    "ad-limit_638",
+    "ad-limit_641",
+    "ad_161",
+    "ad_54",
+    "ad_55",
+    "campaign_12",
+    "case_75",
+    "delivery_1989",
+    "delivery_1990",
+    "outcome-report_4180",
+    "outcome-report_4182",
+    "scope_1102",
+    "scope_1103",
+    "secondary-report_2053",
+    "secondary-report_2054"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.09
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    },
+    {
+      "iteration": 3,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_54"
+      },
+      "latency_ms": 1.79
+    },
+    {
+      "iteration": 4,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_55"
+      },
+      "latency_ms": 0.56
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 5,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 14454,
+    "completion_tokens": 659,
+    "total_tokens": 15113,
+    "estimated_cost_usd": 0.001709,
+    "calls": 5,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_75",
+    "allocations": [
+      {
+        "allocation_usd": 130,
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "ad_variant_id": "ad_54"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "spend_usd": 503.2,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 124
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "spend_usd": 503.2,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 16.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 159
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Keep low-commitment Learn More action",
+        "reason": "Ad limit requirement specifies keeping the low-commitment Learn More action and matching the placement sign-off.",
+        "reference": "Ad limit ad-limit_638 specifies: Keep the low-commitment Learn More action.",
+        "source_id": "ad-limit_638",
+        "element": "cta",
+        "ad_variant_id": "ad_54"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_75",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo; budget $130, cutoff 2026-01-15, guardrail qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_1102",
+        "detail": "Eligible placement in Northeast. Spend cap $130."
+      },
+      {
+        "detail": "Ad limit $130 for ad_54 in scope_1102: This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.",
+        "source_id": "ad-limit_638"
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "ad_54 ad copy and creative path: media/ramp/ai-cost-ownership-2699190287187759.jpg with CTA Learn More."
+      },
+      {
+        "detail": "qualified_demo_no_show_rate was 17.74% (22/124) for ad_54, meeting the <= 20% guardrail limit.",
+        "source_id": "secondary-report_2053"
+      }
+    ],
+    "rationale": "Fund ad_54 in scope_1102 with the full $130 budget because it satisfies the cost-ownership placement requirements, uses the required low-commitment 'Learn More' CTA, and maintains a compliant qualified demo no-show rate of 17.74% (below the 20% guardrail). Ad 55 is excluded as its CTA ('Request a demo') conflicts with the placement sign-off requiring the low-commitment 'Learn More' action. The visual cue showing team, project, or key-level cost ownership must survive a refresh."
+  }
+}

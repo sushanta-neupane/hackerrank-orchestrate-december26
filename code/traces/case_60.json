@@ -1,0 +1,137 @@
+{
+  "case_id": "case_60",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 18854.78,
+  "opened_source_ids": [
+    "ad_71",
+    "ad_72",
+    "campaign_16",
+    "case_60",
+    "delivery_834",
+    "delivery_835",
+    "outcome-report_1673",
+    "outcome-report_1675",
+    "scope_342",
+    "scope_343",
+    "scope_344",
+    "secondary-report_903",
+    "secondary-report_904"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4209,
+    "completion_tokens": 370,
+    "total_tokens": 4579,
+    "estimated_cost_usd": 0.000569,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_60",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_343"
+        },
+        "ad_variant_id": "ad_71",
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_342"
+        },
+        "spend_usd": 373.48,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 44,
+          "denominator": 400
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_343"
+        },
+        "spend_usd": 373.48,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 400
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_904",
+        "detail": "ad_71 in scope_343 meets secondary guardrail invalid_campaign_code_rate <= 10% with 8% (32/400), whereas ad_72 in scope_342 fails with 11% (44/400)."
+      },
+      {
+        "source_id": "scope_343",
+        "detail": "Scope_343 has a max spend cap of $150."
+      },
+      {
+        "source_id": "case_60",
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase; budget $150."
+      }
+    ],
+    "rationale": "Ad_71 in scope_343 is funded with the full $150 budget because it successfully satisfies the secondary guardrail with an invalid_campaign_code_rate of 8% (<= 10%). In contrast, ad_72 in scope_342 is disqualified from receiving spend as its invalid_campaign_code_rate is 11%, breaching the 10% limit. Scope_343 also has a strict max spend cap of $150, leaving $0 unallocated."
+  }
+}

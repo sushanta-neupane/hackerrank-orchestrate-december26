@@ -1,0 +1,144 @@
+{
+  "case_id": "case_43",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 3877.16,
+  "opened_source_ids": [
+    "ad-limit_71",
+    "ad_41",
+    "ad_42",
+    "campaign_09",
+    "case_43",
+    "delivery_820",
+    "delivery_821",
+    "outcome-report_1641",
+    "outcome-report_1643",
+    "scope_333",
+    "secondary-report_889",
+    "secondary-report_890"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.08
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6678,
+    "completion_tokens": 459,
+    "total_tokens": 7137,
+    "estimated_cost_usd": 0.000851,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_43",
+    "allocations": [
+      {
+        "allocation_usd": 160,
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "ad_variant_id": "ad_41"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "spend_usd": 82.98,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 56
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "spend_usd": 82.98,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 81
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_43",
+        "detail": "Objective cost_per_outcome on retained_eligible_fold8_switcher_order; budget $160, cutoff 2026-03-24, guardrail eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "detail": "Eligible placement in California. Spend cap $160.",
+        "source_id": "scope_333"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_41 in scope_333: count=20.",
+        "source_id": "outcome-report_1643"
+      },
+      {
+        "source_id": "secondary-report_889",
+        "detail": "eligible_fold8_return_rate was 4 of 56 over 7 days (7.14%, <= 10%)."
+      },
+      {
+        "source_id": "ad-limit_71",
+        "detail": "Ad limit $80 for ad_42 in scope_333: Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "Ad variant ad_41 outperforms ad_42 with a lower cost per outcome ($4.15 vs $7.54) and securely exceeds the 9-outcome requirement with 20 confirmed qualifying outcomes while satisfying the secondary return rate guardrail (7.14% <= 10%). Ad variant ad_42 is capped by ad-limit_71 at $80, and allocating the full $160 budget entirely to ad_41 maximizes efficiency. No unallocated budget remains, and no unproven option was funded without meeting the minimum outcome threshold."
+  }
+}

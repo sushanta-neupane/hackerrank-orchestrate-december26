@@ -1,0 +1,136 @@
+{
+  "case_id": "case_199",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19288.03,
+  "opened_source_ids": [
+    "ad_50",
+    "ad_51",
+    "campaign_11",
+    "case_199",
+    "delivery_952",
+    "delivery_953",
+    "outcome-report_1947",
+    "outcome-report_1948",
+    "scope_419",
+    "scope_420",
+    "secondary-report_1021",
+    "secondary-report_1022"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4159,
+    "completion_tokens": 324,
+    "total_tokens": 4483,
+    "estimated_cost_usd": 0.000546,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_199",
+    "allocations": [
+      {
+        "allocation_usd": 125,
+        "scope": {
+          "scope_id": "scope_419"
+        },
+        "ad_variant_id": "ad_51"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_419"
+        },
+        "spend_usd": 909.5,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "value": 3250.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 786
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_419"
+        },
+        "spend_usd": 909.5,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "net_value",
+          "value": 4290.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 675
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1947",
+        "detail": "Qualifying outcome report for ad_51 in scope_419: count=200."
+      },
+      {
+        "source_id": "secondary-report_1022",
+        "detail": "late_gift_delivery_rate was 36 of 675 over 3 days (5.33%), meeting the <= 8% guardrail."
+      },
+      {
+        "source_id": "scope_419",
+        "detail": "Eligible placement in Northeast. Spend cap $125."
+      }
+    ],
+    "rationale": "Ad_51 is the top performer with 200 qualifying outcomes and a net value of $4290.5, outperforming ad_50. It maintains a late_gift_delivery_rate of 5.33%, well within the 8% guardrail. The $125 budget is allocated to this high-performing variant in scope_419 to maximize net value from fulfilled playset orders."
+  }
+}

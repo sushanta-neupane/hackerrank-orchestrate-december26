@@ -1,0 +1,150 @@
+{
+  "case_id": "case_109",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19706.19,
+  "opened_source_ids": [
+    "ad-limit_79",
+    "ad_58",
+    "ad_61",
+    "campaign_13",
+    "case_109",
+    "delivery_871",
+    "delivery_872",
+    "outcome-report_1760",
+    "outcome-report_1762",
+    "scope_366",
+    "scope_367",
+    "secondary-report_940",
+    "secondary-report_941"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4243,
+    "completion_tokens": 527,
+    "total_tokens": 4770,
+    "estimated_cost_usd": 0.000635,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_109",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "allocation_usd": 67
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 271.52,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 378
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 322.44,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 356
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The current cohort for ad_58 has a settled count of zero qualifying outcomes, satisfying the account note condition for recommending a follow-up creative test.",
+        "element": "ad_copy",
+        "ad_variant_id": "ad_58",
+        "source_id": "outcome-report_1762",
+        "reference": "ad_61 ad copy includes scheduled post preview and scheduling checklist.",
+        "proposed_change": "Revise ad_58 ad copy to include preview and scheduling checklist elements (matching ad_61) to address the settled outcome count of zero."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1762",
+        "detail": "Qualifying outcome report for ad_58 in scope_366: count=0."
+      },
+      {
+        "source_id": "outcome-report_1760",
+        "detail": "ad_61 has confirmed cost_per_outcome of $7.33 with 44 qualifying outcomes and failure rate 10.11% <= 12%."
+      },
+      {
+        "source_id": "ad-limit_79",
+        "detail": "Ad limit $67 for ad_61 in scope_366: Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "case_109",
+        "detail": "Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero."
+      }
+    ],
+    "rationale": "We commit $67 to ad_61 in scope_366, which is fully capped by its ad limit and meets our secondary failure rate guardrail and primary cost per outcome target. Ad_58 is excluded from funding due to unavailable qualifying outcomes (settled count of zero), and per account notes, we recommend a follow-up creative test for ad_58 incorporating the successful preview and checklist elements from ad_61. The remaining $68 of the $135 budget is left unallocated."
+  }
+}

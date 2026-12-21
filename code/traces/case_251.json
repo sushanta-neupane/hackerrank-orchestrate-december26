@@ -1,0 +1,176 @@
+{
+  "case_id": "case_251",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 13545.26,
+  "opened_source_ids": [
+    "ab-test_251",
+    "ad_127",
+    "ad_128",
+    "ad_183",
+    "arm_01",
+    "arm_02",
+    "campaign_27",
+    "case_251",
+    "delivery_687",
+    "delivery_688",
+    "outcome-report_1430",
+    "outcome-report_1432",
+    "scope_235",
+    "scope_236",
+    "secondary-report_784",
+    "secondary-report_785"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.05
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7499,
+    "completion_tokens": 709,
+    "total_tokens": 8208,
+    "estimated_cost_usd": 0.001034,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_251",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "spend_usd": 596.4,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 455
+        }
+      },
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "spend_usd": 596.4,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 399
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad_copy",
+        "reason": "Arm B delivered superior performance with a lower cost per qualifying retained order ($3.70 vs $6.09) and a safe secondary substitution rate (8.77%).",
+        "source_id": "ab-test_251",
+        "ad_variant_id": "ad_183",
+        "reference": "Look for the Affogato Creme Bar in your retailer’s current stock.",
+        "proposed_change": "Retain the added opening line ('Look for the Affogato Creme Bar in your retailer’s current stock.') as tested in Arm B."
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "Arm B (ad_183) successfully achieved a lower cost per outcome ($3.70 vs $6.09) while maintaining a compliant secondary guardrail substitution rate (8.77% <= 10%).",
+        "status": "analyzed",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "varied": [
+          "opening line in ad copy"
+        ],
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "comparison_id": "ab-test_251"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_251",
+        "detail": "Canonical allocation funds ad_183 in scope_235 with $160."
+      },
+      {
+        "detail": "ad_183 achieved cost_per_outcome of $3.70 with 161 qualifying outcomes and substitution rate of 8.77% in scope_235.",
+        "source_id": "outcome-report_1432"
+      },
+      {
+        "detail": "ad_127 (control) achieved cost_per_outcome of $6.09 with 98 qualifying outcomes and substitution rate of 8.79% in scope_235.",
+        "source_id": "outcome-report_1430"
+      },
+      {
+        "detail": "A/B test comparison confirms Arm B (ad_183) safely applied the proposed creative edit in Northeast.",
+        "source_id": "ab-test_251"
+      }
+    ],
+    "rationale": "The team can successfully apply the proposed creative edit in Northeast before the next flight, as demonstrated by the A/B test results where treatment ad_183 outperformed control ad_127 with a lower cost per retained order ($3.70 vs $6.09). Both variants fully satisfied the secondary guardrail requiring a featured bar substitution rate of 10% or lower (8.77% and 8.79%). Therefore, the full $160 budget is allocated to ad_183 in scope_235."
+  }
+}

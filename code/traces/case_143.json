@@ -1,0 +1,168 @@
+{
+  "case_id": "case_143",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20009.23,
+  "opened_source_ids": [
+    "ad-limit_498",
+    "ad-limit_499",
+    "ad_113",
+    "ad_114",
+    "campaign_24",
+    "case_143",
+    "delivery_2381",
+    "delivery_2382",
+    "outcome-report_4998",
+    "outcome-report_5000",
+    "scope_1385",
+    "scope_1386",
+    "secondary-report_2392",
+    "secondary-report_2393"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.1
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4729,
+    "completion_tokens": 518,
+    "total_tokens": 5247,
+    "estimated_cost_usd": 0.00068,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_143",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1385"
+        },
+        "allocation_usd": 82
+      },
+      {
+        "scope": {
+          "scope_id": "scope_1386"
+        },
+        "ad_variant_id": "ad_114",
+        "allocation_usd": 63
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1385"
+        },
+        "spend_usd": 516.95,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 34,
+          "denominator": 442
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1386"
+        },
+        "spend_usd": 516.95,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 470
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "Address the draft creative question regarding when the workflow check should appear in the ad.",
+        "proposed_change": "Adjust when the workflow check appears in the ad copy or video narrative based on the pending creative test question.",
+        "source_id": "case_143",
+        "element": "workflow_check_timing",
+        "ad_variant_id": "ad_114",
+        "reference": "Ad copy mentioning starter workflow check and pending creative test."
+      }
+    ],
+    "comparisons": [
+      {
+        "varied": [
+          "workflow_check_timing_in_ad"
+        ],
+        "held_fixed": [
+          "brand",
+          "starter_brief",
+          "channel"
+        ],
+        "status": "proposed",
+        "finding": "Test the timing of the workflow check within the video creative to evaluate its impact on verified first published working projects once approved.",
+        "comparison_id": null,
+        "arms": [
+          "ad_113",
+          "ad_114"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_498",
+        "detail": "Ad limit $82 for ad_113 in scope_1385: Current signed spend clearance for this placement."
+      },
+      {
+        "detail": "Ad limit $63 for ad_114 in scope_1386: Current signed spend clearance for this placement.",
+        "source_id": "ad-limit_499"
+      }
+    ],
+    "rationale": "The remaining $145 budget is fully allocated according to the active ad limits for ad_113 ($82 in scope_1385) and ad_114 ($63 in scope_1386), both of which meet the cost per outcome and secondary guardrail requirements. A proposed comparison is included to test the timing of the workflow check in the ad creative once approved. No unallocated budget remains."
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "case_id": "case_569",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19655.04,
+  "opened_source_ids": [
+    "ad_50",
+    "ad_51",
+    "campaign_11",
+    "case_569",
+    "delivery_2454",
+    "delivery_2455",
+    "outcome-report_5144",
+    "outcome-report_5146",
+    "scope_1444",
+    "secondary-report_2465",
+    "secondary-report_2466"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.19
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4795,
+    "completion_tokens": 1762,
+    "total_tokens": 6557,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_569",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1444"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1444"
+        },
+        "spend_usd": 921.05,
+        "qualifying_outcomes": 260,
+        "primary": {
+          "name": "net_value",
+          "value": 3758.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 840
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1444"
+        },
+        "spend_usd": 921.05,
+        "qualifying_outcomes": 208,
+        "primary": {
+          "name": "net_value",
+          "value": 4278.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 806
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_569",
+        "detail": "Objective net_value on retained_eligible_playset_order; budget $125, cutoff 2026-12-16, guardrail late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1444",
+        "detail": "Eligible placement in Northeast, instagram_feed, max spend $125."
+      },
+      {
+        "source_id": "outcome-report_5146",
+        "detail": "Qualifying outcome report for ad_51 in scope_1444: count=208."
+      },
+      {
+        "source_id": "secondary-report_2466",
+        "detail": "late_gift_delivery_rate for ad_51 was 39 of 806 (4.84%) over 3 days — meets <= 8% limit."
+      },
+      {
+        "source_id": "delivery_2455",
+        "detail": "ad_51 ran in scope_1444 on 2026-12-03 and spent $921.05."
+      },
+      {
+        "source_id": "outcome-report_5144",
+        "detail": "Qualifying outcome report for ad_50 in scope_1444: count=260."
+      },
+      {
+        "source_id": "secondary-report_2465",
+        "detail": "late_gift_delivery_rate for ad_50 was 36 of 840 (4.29%) over 3 days — meets <= 8% limit."
+      },
+      {
+        "source_id": "delivery_2454",
+        "detail": "ad_50 ran in scope_1444 on 2026-12-03 and spent $921.05."
+      }
+    ],
+    "rationale": "ad_51 (Country Home) leads with a signed contribution of $25 per qualifying unit versus $18 for ad_50 (Cozy Cottage), and a higher net-value ROI of 4.65× vs 4.08× per dollar spent. Both ads meet the late_gift_delivery_rate guardrail (4.84% and 4.29% respectively, both ≤ 8%), so no disqualification applies. The full $125 is allocated to ad_51 in scope_1444, the sole eligible scope with a $125 cap, leaving $0 unallocated. No A/B tests or video segment data exist to drive creative recommendations."
+  }
+}

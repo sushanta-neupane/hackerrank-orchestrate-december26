@@ -1,0 +1,136 @@
+{
+  "case_id": "case_231",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19076.66,
+  "opened_source_ids": [
+    "ad_24",
+    "ad_25",
+    "campaign_05",
+    "case_231",
+    "delivery_980",
+    "delivery_981",
+    "outcome-report_2010",
+    "outcome-report_2012",
+    "scope_438",
+    "scope_439",
+    "secondary-report_1049",
+    "secondary-report_1050"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "campaign_id": "campaign_05"
+      },
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_05"
+      },
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4192,
+    "completion_tokens": 285,
+    "total_tokens": 4477,
+    "estimated_cost_usd": 0.000533,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_231",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_25",
+        "allocation_usd": 140,
+        "scope": {
+          "scope_id": "scope_438"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "spend_usd": 251.19,
+        "qualifying_outcomes": 63,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false,
+          "numerator": 18,
+          "denominator": 200
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "spend_usd": 251.19,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 200
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_24 failed the secondary guardrail (9% > 8% limit).",
+        "source_id": "outcome-report_2010"
+      },
+      {
+        "source_id": "outcome-report_2012",
+        "detail": "ad_25 met the secondary guardrail (6% <= 8% limit)."
+      }
+    ],
+    "rationale": "Ad_25 is the only eligible creative because it satisfies the secondary guardrail (failed_guide_delivery_rate of 6% <= 8%). Ad_24 is disqualified due to its 9% failure rate, which exceeds the client's 8% limit. Therefore, the entire $140 budget is allocated to ad_25 in scope_438."
+  }
+}

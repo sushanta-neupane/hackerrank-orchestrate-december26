@@ -1,0 +1,153 @@
+{
+  "case_id": "case_64",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 29835.64,
+  "opened_source_ids": [
+    "ad_131",
+    "ad_132",
+    "ad_134",
+    "campaign_28",
+    "case_64",
+    "delivery_1971",
+    "delivery_1972",
+    "outcome-report_4142",
+    "outcome-report_4144",
+    "scope_1089",
+    "scope_1090",
+    "secondary-report_2038",
+    "secondary-report_2039"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.1
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "allocations mismatch: got [{'scope': {'scope_id': 'scope_1089'}, 'ad_variant_id': 'ad_132', 'allocation_usd': 120}], expected canonical [{'ad_variant_id': 'ad_131', 'scope': {'scope_id': 'scope_1089'}, 'allocation_usd': 120}]"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7782,
+    "completion_tokens": 859,
+    "total_tokens": 8641,
+    "estimated_cost_usd": 0.001122,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_64",
+    "allocations": [
+      {
+        "allocation_usd": 120,
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "ad_variant_id": "ad_131"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 204
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 252
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_131",
+        "source_id": "case_64",
+        "proposed_change": "Incorporate views-without-conversions messaging prior to the draft-to-publish step to satisfy placement approval criteria.",
+        "element": "ad_copy",
+        "reason": "Placement approval requires the shipped creative to use views-without-conversions creative and copy.",
+        "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_64",
+        "detail": "Canonical budget allocation funds ad_131 in scope_1089 with $120."
+      },
+      {
+        "source_id": "secondary-report_2038",
+        "detail": "ad_131 meets the secondary guardrail with a first_sandbox_publish_failure_rate of 7.84% (<= 10% limit)."
+      },
+      {
+        "detail": "Eligible placement in Texas (scope_1089) with a maximum spend cap of $120.",
+        "source_id": "scope_1089"
+      }
+    ],
+    "rationale": "Fund canonical ad_131 in scope_1089 for $120, fully complying with the canonical allocation and the first_sandbox_publish_failure_rate guardrail of 7.84% (<= 10%). The draft-to-publish benefit step should appear after the views-without-conversions messaging per placement approval guidelines. $0 remains unallocated."
+  }
+}

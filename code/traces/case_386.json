@@ -1,0 +1,167 @@
+{
+  "case_id": "case_386",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-21",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19963.47,
+  "opened_source_ids": [
+    "ad-limit_562",
+    "ad-limit_563",
+    "ad_107",
+    "ad_108",
+    "campaign_23",
+    "case_386",
+    "delivery_2424",
+    "delivery_2425",
+    "outcome-report_5084",
+    "outcome-report_5086",
+    "scope_1419",
+    "scope_1420",
+    "secondary-report_2435",
+    "secondary-report_2436"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4705,
+    "completion_tokens": 555,
+    "total_tokens": 5260,
+    "estimated_cost_usd": 0.000692,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_386",
+    "allocations": [
+      {
+        "allocation_usd": 80,
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1419"
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "allocation_usd": 60,
+        "scope": {
+          "scope_id": "scope_1420"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1419"
+        },
+        "spend_usd": 434.05,
+        "qualifying_outcomes": 125,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 655
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_1420"
+        },
+        "spend_usd": 434.05,
+        "qualifying_outcomes": 95,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 545
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "To determine if showing test mode earlier improves conversion rates for the first completed checkout.",
+        "element": "ad_copy",
+        "ad_variant_id": "ad_107",
+        "source_id": "case_386",
+        "reference": "Draft creative question: 'should test mode be shown before the first payment interaction?'",
+        "proposed_change": "Introduce a variant that explicitly prompts test mode before the payment interaction to address the draft creative question."
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "ad_107",
+          "ad_108"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "region"
+        ],
+        "comparison_id": null,
+        "status": "proposed",
+        "finding": "The current ads test different messaging approaches for Payment Link test mode. A future test should isolate the timing of the test mode prompt relative to the payment interaction."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "The shared budget cap for ad_107 and ad_108 is $140, effective 2026-10-20. Ad limits are $80 for ad_107 and $60 for ad_108.",
+        "source_id": "case_386"
+      },
+      {
+        "source_id": "case_386",
+        "detail": "ad_107 has a lower cost_per_outcome ($3.47) compared to ad_108 ($4.57). Both meet the live_mode_misrouting_rate guardrail."
+      }
+    ],
+    "rationale": "The $140 budget is fully allocated to ad_107 ($80) and ad_108 ($60) based on their respective ad limits and performance. Ad_107 is prioritized due to its lower cost_per_outcome. A proposed comparison is included to address the draft creative question regarding the timing of the test mode prompt, which will help optimize future creative iterations."
+  }
+}

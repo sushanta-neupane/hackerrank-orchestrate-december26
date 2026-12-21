@@ -1,0 +1,201 @@
+{
+  "case_id": "case_584",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20019.69,
+  "opened_source_ids": [
+    "ad-limit_456",
+    "ad-limit_457",
+    "ad_41",
+    "ad_42",
+    "campaign_09",
+    "case_584",
+    "delivery_1882",
+    "delivery_1883",
+    "delivery_1884",
+    "outcome-report_3957",
+    "outcome-report_3959",
+    "outcome-report_3961",
+    "scope_1033",
+    "scope_1034",
+    "secondary-report_1951",
+    "secondary-report_1952",
+    "secondary-report_1953"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5340,
+    "completion_tokens": 1841,
+    "total_tokens": 7181,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_584",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "allocation_usd": 80
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1034"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 45.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "spend_usd": 948.09,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 595
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "spend_usd": 948.09,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 43,
+          "denominator": 688
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1034"
+        },
+        "spend_usd": 1007.38,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 18.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 483
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_584",
+        "detail": "Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, guardrail eligible_fold8_return_rate <= 10%, cutoff 2026-03-25."
+      },
+      {
+        "source_id": "scope_1033",
+        "detail": "Eligible California placement, max spend $80."
+      },
+      {
+        "source_id": "scope_1034",
+        "detail": "Eligible Texas placement, max spend $35."
+      },
+      {
+        "source_id": "outcome-report_3959",
+        "detail": "ad_42 in scope_1033: 154 qualifying outcomes, CPO $6.16 (best in case)."
+      },
+      {
+        "source_id": "secondary-report_1952",
+        "detail": "ad_42 in scope_1033: eligible_fold8_return_rate 43/688 = 6.25%, meets <=10% guardrail."
+      },
+      {
+        "source_id": "outcome-report_3961",
+        "detail": "ad_42 in scope_1034: 55 qualifying outcomes, CPO $18.32."
+      },
+      {
+        "source_id": "secondary-report_1953",
+        "detail": "ad_42 in scope_1034: eligible_fold8_return_rate 35/483 = 7.25%, meets <=10% guardrail."
+      },
+      {
+        "source_id": "ad-limit_457",
+        "detail": "Ad limit $80 for ad_42 in scope_1033 (placement approval)."
+      },
+      {
+        "source_id": "delivery_1883",
+        "detail": "ad_42 ran in scope_1033 on 2026-03-08, spent $948.09."
+      },
+      {
+        "source_id": "delivery_1884",
+        "detail": "ad_42 ran in scope_1034 on 2026-03-08, spent $1007.38."
+      }
+    ],
+    "rationale": "ad_42 (Quick Share creative) is the single credited performer: it delivers the lowest cost-per-outcome ($6.16) in California (scope_1033) with 154 retained orders and a 6.25% return rate well under the 10% guardrail, and it also has confirmed delivery results in Texas (scope_1034) at $18.32 CPO with 7.25% return rate, both meeting the guardrail. We fund ad_42 to the full $80 cap in scope_1033 and the full $35 cap in scope_1034, using all available room in each approved market where delivery-level results support it. ad_41 (Group Chats) is excluded because its CPO of $10.77 is nearly double ad_42's in the same scope, offering no efficiency advantage. The remaining $45 is unallocated as no additional eligible scope or ad-limit room exists."
+  }
+}

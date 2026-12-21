@@ -1,0 +1,136 @@
+{
+  "case_id": "case_635",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 3374.49,
+  "opened_source_ids": [
+    "ad-limit_130",
+    "ad_139",
+    "ad_140",
+    "campaign_30",
+    "case_635",
+    "delivery_1312",
+    "delivery_1313",
+    "outcome-report_2764",
+    "outcome-report_2766",
+    "scope_654",
+    "secondary-report_1381",
+    "secondary-report_1382"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.11
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6721,
+    "completion_tokens": 386,
+    "total_tokens": 7107,
+    "estimated_cost_usd": 0.000827,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_635",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_654"
+        },
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_139"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_654"
+        },
+        "spend_usd": 106.94,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 95
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_654"
+        },
+        "spend_usd": 106.94,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 112
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2766",
+        "detail": "ad_139 achieved 21 confirmed qualifying outcomes with cost_per_outcome of $5.09 and workflow_verification_failure_rate of 10.53% (<= 12% guardrail) in scope_654."
+      },
+      {
+        "detail": "ad_140 is subject to an active ad limit of $65 max spend in scope_654.",
+        "source_id": "ad-limit_130"
+      },
+      {
+        "detail": "Eligible placement in Northeast (scope_654) with a total case budget of $130.",
+        "source_id": "case_635"
+      }
+    ],
+    "rationale": "Ad ad_139 is fully funded with $130 in scope_654 because it comfortably meets the required 10+ confirmed outcomes (21 outcomes) with a superior cost per outcome ($5.09) and satisfies the secondary guardrail (10.53% workflow verification failure rate vs 12% limit). Ad ad_140 is excluded from receiving additional budget due to its active $65 spend limit (`ad-limit_130`) and higher cost per outcome ($8.91). No unallocated budget remains."
+  }
+}

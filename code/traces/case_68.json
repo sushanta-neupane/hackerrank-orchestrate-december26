@@ -1,0 +1,152 @@
+{
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 29481.31,
+  "opened_source_ids": [
+    "ad_92",
+    "ad_93",
+    "campaign_20",
+    "case_68",
+    "delivery_1974",
+    "delivery_1975",
+    "outcome-report_4148",
+    "outcome-report_4150",
+    "scope_1092",
+    "scope_1093",
+    "secondary-report_2041",
+    "secondary-report_2042"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "evidence_refs[0] cites unopened/unknown source_id 'decision_metrics'"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7627,
+    "completion_tokens": 962,
+    "total_tokens": 8589,
+    "estimated_cost_usd": 0.001148,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_68",
+    "allocations": [
+      {
+        "allocation_usd": 125,
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "ad_variant_id": "ad_92"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 416
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 816
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_92",
+        "proposed_change": "Set an engagement target focusing on size availability and everyday utility, drawing inspiration from New Balance's specific sizing/availability cues.",
+        "reason": "ad_92 successfully meets the return rate guardrail (6.25% <= 10%) and achieves a superior cost_per_outcome ($4.54) compared to ad_93 ($6.19). Sizing/availability callouts in the copy engage shoppers effectively.",
+        "element": "ad_copy",
+        "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+        "source_id": "case_68"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_68",
+        "detail": "ad_92 achieved cost_per_outcome of $4.54 with 195 qualifying outcomes in scope_1092 and met return rate guardrail at 6.25% (<= 10%)."
+      },
+      {
+        "source_id": "scope_1092",
+        "detail": "Eligible placement in California. Spend cap $125."
+      },
+      {
+        "source_id": "campaign_20",
+        "detail": "Campaign brief excerpt for campaign_20 specifying Air Monarch IV everyday trainer positioning."
+      }
+    ],
+    "rationale": "Fund ad_92 in scope_1092 with the full $125 budget because it achieves a strong cost per outcome of $4.54 and safely satisfies the return rate guardrail at 6.25% (<= 10%). Ad_93 is excluded from funding due to a higher cost per outcome ($6.19) and higher return rate (7.35%). New Balance benchmarks can inform engagement targets around size availability, and $0 remains unallocated."
+  }
+}

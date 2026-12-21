@@ -1,0 +1,137 @@
+{
+  "case_id": "case_213",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 12091.51,
+  "opened_source_ids": [
+    "ad_58",
+    "ad_61",
+    "campaign_13",
+    "case_213",
+    "delivery_1499",
+    "delivery_1500",
+    "outcome-report_3154",
+    "outcome-report_3156",
+    "scope_774",
+    "scope_775",
+    "scope_776",
+    "secondary-report_1568",
+    "secondary-report_1569"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.1
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6563,
+    "completion_tokens": 360,
+    "total_tokens": 6923,
+    "estimated_cost_usd": 0.0008,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_213",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "allocation_usd": 135,
+        "scope": {
+          "scope_id": "scope_774"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_774"
+        },
+        "spend_usd": 209.01,
+        "qualifying_outcomes": 57,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 309
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_774"
+        },
+        "spend_usd": 209.01,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 171
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_774",
+        "detail": "Eligible placement in US Eastern (scope_774) with maximum spend cap $135."
+      },
+      {
+        "source_id": "case_213",
+        "detail": "ad_58 achieved lower cost_per_outcome ($3.67 vs $6.33 for ad_61) in scope_774."
+      },
+      {
+        "detail": "ad_58 met the secondary guardrail with a two_channel_publication_failure_rate of 9.71% (limit <= 12%).",
+        "source_id": "case_213"
+      }
+    ],
+    "rationale": "Spend is allocated to ad_58 in scope_774 because it delivers the lowest cost per outcome ($3.67) while successfully meeting the secondary guardrail of a 9.71% two_channel_publication_failure_rate (well below the 12% limit). Ad_61 is excluded due to its higher cost per outcome ($6.33). The breakdown by ad variant in US Eastern scope_774 matters most for identifying the most efficient qualified delivery for first verified two-channel cross-posts."
+  }
+}

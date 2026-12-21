@@ -1,0 +1,209 @@
+{
+  "case_id": "case_490",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "elapsed_ms": 40600.38,
+  "opened_source_ids": [
+    "ad-limit_55",
+    "ad_75",
+    "ad_76",
+    "campaign_17",
+    "case_490",
+    "delivery_795",
+    "delivery_796",
+    "delivery_797",
+    "outcome-report_1589",
+    "outcome-report_1591",
+    "outcome-report_1593",
+    "scope_317",
+    "scope_318",
+    "secondary-report_864",
+    "secondary-report_865",
+    "secondary-report_866"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.29
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_75"
+      },
+      "latency_ms": 1.79
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 8165,
+    "completion_tokens": 818,
+    "total_tokens": 8983,
+    "estimated_cost_usd": 0.001716,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_490",
+    "allocations": [
+      {
+        "allocation_usd": 85,
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_317"
+        }
+      },
+      {
+        "scope": {
+          "scope_id": "scope_318"
+        },
+        "ad_variant_id": "ad_76",
+        "allocation_usd": 78
+      }
+    ],
+    "unallocated_budget_usd": 41.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_317"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 50
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_318"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 7,
+          "denominator": 46
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_317"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 20.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": false,
+          "numerator": 12,
+          "denominator": 58
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "Learn More vs Book Now CTA",
+        "source_id": "ad_75",
+        "proposed_change": "Change call-to-action from 'Learn More' to 'Book Now' and add direct booking copy for small fleets.",
+        "ad_variant_id": "ad_75",
+        "reason": "ad_75 currently uses 'Learn More' while ad_76 uses 'Book Now'. Direct booking language clarifies the next action to lower dealer no-show rates.",
+        "element": "cta"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive; budget $204, cutoff 2026-04-22, guardrail dealer_no_show_rate <= 18%.",
+        "source_id": "case_490"
+      },
+      {
+        "source_id": "scope_317",
+        "detail": "Scope 317 in Greater London has max spend $103."
+      },
+      {
+        "source_id": "scope_318",
+        "detail": "Scope 318 in West Midlands has max spend $78."
+      },
+      {
+        "detail": "Ad limit ad-limit_55 caps ad_75 spend in scope_317 to $85.",
+        "source_id": "ad-limit_55"
+      },
+      {
+        "source_id": "outcome-report_1589",
+        "detail": "ad_75 in scope_317 achieved cost_per_outcome of $4.52 with dealer_no_show_rate of 16% (<= 18%)."
+      },
+      {
+        "detail": "ad_76 in scope_318 achieved cost_per_outcome of $6.50 with dealer_no_show_rate of 15.22% (<= 18%).",
+        "source_id": "outcome-report_1591"
+      },
+      {
+        "source_id": "secondary-report_866",
+        "detail": "ad_76 in scope_317 failed secondary guardrail with dealer_no_show_rate of 20.69% (> 18%)."
+      },
+      {
+        "detail": "ad_75 creative metadata: CTA 'Learn More'.",
+        "source_id": "ad_75"
+      }
+    ],
+    "rationale": "Allocations fund ad_75 in Greater London (scope_317) at its $85 limit (ad-limit_55) and ad_76 in West Midlands (scope_318) at its full $78 scope cap, as both meet the <= 18% dealer no-show rate guardrail with strong cost per outcome ($4.52 and $6.50). ad_76 is excluded from Greater London because its 20.69% no-show rate breaches the guardrail. The remaining $41 unallocated budget is insufficient to run a valid A/B test slot in Greater London (which requires at least $28 per arm, or $56 total)."
+  }
+}

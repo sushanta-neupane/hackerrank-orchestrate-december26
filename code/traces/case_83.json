@@ -1,0 +1,164 @@
+{
+  "case_id": "case_83",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 39659.59,
+  "opened_source_ids": [
+    "ad-limit_76",
+    "ad_75",
+    "ad_76",
+    "campaign_17",
+    "case_83",
+    "delivery_855",
+    "delivery_856",
+    "outcome-report_1723",
+    "outcome-report_1724",
+    "scope_356",
+    "scope_357",
+    "secondary-report_924",
+    "secondary-report_925"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.08
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "evidence_refs[0] cites unopened/unknown source_id 'decision_metrics'"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "evidence_refs[0] cites unopened/unknown source_id 'decision_metrics'"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 12097,
+    "completion_tokens": 1771,
+    "total_tokens": 13868,
+    "estimated_cost_usd": 0.001917,
+    "calls": 4,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_83",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "spend_usd": 643.86,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 19,
+          "denominator": 122
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "spend_usd": 764.64,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.93,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 452
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_75",
+        "reference": "Outcome report for ad_75 shows settled count of zero / pending primary outcome.",
+        "source_id": "outcome-report_1724",
+        "proposed_change": "Revise ad copy and CTA to focus on booking directly rather than exploring features, aligning with the successful conversion pattern of ad_76.",
+        "reason": "The current cohort for ad_75 has a settled primary outcome count of zero (pending status), whereas ad_76 successfully delivered 66 qualifying outcomes at a confirmed cost per outcome of $11.59 while satisfying the guardrail.",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_76 has a confirmed cost per outcome of $11.59 with 66 qualifying outcomes and a dealer_no_show_rate of 15.93% (passing the <= 18% guardrail).",
+        "source_id": "secondary-report_925"
+      },
+      {
+        "source_id": "ad-limit_76",
+        "detail": "ad_76 is subject to ad limit ad-limit_76 with a maximum spend of $77 in scope_356."
+      },
+      {
+        "source_id": "outcome-report_1724",
+        "detail": "Qualifying outcome report for ad_75 in scope_356 shows count=None (settled count of zero / pending primary outcome)."
+      },
+      {
+        "source_id": "case_83",
+        "detail": "Total campaign budget is $155 for case_83, with $77 allocated to ad_76 and $78 remaining unallocated."
+      }
+    ],
+    "rationale": "We fund ad_76 at its maximum approved cap of $77 in scope_356 because it delivers confirmed qualifying outcomes ($11.59 cost per outcome) while meeting the secondary guardrail (dealer_no_show_rate of 15.93% <= 18%). Ad_75 is excluded from funding and its current cohort has a settled count of zero, making a creative revision and follow-up test appropriate as per the account note. The remaining $78 of the $155 budget is left unallocated."
+  }
+}

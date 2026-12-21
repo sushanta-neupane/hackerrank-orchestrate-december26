@@ -1,0 +1,232 @@
+{
+  "case_id": "case_579",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 50229.06,
+  "opened_source_ids": [
+    "ab-test_579",
+    "ad-limit_885",
+    "ad-limit_886",
+    "ad_210",
+    "ad_211",
+    "ad_26",
+    "arm_01",
+    "arm_02",
+    "campaign_05",
+    "case_579",
+    "delivery_2322",
+    "delivery_2323",
+    "outcome-report_5256",
+    "outcome-report_5257",
+    "scope_1342",
+    "scope_1343",
+    "secondary-report_2338",
+    "secondary-report_2339"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.27
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_210"
+      },
+      "latency_ms": 2.07
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_211"
+      },
+      "latency_ms": 0.64
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 5,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 24290,
+    "completion_tokens": 5912,
+    "total_tokens": 30202,
+    "estimated_cost_usd": 0.0,
+    "calls": 5,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_579",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_210",
+        "scope": {
+          "scope_id": "scope_1342"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_211",
+        "scope": {
+          "scope_id": "scope_1342"
+        },
+        "spend_usd": 558.46,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_210",
+        "scope": {
+          "scope_id": "scope_1342"
+        },
+        "spend_usd": 558.46,
+        "qualifying_outcomes": 92,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 17,
+          "denominator": 289
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_210",
+        "element": "ad_copy",
+        "reference": "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+        "proposed_change": "Test a single-variable headline that names the financial-services edition explicitly (e.g., 'Download the Postman financial-services guide to managing API sprawl.') while keeping the finserv cover, audience, placement, offer, destination, and Download CTA fixed.",
+        "reason": "The sponsor cleared only the financial-services PDF and its matching cover (ad-limit_886), and the completed ab-test_579 shows the finserv edition (ad_210) beat the standard edition (ad_211) on cost_per_outcome ($6.07 vs $8.21). A message test that names the edition isolates the single variable (copy) on the rollout-ready creative.",
+        "source_id": "ad-limit_886"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_579",
+        "arms": [
+          "ad_210",
+          "ad_211"
+        ],
+        "varied": [
+          "Advertised PDF edition and destination (finserv cover vs standard cover)"
+        ],
+        "held_fixed": [
+          "Eligible randomized audience (US engineering managers, scope_1342)",
+          "Placement (linkedin_feed)",
+          "Delivery dates (2025-11-21)",
+          "Qualifying cohort and first-download-per-person settlement"
+        ],
+        "finding": "ad_210 (finserv edition) delivered 92 qualifying outcomes at $6.07 cost_per_outcome vs ad_211 (standard edition) at 68 outcomes and $8.21; both met the failed_guide_delivery_rate <= 8% guardrail (5.88% vs 5.56%). The finserv edition is the clear winner and the only edition cleared by the sponsor."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_579",
+        "detail": "Budget $140, cutoff 2026-02-20, objective cost_per_outcome on unique_confirmed_intended_guide_download, guardrail failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1342",
+        "detail": "Eligible US linkedin_feed placement for engineering managers; max spend $140. scope_1343 (Canada) is not eligible."
+      },
+      {
+        "source_id": "outcome-report_5257",
+        "detail": "ad_210 qualifying outcomes = 92 in scope_1342."
+      },
+      {
+        "source_id": "outcome-report_5256",
+        "detail": "ad_211 qualifying outcomes = 68 in scope_1342."
+      },
+      {
+        "source_id": "secondary-report_2339",
+        "detail": "ad_210 failed_guide_delivery_rate = 17/289 = 5.88% (meets <= 8%)."
+      },
+      {
+        "source_id": "secondary-report_2338",
+        "detail": "ad_211 failed_guide_delivery_rate = 20/360 = 5.56% (meets <= 8%)."
+      },
+      {
+        "source_id": "delivery_2323",
+        "detail": "ad_210 ran in scope_1342 on 2025-11-21, spent $558.46."
+      },
+      {
+        "source_id": "delivery_2322",
+        "detail": "ad_211 ran in scope_1342 on 2025-11-21, spent $558.46."
+      },
+      {
+        "source_id": "ad-limit_886",
+        "detail": "Sponsor cleared only the financial-services PDF and its matching cover; edition name must stay visible; approved package uses delivered ad, asset, caption, CTA."
+      },
+      {
+        "source_id": "ad-limit_885",
+        "detail": "Same sponsor clearance note for ad_211; only the finserv PDF/cover is cleared, so ad_211 standard cover is not cleared for live spend."
+      },
+      {
+        "source_id": "ab-test_579",
+        "detail": "Completed A/B: varied = advertised PDF edition and destination; held fixed = audience, placement, delivery dates, qualifying cohort. Reported 2026-02-19."
+      }
+    ],
+    "rationale": "Fund ad_210 (financial-services edition, cover api-platform-finserv-guide-4126846444292440.jpg) with the full $140 in scope_1342: it won the completed ab-test_579 at $6.07 cost_per_outcome (92 outcomes) vs ad_211's $8.21 (68 outcomes), both within the 8% failed-delivery guardrail (5.88% vs 5.56%), and it is the only edition the sponsor cleared per ad-limit_886. ad_211 is excluded from live spend because its standard cover (api-platform-guide-908447204974668.jpg) was not cleared, and scope_1343 (Canada) is ineligible, leaving $0 unallocated. The completed comparison varied only the advertised PDF edition/destination while holding audience, placement, dates, and cohort fixed; the proposed follow-up is a single-variable copy test on the rollout-ready finserv creative that names the edition in the headline, keeping cover, audience, placement, offer, destination, and CTA fixed."
+  }
+}

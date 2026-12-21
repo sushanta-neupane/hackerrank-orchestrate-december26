@@ -1,0 +1,130 @@
+{
+  "case_id": "case_470",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20237.7,
+  "opened_source_ids": [
+    "ad-limit_740",
+    "ad-limit_742",
+    "ad_101",
+    "ad_102",
+    "campaign_22",
+    "case_470",
+    "delivery_1172",
+    "delivery_1173",
+    "outcome-report_2451",
+    "outcome-report_2452",
+    "scope_564",
+    "scope_565",
+    "secondary-report_1241",
+    "secondary-report_1242"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.12
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4705,
+    "completion_tokens": 455,
+    "total_tokens": 5160,
+    "estimated_cost_usd": 0.000653,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_470",
+    "allocations": [],
+    "unallocated_budget_usd": 135.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_564"
+        },
+        "spend_usd": 988.47,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "net_value",
+          "value": -44.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 595
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_564"
+        },
+        "spend_usd": 988.47,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "net_value",
+          "value": -35.25,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 873
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_101: 144 outcomes / $988.47 spend = 0.14567 outcomes/USD. Projected outcomes = floor(0.14567 * $135) = 19. Total contribution = 19 * $5.85 = $111.15. Net = $111.15 - $135 = -$23.85.",
+        "source_id": "outcome-report_2451"
+      },
+      {
+        "detail": "ad_102: 108 outcomes / $988.47 spend = 0.10926 outcomes/USD. Projected outcomes = floor(0.10926 * $135) = 14. Total contribution = 14 * $7.10 = $99.40. Net = $99.40 - $135 = -$35.60.",
+        "source_id": "outcome-report_2452"
+      },
+      {
+        "source_id": "secondary-report_1241",
+        "detail": "Both ad_101 and ad_102 meet the secondary guardrail (paid_pickup_cancellation_rate <= 8%)."
+      }
+    ],
+    "rationale": "Both ad_101 and ad_102 were evaluated for the $135 reservation. Based on historical performance, ad_101 projects 19 qualifying outcomes ($111.15 contribution) and ad_102 projects 14 qualifying outcomes ($99.40 contribution). Since both result in negative net value after subtracting the $135 reservation cost, neither is worth reserving. Therefore, the budget remains unallocated."
+  }
+}

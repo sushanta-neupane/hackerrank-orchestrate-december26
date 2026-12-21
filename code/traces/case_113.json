@@ -1,0 +1,211 @@
+{
+  "case_id": "case_113",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20205.92,
+  "opened_source_ids": [
+    "ad-limit_46",
+    "ad_58",
+    "ad_61",
+    "campaign_13",
+    "case_113",
+    "delivery_786",
+    "delivery_787",
+    "delivery_788",
+    "outcome-report_1571",
+    "outcome-report_1573",
+    "outcome-report_1575",
+    "scope_311",
+    "scope_312",
+    "secondary-report_855",
+    "secondary-report_856",
+    "secondary-report_857"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4652,
+    "completion_tokens": 807,
+    "total_tokens": 5459,
+    "estimated_cost_usd": 0.000788,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_113",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_311"
+        },
+        "ad_variant_id": "ad_58",
+        "allocation_usd": 45
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_312"
+        },
+        "allocation_usd": 64
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_311"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.43,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 53
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_312"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 50
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_311"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 14.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false,
+          "numerator": 9,
+          "denominator": 61
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "secondary-report_857",
+        "reason": "ad_61 exceeded the failure rate limit (14.75%) in US Eastern, whereas ad_58 met the guardrail (9.43%).",
+        "reference": "secondary-report_857",
+        "ad_variant_id": "ad_61",
+        "element": "ad_copy",
+        "proposed_change": "Refine checklist phrasing to reduce two-channel publication failure rate below 12% in US Eastern."
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "comp_us_eastern_test",
+        "finding": "Proposed text-only A/B test in US Eastern comparing ad_58 and ad_61 with $32.50 per arm ($65 total balance) to test prompt variations under the secondary guardrail.",
+        "status": "proposed",
+        "held_fixed": [
+          "region",
+          "channel",
+          "budget_per_arm"
+        ],
+        "arms": [
+          "ad_58",
+          "ad_61"
+        ],
+        "varied": [
+          "ad_copy"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_311",
+        "detail": "Eligible placement in US Eastern. Spend cap $101."
+      },
+      {
+        "source_id": "scope_312",
+        "detail": "Eligible placement in US Pacific. Spend cap $64."
+      },
+      {
+        "source_id": "ad-limit_46",
+        "detail": "Ad limit $45 for ad_58 in scope_311: Signed placement clearance for the current rollout."
+      },
+      {
+        "detail": "two_channel_publication_failure_rate was 5 of 53 over 3 days (ad_58 in scope_311 = 9.43% <= 12%).",
+        "source_id": "secondary-report_855"
+      },
+      {
+        "source_id": "secondary-report_856",
+        "detail": "two_channel_publication_failure_rate was 5 of 50 over 3 days (ad_61 in scope_312 = 10% <= 12%)."
+      },
+      {
+        "detail": "two_channel_publication_failure_rate was 9 of 61 over 3 days (ad_61 in scope_311 = 14.75% > 12%).",
+        "source_id": "secondary-report_857"
+      }
+    ],
+    "rationale": "Fund approved rollout placements ad_58 in US Eastern ($45 capped by ad-limit_46) and ad_61 in US Pacific ($64 capped by scope_312), both meeting the two_channel_publication_failure_rate guardrail <= 12%. Allocate the remaining $65 balance to a proposed text-only A/B test slot in US Eastern between ad_58 and ad_61 ($32.50 per arm, exceeding the $24 minimum per arm requirement) to evaluate prompt variations. ad_61 is excluded from the primary US Eastern rollout due to failing the guardrail (14.75%), supporting a clean test comparison."
+  }
+}

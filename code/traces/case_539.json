@@ -1,0 +1,196 @@
+{
+  "case_id": "case_539",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20178.66,
+  "opened_source_ids": [
+    "ab-test_539",
+    "ad_01",
+    "ad_05",
+    "ad_143",
+    "arm_01",
+    "arm_02",
+    "campaign_01",
+    "case_539",
+    "delivery_523",
+    "delivery_524",
+    "outcome-report_1102",
+    "outcome-report_1104",
+    "scope_127",
+    "scope_128",
+    "secondary-report_612",
+    "secondary-report_613"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.19
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5414,
+    "completion_tokens": 2469,
+    "total_tokens": 7883,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_539",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_143",
+        "scope": {
+          "scope_id": "scope_127"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_127"
+        },
+        "spend_usd": 668.01,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 10.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 588
+        }
+      },
+      {
+        "ad_variant_id": "ad_143",
+        "scope": {
+          "scope_id": "scope_127"
+        },
+        "spend_usd": 668.01,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 11.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 78,
+          "denominator": 708
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_143",
+        "element": "ad_copy_opening_line",
+        "reference": "Check your dresser model before requesting the free anchoring kit.",
+        "proposed_change": "Adopt the opening line 'Check your dresser model before requesting the free anchoring kit.' as the standard opening for all wall-anchoring kit request ads in eligible placements.",
+        "reason": "Controlled A/B test (ab-test_539) isolated this single edit: treatment (ad_143) achieved 182 qualifying outcomes at $3.67 cost per outcome vs control (ad_01) at 84 outcomes and $7.95, a 54% cost reduction, while both arms met the kit_eligibility_rejection_rate <= 12% guardrail (11.02% vs 10.71%).",
+        "source_id": "ab-test_539"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_539",
+        "arms": [
+          "ad_01",
+          "ad_143"
+        ],
+        "varied": [
+          "opening line added to ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Treatment arm (ad_143) with the added opening line 'Check your dresser model before requesting the free anchoring kit.' produced 182 confirmed eligible kit requests at $3.67 cost per outcome, versus 84 requests at $7.95 for the control (ad_01) — a 54% cost reduction. Both arms satisfied the kit_eligibility_rejection_rate <= 12% guardrail (11.02% vs 10.71%)."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_539",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_kit_request; budget $120, cutoff 2026-01-30, guardrail kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "source_id": "scope_127",
+        "detail": "Eligible placement in New York City, instagram_feed, max spend $120."
+      },
+      {
+        "source_id": "outcome-report_1104",
+        "detail": "Qualifying outcome report for ad_143 in scope_127: count=182."
+      },
+      {
+        "source_id": "outcome-report_1102",
+        "detail": "Qualifying outcome report for ad_01 in scope_127: count=84."
+      },
+      {
+        "source_id": "secondary-report_613",
+        "detail": "kit_eligibility_rejection_rate for ad_143 was 78 of 708 (11.02%) over 3 days — meets <= 12% guardrail."
+      },
+      {
+        "source_id": "secondary-report_612",
+        "detail": "kit_eligibility_rejection_rate for ad_01 was 63 of 588 (10.71%) over 3 days — meets <= 12% guardrail."
+      },
+      {
+        "source_id": "delivery_524",
+        "detail": "ad_143 ran in scope_127 on 2025-12-06 and spent $668.01."
+      },
+      {
+        "source_id": "delivery_523",
+        "detail": "ad_01 ran in scope_127 on 2025-12-06 and spent $668.01."
+      },
+      {
+        "source_id": "ab-test_539",
+        "detail": "Controlled A/B: varied=added opening line to ad copy; fixed=audience, platform, placement, dates, media, offer, body copy, CTA, spend. Arm A (ad_01) control; Arm B (ad_143) treatment."
+      }
+    ],
+    "rationale": "The full $120 is allocated to ad_143 in scope_127 (NYC, Instagram feed) because it is the only eligible scope and ad_143 is the confirmed winner of the controlled A/B test (ab-test_539), delivering 182 confirmed eligible kit requests at $3.67 cost per outcome versus $7.95 for the control, while meeting the 12% rejection-rate guardrail at 11.02%. Scope_128 (Chicago) is ineligible and receives no spend. The single creative edit — adding the opening line \"Check your dresser model before requesting the free anchoring kit.\" — is the only varied element in the test, so we can credibly attribute the 54% cost-per-outcome improvement to that edit and recommend repeating it in any future eligible placements for this campaign."
+  }
+}

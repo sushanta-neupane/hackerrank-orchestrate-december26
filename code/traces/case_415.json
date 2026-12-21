@@ -1,0 +1,168 @@
+{
+  "case_id": "case_415",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20704.88,
+  "opened_source_ids": [
+    "ab-test_415",
+    "ad_166",
+    "ad_67",
+    "ad_68",
+    "arm_01",
+    "arm_02",
+    "campaign_15",
+    "case_415",
+    "delivery_611",
+    "delivery_612",
+    "outcome-report_1278",
+    "outcome-report_1280",
+    "scope_185",
+    "scope_186",
+    "secondary-report_703",
+    "secondary-report_704"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4859,
+    "completion_tokens": 574,
+    "total_tokens": 5433,
+    "estimated_cost_usd": 0.000716,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_415",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_166",
+        "scope": {
+          "scope_id": "scope_185"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_185"
+        },
+        "spend_usd": 584.94,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 576
+        }
+      },
+      {
+        "ad_variant_id": "ad_166",
+        "scope": {
+          "scope_id": "scope_185"
+        },
+        "spend_usd": 584.94,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 636
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "ab-test_415",
+        "ad_variant_id": "ad_166",
+        "element": "ad copy",
+        "source_id": "ab-test_415",
+        "reason": "The treatment (ad_166) demonstrated superior performance compared to the control (ad_67) and meets all guardrails.",
+        "proposed_change": "The treatment copy is already implemented and performing well; no further changes are required at this time."
+      }
+    ],
+    "comparisons": [
+      {
+        "varied": [
+          "opening line of ad copy"
+        ],
+        "comparison_id": "ab-test_415",
+        "finding": "The treatment (ad_166) outperformed the control (ad_67) in cost_per_outcome (4.24 vs 6.96) while maintaining a stock_related_cancellation_rate of 6.6% (below the 8% limit).",
+        "status": "analyzed",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_415",
+        "detail": "The treatment (ad_166) achieved a lower cost_per_outcome (4.24) compared to the control (ad_67) (6.96) while staying within the 8% stock_related_cancellation_rate guardrail (6.6%)."
+      },
+      {
+        "source_id": "scope_185",
+        "detail": "Eligible scope for Greater London is scope_185."
+      }
+    ],
+    "rationale": "The A/B test results confirm that the creative edit in ad_166 is effective, yielding a lower cost_per_outcome than the control while remaining well within the 8% stock-related cancellation guardrail. Given this positive performance, the team should proceed with the current treatment (ad_166) for the Greater London flight. The full remaining budget of $145 is allocated to this high-performing variant."
+  }
+}

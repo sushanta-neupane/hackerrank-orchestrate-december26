@@ -1,0 +1,134 @@
+{
+  "case_id": "case_462",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20001.23,
+  "opened_source_ids": [
+    "ad-limit_355",
+    "ad-limit_357",
+    "ad_09",
+    "ad_11",
+    "campaign_02",
+    "case_462",
+    "delivery_1751",
+    "delivery_1752",
+    "outcome-report_3680",
+    "outcome-report_3682",
+    "scope_938",
+    "scope_939",
+    "secondary-report_1820",
+    "secondary-report_1821"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4465,
+    "completion_tokens": 292,
+    "total_tokens": 4757,
+    "estimated_cost_usd": 0.000564,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_462",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_11",
+        "allocation_usd": 62,
+        "scope": {
+          "scope_id": "scope_939"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_938"
+        },
+        "spend_usd": 994.18,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 176,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 1.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 561
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_939"
+        },
+        "spend_usd": 994.18,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 110,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 711
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_357",
+        "detail": "Ad limit $62 for ad_11 in scope_939: Approved local backup capacity."
+      },
+      {
+        "detail": "late_gift_fulfillment_rate was 18 of 711 over 3 days (2.53%), which is within the 6% limit.",
+        "source_id": "secondary-report_1821"
+      }
+    ],
+    "rationale": "Ad_11 in scope_939 is the only eligible placement with remaining capacity, as ad_09 in scope_938 has a $0 spend limit. The allocation of $62 for ad_11 is within the approved local backup capacity and meets the secondary guardrail for late gift fulfillment. The remaining $63 of the $125 budget is unallocated due to the lack of further eligible capacity."
+  }
+}

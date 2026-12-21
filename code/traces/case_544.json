@@ -1,0 +1,154 @@
+{
+  "case_id": "case_544",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20025.0,
+  "opened_source_ids": [
+    "ad-limit_419",
+    "ad-limit_421",
+    "ad_117",
+    "ad_118",
+    "campaign_25",
+    "case_544",
+    "delivery_1847",
+    "delivery_1848",
+    "outcome-report_3882",
+    "outcome-report_3884",
+    "scope_1006",
+    "scope_1007",
+    "secondary-report_1916",
+    "secondary-report_1917"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.2
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4978,
+    "completion_tokens": 1620,
+    "total_tokens": 6598,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_544",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1006"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1006"
+        },
+        "spend_usd": 689.5,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 486
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1007"
+        },
+        "spend_usd": 689.5,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 294
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_544",
+        "detail": "Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, guardrail eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-15."
+      },
+      {
+        "source_id": "ad-limit_419",
+        "detail": "ad_117 in scope_1006 capped at $150; local stock availability cannot be transferred."
+      },
+      {
+        "source_id": "ad-limit_421",
+        "detail": "ad_118 in scope_1007 capped at $75; approved local backup capacity."
+      },
+      {
+        "source_id": "outcome-report_3882",
+        "detail": "ad_117 qualifying outcomes = 147; CPO $4.69 confirmed."
+      },
+      {
+        "source_id": "outcome-report_3884",
+        "detail": "ad_118 qualifying outcomes = 105; CPO $6.57 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1916",
+        "detail": "ad_117 return rate 36/486 = 7.41% <= 10% (meets guardrail)."
+      },
+      {
+        "source_id": "secondary-report_1917",
+        "detail": "ad_118 return rate 14/294 = 4.76% <= 10% (meets guardrail)."
+      }
+    ],
+    "rationale": "All $150 is allocated to ad_117 in scope_1006 (California) because it delivers the lower confirmed CPO ($4.69 vs $6.57) and its ad-limit cap of $150 exactly matches the available budget, maximizing retained Soundgear Clips orders (~32 vs ~27 if split). ad_118 in scope_1007 is eligible and meets the return-rate guardrail but receives $0 because the budget is fully consumed by the higher-efficiency ad_117 placement. No creative changes or A/B comparisons are warranted as no controlled tests or video segment data exist in this case."
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "case_id": "case_135",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20365.17,
+  "opened_source_ids": [
+    "ad_58",
+    "ad_61",
+    "campaign_13",
+    "case_135",
+    "delivery_898",
+    "delivery_899",
+    "outcome-report_1825",
+    "outcome-report_1826",
+    "scope_384",
+    "scope_385",
+    "secondary-report_967",
+    "secondary-report_968"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4060,
+    "completion_tokens": 478,
+    "total_tokens": 4538,
+    "estimated_cost_usd": 0.000597,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_135",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_61",
+        "allocation_usd": 135,
+        "scope": {
+          "scope_id": "scope_384"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": 388.88,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 384
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": 388.88,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 344
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Retain the copy emphasizing the scheduled post preview and scheduling checklist.",
+        "element": "ad_copy",
+        "reference": "Schedule a test post Open on the scheduled post preview Scheduling checklist",
+        "source_id": "outcome-report_1825",
+        "reason": "ad_61 outperforms ad_58 in cost_per_outcome ($5.72 vs $7.48) and maintains a healthy failure rate (9.3% <= 12%).",
+        "ad_variant_id": "ad_61"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_61 achieved cost_per_outcome of $5.72 with 68 qualifying outcomes in scope_384.",
+        "source_id": "outcome-report_1825"
+      },
+      {
+        "source_id": "secondary-report_968",
+        "detail": "ad_61 two_channel_publication_failure_rate was 9.3% (32 of 344), meeting the <= 12% guardrail."
+      },
+      {
+        "source_id": "scope_384",
+        "detail": "Eligible scope_384 allows up to $135 spend in US Eastern."
+      }
+    ],
+    "rationale": "The client discrepancy between scheduled announcements and final results arises because a workspace counts only once its first announcement is confirmed live on both assigned channels, accounting for publication failures. Therefore, the next $135 should be allocated entirely to ad_61 in scope_384, which achieved a superior cost per outcome ($5.72) and met the two-channel publication failure rate guardrail (9.3% <= 12%). ad_58 is excluded due to its higher cost per outcome ($7.48)."
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "case_id": "case_287",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 15471.16,
+  "opened_source_ids": [
+    "ad_71",
+    "ad_72",
+    "campaign_16",
+    "case_287",
+    "delivery_2148",
+    "delivery_2149",
+    "outcome-report_4511",
+    "outcome-report_4513",
+    "scope_1215",
+    "scope_1216",
+    "scope_1217",
+    "scope_1218",
+    "secondary-report_2191",
+    "secondary-report_2192"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4318,
+    "completion_tokens": 325,
+    "total_tokens": 4643,
+    "estimated_cost_usd": 0.000562,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_287",
+    "allocations": [
+      {
+        "allocation_usd": 150,
+        "scope": {
+          "scope_id": "scope_1216"
+        },
+        "ad_variant_id": "ad_72"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1216"
+        },
+        "spend_usd": 331.12,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 160
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1217"
+        },
+        "spend_usd": 331.12,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 19,
+          "denominator": 247
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_287",
+        "detail": "ad_72 in scope_1216 (Parbhani) demonstrated a superior cost_per_outcome of $5.52 compared to ad_71 in scope_1217 (Nashik) at $7.53."
+      },
+      {
+        "detail": "Both ad_72 and ad_71 met the invalid_campaign_code_rate guardrail of <= 10%.",
+        "source_id": "secondary-report_2191"
+      }
+    ],
+    "rationale": "Ad_72 (Parbhani) is the clear performance leader with a cost_per_outcome of $5.52, significantly outperforming ad_71's $7.53. Both ads successfully maintained an invalid_campaign_code_rate below the 10% threshold. Given the $150 budget, allocating the full amount to the more efficient ad_72 in scope_1216 maximizes the number of verified in-store purchases."
+  }
+}

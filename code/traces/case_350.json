@@ -1,0 +1,133 @@
+{
+  "case_id": "case_350",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20656.92,
+  "opened_source_ids": [
+    "ad_81",
+    "ad_82",
+    "campaign_18",
+    "case_350",
+    "delivery_2192",
+    "delivery_2193",
+    "outcome-report_4606",
+    "outcome-report_4608",
+    "scope_1248",
+    "scope_1249",
+    "scope_1250",
+    "secondary-report_2227",
+    "secondary-report_2228"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4159,
+    "completion_tokens": 339,
+    "total_tokens": 4498,
+    "estimated_cost_usd": 0.000552,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_350",
+    "allocations": [
+      {
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1249"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1249"
+        },
+        "spend_usd": 960.57,
+        "qualifying_outcomes": 273,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 416
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1249"
+        },
+        "spend_usd": 960.57,
+        "qualifying_outcomes": 221,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 819
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_81 demonstrated a lower cost_per_outcome ($3.52) compared to ad_82 ($4.35) while maintaining a substitution_rate of 6.25%, which is well within the 10% guardrail.",
+        "source_id": "outcome-report_4606"
+      },
+      {
+        "detail": "scope_1249 is the only eligible scope for this campaign with a max_spend_usd of 160.",
+        "source_id": "scope_1249"
+      }
+    ],
+    "rationale": "Ad_81 is the optimal choice as it achieved a lower cost_per_outcome of $3.52 compared to ad_82's $4.35, while successfully meeting the substitution_rate guardrail of 6.25% (<= 10%). The entire $160 budget is allocated to ad_81 within the eligible scope_1249, as it is the most efficient performer based on the provided decision metrics. No further testing is proposed at this time given the clear performance delta."
+  }
+}

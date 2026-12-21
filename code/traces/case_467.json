@@ -1,0 +1,146 @@
+{
+  "case_id": "case_467",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 22976.88,
+  "opened_source_ids": [
+    "ad-limit_361",
+    "ad-limit_363",
+    "ad_12",
+    "ad_13",
+    "campaign_03",
+    "case_467",
+    "delivery_1762",
+    "delivery_1763",
+    "outcome-report_3703",
+    "outcome-report_3705",
+    "scope_945",
+    "scope_946",
+    "secondary-report_1831",
+    "secondary-report_1832"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4466,
+    "completion_tokens": 449,
+    "total_tokens": 4915,
+    "estimated_cost_usd": 0.000626,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_467",
+    "allocations": [
+      {
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_945"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_945"
+        },
+        "spend_usd": 1320.44,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 729
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_946"
+        },
+        "spend_usd": 1320.44,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 341
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on first_fulfilled_attributed_app_order; budget $130, cutoff 2026-06-03, guardrail seven_day_uninstall_rate <= 10%.",
+        "source_id": "case_467"
+      },
+      {
+        "source_id": "scope_945",
+        "detail": "Eligible placement in Seattle. Spend cap $130."
+      },
+      {
+        "source_id": "outcome-report_3703",
+        "detail": "Qualifying outcome report for ad_13 in scope_945: count=209."
+      },
+      {
+        "detail": "seven_day_uninstall_rate was 54 of 729 over 7 days (7.41%), meeting the <= 10% guardrail.",
+        "source_id": "secondary-report_1831"
+      },
+      {
+        "detail": "Ad limit $130 for ad_13 in scope_945: Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred.",
+        "source_id": "ad-limit_361"
+      }
+    ],
+    "rationale": "Ad_13 in scope_945 is the most efficient performer meeting the seven_day_uninstall_rate guardrail (7.41% <= 10%). It is allocated the full $130 available under the current ad limit. Ad_12 is excluded from additional spend as its current limit is $65, but it has already exceeded its historical spend capacity, and ad_13 provides better performance metrics for the objective."
+  }
+}

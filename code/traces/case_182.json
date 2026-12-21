@@ -1,0 +1,202 @@
+{
+  "case_id": "case_182",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 30480.14,
+  "opened_source_ids": [
+    "ad-limit_40",
+    "ad_54",
+    "ad_55",
+    "campaign_12",
+    "case_182",
+    "delivery_780",
+    "delivery_781",
+    "delivery_782",
+    "outcome-report_1559",
+    "outcome-report_1561",
+    "outcome-report_1563",
+    "scope_307",
+    "scope_308",
+    "secondary-report_849",
+    "secondary-report_850",
+    "secondary-report_851"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.24
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "budget mismatch: alloc(133.0) + unalloc(3.0) != budget(196.0)",
+        "unallocated_budget_usd mismatch: got 3, expected 63.0"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 8654,
+    "completion_tokens": 1016,
+    "total_tokens": 9670,
+    "estimated_cost_usd": 0.001272,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_182",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "allocation_usd": 60,
+        "ad_variant_id": "ad_54"
+      },
+      {
+        "allocation_usd": 73,
+        "scope": {
+          "scope_id": "scope_308"
+        },
+        "ad_variant_id": "ad_55"
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 52
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_308"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 50
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 23.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": false,
+          "numerator": 14,
+          "denominator": 60
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "To test if concrete examples improve clarity and conversion for finance teams.",
+        "proposed_change": "Add a specific example of cost-ownership (e.g., 'See how a $500/mo OpenAI seat is traced to a specific project') to the existing copy.",
+        "source_id": "case_182",
+        "element": "ad_copy",
+        "reference": "case_182",
+        "ad_variant_id": "ad_54"
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "Testing whether a concrete cost-ownership example (ad_54) outperforms a general visibility message (ad_55) in driving qualified demo attendance.",
+        "status": "proposed",
+        "held_fixed": [
+          "audience",
+          "region",
+          "channel"
+        ],
+        "arms": [
+          "ad_54_control",
+          "ad_54_test"
+        ],
+        "varied": [
+          "ad_copy"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_182",
+        "detail": "ad_54 in scope_307 meets guardrails (17.31% no-show rate <= 20%) and is capped at $60."
+      },
+      {
+        "source_id": "case_182",
+        "detail": "ad_55 in scope_308 meets guardrails (18% no-show rate <= 20%) and is capped at $73."
+      }
+    ],
+    "rationale": "Ad_54 in the Northeast and ad_55 in the West Coast are funded to their respective caps as they meet the qualified_demo_no_show_rate guardrail. The remaining $63 is left unallocated as the proposed test requires a specific setup and budget structure that will be finalized in the next cycle."
+  }
+}

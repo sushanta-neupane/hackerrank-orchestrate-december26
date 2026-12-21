@@ -1,0 +1,141 @@
+{
+  "case_id": "case_67",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 21360.82,
+  "opened_source_ids": [
+    "ad_123",
+    "ad_124",
+    "campaign_26",
+    "case_67",
+    "delivery_843",
+    "delivery_844",
+    "outcome-report_1695",
+    "outcome-report_1696",
+    "scope_349",
+    "scope_350",
+    "secondary-report_912",
+    "secondary-report_913"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4119,
+    "completion_tokens": 427,
+    "total_tokens": 4546,
+    "estimated_cost_usd": 0.000583,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_67",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "allocation_usd": 155,
+        "ad_variant_id": "ad_124"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "spend_usd": 958.08,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "net_value",
+          "value": 2401.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 488
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "spend_usd": 958.08,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 3745.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 190
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "Ad copy repetition was noted across creative analysis.",
+        "reference": "QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection",
+        "element": "ad_copy",
+        "source_id": "case_67",
+        "ad_variant_id": "ad_124",
+        "proposed_change": "Deduplicate repetitive phrasing (\"Limited-edition Coastal Collection. Limited-edition Coastal Collection\") to improve professional polish."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_124 achieved higher net_value ($3,745.92 vs $2,401.92) and lower return rate (6.32% vs 5.74% on different denominators, both well within the <= 8% limit) in scope_349.",
+        "source_id": "outcome-report_1695"
+      },
+      {
+        "detail": "Scope scope_349 permits up to $155 spend.",
+        "source_id": "scope_349"
+      }
+    ],
+    "rationale": "Ad ad_124 outperformed ad_123 on net_value ($3,745.92 vs $2,401.92) while easily satisfying the coastal_collection_return_rate secondary guardrail (6.32% vs <=8% limit). Therefore, the remaining $155 budget is allocated entirely to ad_124 in scope_349. Minor ad copy refinement is suggested to remove duplicated text."
+  }
+}

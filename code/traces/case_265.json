@@ -1,0 +1,181 @@
+{
+  "case_id": "case_265",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19639.42,
+  "opened_source_ids": [
+    "ad-limit_238",
+    "ad-limit_239",
+    "ad_33",
+    "ad_34",
+    "campaign_07",
+    "case_265",
+    "delivery_1557",
+    "delivery_1558",
+    "delivery_1559",
+    "outcome-report_3276",
+    "outcome-report_3278",
+    "outcome-report_3280",
+    "scope_808",
+    "scope_809",
+    "secondary-report_1626",
+    "secondary-report_1627",
+    "secondary-report_1628"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5036,
+    "completion_tokens": 447,
+    "total_tokens": 5483,
+    "estimated_cost_usd": 0.000682,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_265",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "ad_variant_id": "ad_33",
+        "allocation_usd": 75
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "allocation_usd": 35,
+        "scope": {
+          "scope_id": "scope_809"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 40.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "spend_usd": 554.58,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 423
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "spend_usd": 554.58,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 108,
+          "denominator": 1431
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_809"
+        },
+        "spend_usd": 589.23,
+        "qualifying_outcomes": 99,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 162,
+          "denominator": 2088
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order; budget $150, cutoff 2026-05-14, guardrail eligible_case_return_rate <= 10%.",
+        "source_id": "case_265"
+      },
+      {
+        "source_id": "scope_808",
+        "detail": "Eligible placement in Mumbai. Spend cap $75."
+      },
+      {
+        "source_id": "scope_809",
+        "detail": "Eligible placement in Delhi NCR. Spend cap $35."
+      },
+      {
+        "source_id": "outcome-report_3278",
+        "detail": "Qualifying outcome report for ad_33 in scope_808: cost_per_outcome 3.08 USD."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_34 in scope_809: cost_per_outcome 5.95 USD.",
+        "source_id": "outcome-report_3280"
+      }
+    ],
+    "rationale": "Ad_33 is the top performer in scope_808 with a cost_per_outcome of 3.08 USD, well within the return rate guardrail. Ad_34 is funded in scope_809 up to its limit of 35 USD to capture demand in Delhi NCR. Both placements meet the eligible_case_return_rate <= 10% guardrail."
+  }
+}

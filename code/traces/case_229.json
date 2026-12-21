@@ -1,0 +1,145 @@
+{
+  "case_id": "case_229",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-13",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20254.16,
+  "opened_source_ids": [
+    "ad_21",
+    "ad_23",
+    "campaign_04",
+    "case_229",
+    "delivery_2093",
+    "delivery_2094",
+    "outcome-report_4397",
+    "outcome-report_4399",
+    "scope_1177",
+    "scope_1178",
+    "secondary-report_2143",
+    "secondary-report_2144"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4316,
+    "completion_tokens": 459,
+    "total_tokens": 4775,
+    "estimated_cost_usd": 0.000615,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_229",
+    "allocations": [
+      {
+        "allocation_usd": 135,
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1177"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "spend_usd": 1011.24,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 400
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "spend_usd": 1011.24,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 468
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_21",
+        "reason": "To improve the efficiency of the gift claim flow by setting a clear engagement benchmark for future creative iterations.",
+        "proposed_change": "Incorporate a specific engagement target based on the Lindt 'Secret Santa' benchmark of 4.5% CTR.",
+        "element": "ad_copy",
+        "reference": "Lindt Secret Santa benchmark of 4.5% CTR.",
+        "source_id": "case_229"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on confirmed_eligible_gift_claim; budget $135, cutoff 2026-12-13, guardrail rejected_eligible_area_claim_rate <= 8%.",
+        "source_id": "case_229"
+      },
+      {
+        "source_id": "scope_1177",
+        "detail": "Eligible placement in Greater London. Spend cap $135."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_21 in scope_1177: count=126.",
+        "source_id": "outcome-report_4397"
+      }
+    ],
+    "rationale": "Ad_21 is the optimal choice for the remaining $135 budget in scope_1177, as it demonstrates a lower cost_per_outcome ($8.03) compared to ad_23 ($11.24) while maintaining a safe rejected_eligible_area_claim_rate of 4%. Lindt's engagement metrics can serve as a useful benchmark for future creative testing to optimize the gift claim flow. No further budget is available for other scopes or variants."
+  }
+}

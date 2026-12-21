@@ -1,0 +1,153 @@
+{
+  "case_id": "case_235",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 30764.2,
+  "opened_source_ids": [
+    "ad-limit_94",
+    "ad_54",
+    "ad_55",
+    "campaign_12",
+    "case_235",
+    "delivery_986",
+    "delivery_987",
+    "outcome-report_2025",
+    "outcome-report_2026",
+    "scope_442",
+    "scope_443",
+    "secondary-report_1055",
+    "secondary-report_1056"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "evidence_refs[0] cites unopened/unknown source_id 'decision_metrics'"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7718,
+    "completion_tokens": 928,
+    "total_tokens": 8646,
+    "estimated_cost_usd": 0.001143,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_235",
+    "allocations": [
+      {
+        "allocation_usd": 65,
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "ad_variant_id": "ad_55"
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "spend_usd": 415.25,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 170
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "spend_usd": 493.1,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 288
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_54",
+        "source_id": "outcome-report_2026",
+        "element": "ad_copy",
+        "reason": "ad_54 has a settled outcome count of zero and underperformed compared to ad_55, which is currently meeting the cost_per_outcome and no-show guardrail objectives.",
+        "proposed_change": "Shift focus from 'ownership' to 'visibility' and 'connected spend' to align with the higher-performing messaging of ad_55.",
+        "reference": "outcome-report_2026"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_235",
+        "detail": "ad_55 is meeting the qualified_demo_no_show_rate guardrail (18.06% <= 20%) and has a confirmed cost_per_outcome."
+      },
+      {
+        "source_id": "outcome-report_2026",
+        "detail": "ad_54 has a settled outcome count of zero in scope_442."
+      },
+      {
+        "source_id": "ad-limit_94",
+        "detail": "ad_55 is capped at $65 in scope_442."
+      }
+    ],
+    "rationale": "We are allocating the remaining $65 to ad_55 as it is the only ad currently delivering confirmed outcomes within the qualified_demo_no_show_rate guardrail. ad_54 is disqualified from further spend due to its zero settled outcome count, and per the account note, we are recommending a creative revision for ad_54 to align its messaging with the successful elements of ad_55. The remaining $65 of the $130 budget is left unallocated due to the active ad limit on ad_55."
+  }
+}

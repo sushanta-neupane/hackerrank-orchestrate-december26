@@ -1,0 +1,217 @@
+{
+  "case_id": "case_538",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20238.68,
+  "opened_source_ids": [
+    "ad_21",
+    "ad_23",
+    "campaign_04",
+    "case_538",
+    "delivery_1832",
+    "delivery_1833",
+    "delivery_1834",
+    "delivery_1835",
+    "outcome-report_3851",
+    "outcome-report_3853",
+    "outcome-report_3855",
+    "outcome-report_3857",
+    "scope_1000",
+    "scope_998",
+    "scope_999",
+    "secondary-report_1901",
+    "secondary-report_1902",
+    "secondary-report_1903",
+    "secondary-report_1904"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.2
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5426,
+    "completion_tokens": 1943,
+    "total_tokens": 7369,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_538",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_998"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 549
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_998"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 232
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 712
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 3.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 456
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_538",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_gift_claim; budget $135, cutoff 2026-12-12, guardrail rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_999",
+        "detail": "Eligible placement in Greater London, facebook_feed. Spend cap $135."
+      },
+      {
+        "source_id": "scope_998",
+        "detail": "Eligible placement in Greater London but spend cap $0 — no spend possible."
+      },
+      {
+        "source_id": "scope_1000",
+        "detail": "West Midlands placement marked eligible=0 — not eligible for spend."
+      },
+      {
+        "source_id": "outcome-report_3857",
+        "detail": "ad_23 in scope_999: 168 qualifying confirmed free-gift claims."
+      },
+      {
+        "source_id": "secondary-report_1904",
+        "detail": "ad_23 in scope_999: rejected_eligible_area_claim_rate = 16/456 = 3.51%, well under 8% limit."
+      },
+      {
+        "source_id": "delivery_1835",
+        "detail": "ad_23 ran in scope_999 on 2026-11-24, spent $533.84, yielding cost_per_outcome $3.18."
+      },
+      {
+        "source_id": "outcome-report_3855",
+        "detail": "ad_21 in scope_999: 64 qualifying claims, cost_per_outcome $8.34 — 2.6× less efficient than ad_23."
+      },
+      {
+        "source_id": "secondary-report_1903",
+        "detail": "ad_21 in scope_999: rejected_eligible_area_claim_rate = 40/712 = 5.62%, under 8% but higher than ad_23."
+      }
+    ],
+    "rationale": "ad_23 in scope_999 is the most efficient qualified delivery: it produced 168 confirmed free-gift claims at $3.18 per outcome (vs. $8.34 for ad_21 in the same scope) and a 3.51% rejected-eligible-area-claim rate, comfortably within the 8% guardrail. scope_998 is capped at $0 and scope_1000 is not eligible, so scope_999 is the only fundable placement; the full $135 budget is allocated to ad_23 there. No controlled A/B tests or video-segment data exist in this case, so no creative changes or proposed tests are warranted."
+  }
+}

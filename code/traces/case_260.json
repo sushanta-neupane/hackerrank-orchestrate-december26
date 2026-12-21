@@ -1,0 +1,163 @@
+{
+  "case_id": "case_260",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20333.32,
+  "opened_source_ids": [
+    "ad-limit_98",
+    "ad_46",
+    "ad_47",
+    "campaign_10",
+    "case_260",
+    "delivery_1010",
+    "delivery_1011",
+    "outcome-report_2081",
+    "outcome-report_2082",
+    "scope_457",
+    "scope_458",
+    "secondary-report_1079",
+    "secondary-report_1080"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4290,
+    "completion_tokens": 552,
+    "total_tokens": 4842,
+    "estimated_cost_usd": 0.00065,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_260",
+    "allocations": [
+      {
+        "allocation_usd": 60,
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_457"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_457"
+        },
+        "spend_usd": 160.35,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 290
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_457"
+        },
+        "spend_usd": 190.41,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 226
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_46",
+        "proposed_change": "Change CTA from 'Learn more' to 'Download' to align with the primary objective of guide downloads.",
+        "element": "cta",
+        "reference": "ad_47 uses 'Download' and has 36 confirmed outcomes.",
+        "reason": "The current CTA 'Learn more' is less direct than 'Download', which is used by the successful ad_47. ad_46 has zero qualifying outcomes.",
+        "source_id": "outcome-report_2081"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": null,
+        "arms": [
+          "ad_46",
+          "ad_47"
+        ],
+        "varied": [
+          "ad_copy",
+          "cta"
+        ],
+        "finding": "ad_46 has zero qualifying outcomes while ad_47 has 36 confirmed outcomes at $5.29 cost_per_outcome. ad_46 is eligible for a creative test.",
+        "held_fixed": [
+          "scope_457"
+        ],
+        "status": "proposed"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2082",
+        "detail": "ad_46 has zero qualifying outcomes in scope_457."
+      },
+      {
+        "detail": "ad_47 has 36 qualifying outcomes in scope_457 at $5.29 cost_per_outcome.",
+        "source_id": "outcome-report_2081"
+      },
+      {
+        "detail": "ad_47 is capped at $60 in scope_457.",
+        "source_id": "ad-limit_98"
+      }
+    ],
+    "rationale": "We are allocating $60 to ad_47 as it is the only ad meeting performance criteria with confirmed outcomes and a compliant failed_guide_delivery_rate. ad_46 is disqualified from current spend due to zero qualifying outcomes, but we recommend a creative test for ad_46 by updating the CTA to 'Download' to match the successful ad_47. The remaining $60 of the $120 budget is left unallocated due to the current ad limit on ad_47."
+  }
+}

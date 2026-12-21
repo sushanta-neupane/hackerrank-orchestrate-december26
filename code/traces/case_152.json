@@ -1,0 +1,133 @@
+{
+  "case_id": "case_152",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-17",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19153.95,
+  "opened_source_ids": [
+    "ad_33",
+    "ad_34",
+    "campaign_07",
+    "case_152",
+    "delivery_2040",
+    "delivery_2041",
+    "outcome-report_4287",
+    "outcome-report_4289",
+    "scope_1138",
+    "scope_1139",
+    "scope_1140",
+    "secondary-report_2098",
+    "secondary-report_2099"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4480,
+    "completion_tokens": 362,
+    "total_tokens": 4842,
+    "estimated_cost_usd": 0.000593,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_152",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "allocation_usd": 150,
+        "scope": {
+          "scope_id": "scope_1139"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1139"
+        },
+        "spend_usd": 328.55,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 165
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1139"
+        },
+        "spend_usd": 328.55,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 220
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_33 achieved a cost_per_outcome of $3.29 in scope_1139 with an eligible_case_return_rate of 6.06% (10/165), meeting the <= 10% secondary guardrail.",
+        "source_id": "case_152"
+      },
+      {
+        "detail": "ad_34 achieved a cost_per_outcome of $4.11 in scope_1139 with an eligible_case_return_rate of 6.82% (15/220).",
+        "source_id": "case_152"
+      }
+    ],
+    "rationale": "ad_33 is selected for funding in scope_1139 as it delivers a superior cost per outcome ($3.29 vs $4.11 for ad_34) while fully satisfying the secondary guardrail (eligible_case_return_rate of 6.06% <= 10%). Past campaign reports provide directional context but active decision-making relies strictly on current confirmed performance metrics at the cutoff. The full $150 budget is allocated to ad_33 within its scope spending limit, leaving $0 unallocated."
+  }
+}

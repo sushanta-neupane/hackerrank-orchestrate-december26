@@ -1,0 +1,169 @@
+{
+  "case_id": "case_396",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20301.51,
+  "opened_source_ids": [
+    "ad-limit_318",
+    "ad-limit_319",
+    "ad_46",
+    "ad_47",
+    "campaign_10",
+    "case_396",
+    "delivery_1693",
+    "delivery_1694",
+    "delivery_1695",
+    "outcome-report_3558",
+    "outcome-report_3560",
+    "outcome-report_3562",
+    "scope_898",
+    "scope_899",
+    "secondary-report_1762",
+    "secondary-report_1763",
+    "secondary-report_1764"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4757,
+    "completion_tokens": 347,
+    "total_tokens": 5104,
+    "estimated_cost_usd": 0.000614,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_396",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_46",
+        "allocation_usd": 60,
+        "scope": {
+          "scope_id": "scope_898"
+        }
+      },
+      {
+        "scope": {
+          "scope_id": "scope_899"
+        },
+        "ad_variant_id": "ad_47",
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 25.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_898"
+        },
+        "spend_usd": 478.38,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 462
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_898"
+        },
+        "spend_usd": 478.38,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 822
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_899"
+        },
+        "spend_usd": 508.27,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 434
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Ad_46 in scope_898 has a lower cost_per_outcome ($3.60) compared to ad_47 ($5.26) and meets the failed_guide_delivery_rate guardrail (6.06% <= 8%).",
+        "source_id": "case_396"
+      },
+      {
+        "detail": "Ad_47 in scope_899 meets the failed_guide_delivery_rate guardrail (4.84% <= 8%) and is the only eligible variant for this scope.",
+        "source_id": "case_396"
+      }
+    ],
+    "rationale": "Ad_46 is prioritized in scope_898 due to its superior cost_per_outcome efficiency. Ad_47 is funded in scope_899 as it is the only eligible variant for that region and maintains a compliant failed_guide_delivery_rate. Both allocations respect the defined ad-level spend limits and the total campaign budget."
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "case_id": "case_303",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 3558.08,
+  "opened_source_ids": [
+    "ad-limit_668",
+    "ad-limit_671",
+    "ad_153",
+    "ad_33",
+    "ad_34",
+    "campaign_07",
+    "case_303",
+    "delivery_2160",
+    "delivery_2161",
+    "outcome-report_4538",
+    "outcome-report_4540",
+    "scope_1225",
+    "scope_1226",
+    "secondary-report_2200",
+    "secondary-report_2201"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 8024,
+    "completion_tokens": 522,
+    "total_tokens": 8546,
+    "estimated_cost_usd": 0.001011,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_303",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "allocation_usd": 150,
+        "scope": {
+          "scope_id": "scope_1225"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "spend_usd": 495.46,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 350
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "spend_usd": 495.46,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 371
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking.",
+        "ad_variant_id": "ad_33",
+        "source_id": "ad-limit_668",
+        "reason": "Swipe inventory is signed for the full Stack Leatherette gallery, allowing color choices before fit detail per placement sign-off. Stand-alone tiles cannot use this booking.",
+        "proposed_change": "Use the full Stack Leatherette gallery (ad_33) starting on the card showing several case colors and keeping a later dark-red in-hand frame, rather than a stand-alone tile (ad_34).",
+        "element": "media_gallery"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Ad limit $150 for ad_33 in scope_1225: Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking.",
+        "source_id": "ad-limit_668"
+      },
+      {
+        "source_id": "secondary-report_2200",
+        "detail": "eligible_case_return_rate was 8% (below 10% limit) for ad_33 in scope_1225."
+      }
+    ],
+    "rationale": "We fund ad_33 in scope_1225 with $150, fully utilizing the ad limit. Per the ad limit notes, swipe inventory is signed for the full Stack Leatherette gallery (ad_33), letting shoppers view color choices before fit detail, whereas stand-alone tiles like ad_34 cannot use this booking. Ad_33 satisfies the return rate guardrail (8% <= 10%), while ad_34 is excluded as a stand-alone tile. Leftover budget is unallocated."
+  }
+}

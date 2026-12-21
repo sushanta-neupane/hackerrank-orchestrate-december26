@@ -1,0 +1,163 @@
+{
+  "case_id": "case_232",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20226.16,
+  "opened_source_ids": [
+    "ad-limit_93",
+    "ad_101",
+    "ad_102",
+    "campaign_22",
+    "case_232",
+    "delivery_983",
+    "delivery_984",
+    "outcome-report_2017",
+    "outcome-report_2018",
+    "scope_440",
+    "scope_441",
+    "secondary-report_1052",
+    "secondary-report_1053"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.12
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4351,
+    "completion_tokens": 537,
+    "total_tokens": 4888,
+    "estimated_cost_usd": 0.00065,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_232",
+    "allocations": [
+      {
+        "allocation_usd": 67,
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_440"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "spend_usd": 404.64,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 198
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "spend_usd": 480.52,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 202
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "creative_copy",
+        "reason": "The current cohort for ad_102 has a settled count of zero, necessitating a creative revision to improve performance.",
+        "source_id": "outcome-report_2018",
+        "ad_variant_id": "ad_102",
+        "reference": "Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero.",
+        "proposed_change": "Update copy to emphasize the 'fulfilled' aspect of the order to drive conversion."
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "ad_101 has confirmed outcomes while ad_102 has zero settled outcomes. Proposing a test to isolate creative performance.",
+        "status": "proposed",
+        "comparison_id": null,
+        "held_fixed": [
+          "scope_440"
+        ],
+        "arms": [
+          "ad_101",
+          "ad_102"
+        ],
+        "varied": [
+          "ad_101",
+          "ad_102"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_101 has 48 qualifying outcomes and meets the secondary guardrail (5.94% <= 8%).",
+        "source_id": "outcome-report_2017"
+      },
+      {
+        "detail": "ad_102 has zero settled outcomes and meets the secondary guardrail (5.56% <= 8%).",
+        "source_id": "outcome-report_2018"
+      },
+      {
+        "source_id": "ad-limit_93",
+        "detail": "Budget limit for ad_101 is $67."
+      }
+    ],
+    "rationale": "We are funding ad_101 at its $67 limit in scope_440 as it is the only ad with confirmed outcomes and it satisfies the secondary guardrail. Since ad_102 has a settled count of zero, we are recommending a creative revision and a new A/B test to isolate performance variables. The remaining $68 is left unallocated due to the lack of further eligible, high-performing placements."
+  }
+}

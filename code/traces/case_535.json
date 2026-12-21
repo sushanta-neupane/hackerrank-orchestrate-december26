@@ -1,0 +1,156 @@
+{
+  "case_id": "case_535",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19582.49,
+  "opened_source_ids": [
+    "ad-limit_118",
+    "ad_63",
+    "ad_64",
+    "campaign_14",
+    "case_535",
+    "delivery_1235",
+    "delivery_1236",
+    "outcome-report_2589",
+    "outcome-report_2591",
+    "scope_605",
+    "secondary-report_1304",
+    "secondary-report_1305"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.23
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4757,
+    "completion_tokens": 1780,
+    "total_tokens": 6537,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_535",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "spend_usd": 99.16,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 130
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "spend_usd": 99.16,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 100
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_535",
+        "detail": "Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, guardrail install_eligibility_rejection_rate <= 5%, cutoff 2026-09-15."
+      },
+      {
+        "source_id": "scope_605",
+        "detail": "Eligible scope in designated area A, facebook_feed, max spend $140."
+      },
+      {
+        "source_id": "outcome-report_2591",
+        "detail": "ad_63 in scope_605: 21 qualifying outcomes, cost_per_outcome $4.72 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1304",
+        "detail": "ad_63 install_eligibility_rejection_rate 2.31% (3/130), meets <= 5% guardrail."
+      },
+      {
+        "source_id": "outcome-report_2589",
+        "detail": "ad_64 in scope_605: 12 qualifying outcomes, cost_per_outcome $8.26 confirmed."
+      },
+      {
+        "source_id": "secondary-report_1305",
+        "detail": "ad_64 install_eligibility_rejection_rate 2.0% (2/100), meets <= 5% guardrail."
+      },
+      {
+        "source_id": "ad-limit_118",
+        "detail": "ad_64 capped at $70 in scope_605 (reported 2026-09-14)."
+      },
+      {
+        "source_id": "delivery_1235",
+        "detail": "ad_63 ran in scope_605 on 2026-09-04, spent $99.16."
+      }
+    ],
+    "rationale": "Both ad_63 and ad_64 are proven (21 and 12 confirmed outcomes respectively, exceeding the 10-outcome threshold) and meet the 5% rejection-rate guardrail. ad_63 delivers outcomes at $4.72 vs ad_64's $8.26, making it the clear cost_per_outcome winner; the full $140 is allocated to ad_63 within the scope cap. ad_64 receives $0 because the budget is fully consumed by the superior performer, and its $70 ad-limit would not change the outcome. No creative changes or A/B tests are warranted given the absence of controlled tests or video segment data."
+  }
+}

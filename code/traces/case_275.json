@@ -1,0 +1,153 @@
+{
+  "case_id": "case_275",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 31586.43,
+  "opened_source_ids": [
+    "ad_75",
+    "ad_76",
+    "campaign_17",
+    "case_275",
+    "delivery_719",
+    "delivery_720",
+    "outcome-report_1494",
+    "outcome-report_1496",
+    "scope_257",
+    "scope_258",
+    "secondary-report_816",
+    "secondary-report_817"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "campaign_id": "campaign_17"
+      },
+      "latency_ms": 0.19
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_17"
+      },
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4266,
+    "completion_tokens": 604,
+    "total_tokens": 4870,
+    "estimated_cost_usd": 0.000669,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_275",
+    "allocations": [
+      {
+        "allocation_usd": 130,
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "ad_variant_id": "ad_76"
+      }
+    ],
+    "unallocated_budget_usd": 25.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "spend_usd": 120.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 33.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 18
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "spend_usd": 120.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 13.64,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 22
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "Borrowing from Ford Pro UK's focus on utility and 'work-ready' imagery, this visualizes the van's practical value for small-fleet owners, directly addressing their primary pain point of cargo management.",
+        "ad_variant_id": "ad_76",
+        "proposed_change": "Show the Kangoo E-Tech in a real-world urban delivery scenario with the rear doors open, highlighting cargo capacity and ease of access.",
+        "element": "image_content",
+        "reference": "Ford Pro UK creative focus on utility and cargo accessibility.",
+        "source_id": "campaign_17"
+      },
+      {
+        "reference": "Renault campaign_17 objective: get small fleets to a Kangoo test drive.",
+        "proposed_change": "Update copy to: 'Maximize your workday with the Kangoo E-Tech. Experience the electric advantage—book your test drive today and see how it fits your route.'",
+        "source_id": "campaign_17",
+        "element": "ad_copy",
+        "reason": "The new copy emphasizes the 'workday' benefit and 'electric advantage,' creating a stronger value proposition for small-fleet owners compared to the current generic invitation.",
+        "ad_variant_id": "ad_76"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1496",
+        "detail": "ad_76 meets the dealer_no_show_rate guardrail (13.64% <= 18%) and has a lower cost_per_outcome ($6.32) than ad_75."
+      },
+      {
+        "detail": "Scope 257 is the only eligible region (Greater London) with a spend cap of $130.",
+        "source_id": "scope_257"
+      }
+    ],
+    "rationale": "Ad 76 is the only high-performing creative that satisfies the dealer_no_show_rate guardrail (13.64% vs 18% limit), making it the optimal choice for the $130 budget in Greater London. Ad 75 is disqualified due to its 33.33% no-show rate. The recommended creative changes leverage Ford Pro UK's utility-focused visual strategy to better resonate with small-fleet owners' practical needs."
+  }
+}

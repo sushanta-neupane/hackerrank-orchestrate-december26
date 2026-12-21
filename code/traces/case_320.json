@@ -1,0 +1,183 @@
+{
+  "case_id": "case_320",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19779.97,
+  "opened_source_ids": [
+    "ad-limit_538",
+    "ad-limit_539",
+    "ad_117",
+    "ad_118",
+    "ad_121",
+    "campaign_25",
+    "case_320",
+    "delivery_2410",
+    "delivery_2411",
+    "delivery_2412",
+    "outcome-report_5056",
+    "outcome-report_5058",
+    "outcome-report_5060",
+    "scope_1407",
+    "scope_1408",
+    "secondary-report_2421",
+    "secondary-report_2422",
+    "secondary-report_2423"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.19
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5006,
+    "completion_tokens": 498,
+    "total_tokens": 5504,
+    "estimated_cost_usd": 0.000699,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_320",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "allocation_usd": 55,
+        "ad_variant_id": "ad_117"
+      },
+      {
+        "scope": {
+          "scope_id": "scope_1408"
+        },
+        "ad_variant_id": "ad_118",
+        "allocation_usd": 85
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "spend_usd": 349.35,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 155
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1408"
+        },
+        "spend_usd": 349.35,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 225
+        }
+      },
+      {
+        "ad_variant_id": "ad_121",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "spend_usd": 349.35,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 14.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 65,
+          "denominator": 435
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "Testing if visual focus on ear fit improves conversion while maintaining context.",
+        "proposed_change": "Show ear fit while holding use case fixed.",
+        "element": "first_shot",
+        "reference": "Draft creative question: 'can the first shot show the ear fit while holding the use case fixed?'",
+        "ad_variant_id": "ad_117",
+        "source_id": "case_320"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order; budget $150, cutoff 2026-07-14, guardrail eligible_soundgear_clips_return_rate <= 10%.",
+        "source_id": "case_320"
+      },
+      {
+        "source_id": "ad-limit_538",
+        "detail": "Ad limit $55 for ad_117 in scope_1407: Current signed spend clearance for this placement."
+      },
+      {
+        "detail": "Ad limit $85 for ad_118 in scope_1408: Current signed spend clearance for this placement.",
+        "source_id": "ad-limit_539"
+      }
+    ],
+    "rationale": "We allocated $55 to ad_117 (California) and $85 to ad_118 (Florida) based on current signed spend clearance limits and their adherence to the return rate guardrail (<= 10%). Ad_121 was excluded due to failing the return rate guardrail (14.94%). The proposed creative comparison is currently awaiting approval and does not affect today's spend; it is recommended for future testing once approved."
+  }
+}

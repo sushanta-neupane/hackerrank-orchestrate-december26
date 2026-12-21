@@ -1,0 +1,142 @@
+{
+  "case_id": "case_73",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 5407.99,
+  "opened_source_ids": [
+    "ad_135",
+    "ad_136",
+    "campaign_29",
+    "case_73",
+    "delivery_1985",
+    "delivery_1986",
+    "outcome-report_4172",
+    "outcome-report_4174",
+    "scope_1099",
+    "scope_1100",
+    "scope_1101",
+    "secondary-report_2050",
+    "secondary-report_2051"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.09
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6714,
+    "completion_tokens": 482,
+    "total_tokens": 7196,
+    "estimated_cost_usd": 0.000865,
+    "calls": 3,
+    "retries": 1
+  },
+  "final_output": {
+    "case_id": "case_73",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_135"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "spend_usd": 373.04,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 160
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "spend_usd": 373.04,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 204
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Maintain the focus on speed and demo-first reviews while ensuring adherence to starter repository test passing guidelines.",
+        "source_id": "case_73",
+        "reference": "ad_135 ad copy: Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.",
+        "element": "ad_copy",
+        "ad_variant_id": "ad_135",
+        "reason": "ad_135 achieved a lower cost per outcome ($4.91 vs $6.22) in scope_1100 while comfortably satisfying the first_exercise_test_failure_rate guardrail."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_73",
+        "detail": "ad_135 achieved cost_per_outcome of $4.91 in scope_1100 with a first_exercise_test_failure_rate of 10% (meeting the <= 12% guardrail)."
+      },
+      {
+        "source_id": "scope_1100",
+        "detail": "Eligible placement in Northeast (scope_1100) with a max spend cap of $125."
+      }
+    ],
+    "rationale": "ad_135 successfully meets the primary cost_per_outcome objective at $4.91 and satisfies the secondary guardrail (first_exercise_test_failure_rate at 10% vs 12% limit) in scope_1100. ad_136 is less efficient with a cost_per_outcome of $6.22. Therefore, the entire $125 budget is allocated to ad_135 in scope_1100, leaving $0 unallocated."
+  }
+}

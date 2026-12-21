@@ -1,0 +1,141 @@
+{
+  "case_id": "case_331",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20271.05,
+  "opened_source_ids": [
+    "ad_85",
+    "ad_86",
+    "campaign_19",
+    "case_331",
+    "delivery_2184",
+    "delivery_2185",
+    "outcome-report_4588",
+    "outcome-report_4590",
+    "scope_1243",
+    "scope_1244",
+    "secondary-report_2221",
+    "secondary-report_2222"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4241,
+    "completion_tokens": 452,
+    "total_tokens": 4693,
+    "estimated_cost_usd": 0.000605,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_331",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1243"
+        },
+        "allocation_usd": 120,
+        "ad_variant_id": "ad_85"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1243"
+        },
+        "spend_usd": 778.61,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 224
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1243"
+        },
+        "spend_usd": 778.61,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 406
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_85",
+        "source_id": "campaign_19",
+        "reference": "The campaign brief emphasizes turning app visits into first orders; adding social proof addresses the trust barrier for new users.",
+        "proposed_change": "Incorporate a specific 'Meesho-style' engagement target, such as 'Join 1M+ shoppers in Hyderabad' to build social proof.",
+        "reason": "Leveraging social proof can increase trust for first-time app users, similar to successful engagement tactics observed in peer creative.",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_85 has a lower cost_per_outcome ($5.30) compared to ad_86 ($6.54) and meets the delivery failure rate guardrail (6.25% <= 10%).",
+        "source_id": "outcome-report_4588"
+      },
+      {
+        "detail": "Scope scope_1243 is the only eligible scope for Hyderabad with a $120 cap.",
+        "source_id": "scope_1243"
+      }
+    ],
+    "rationale": "Ad_85 is the optimal choice as it demonstrates a superior cost_per_outcome of $5.30 compared to ad_86's $6.54, while maintaining a healthy delivery failure rate of 6.25%. The full $120 budget is allocated to ad_85 in scope_1243 to maximize first-order conversions. Meesho-style engagement targets can be used to drive social proof, and I recommend updating the ad copy to include community-based metrics to further improve conversion rates."
+  }
+}

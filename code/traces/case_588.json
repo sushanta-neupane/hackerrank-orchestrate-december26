@@ -1,0 +1,238 @@
+{
+  "case_id": "case_588",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 25469.52,
+  "opened_source_ids": [
+    "ab-test_588",
+    "ad-limit_933",
+    "ad-limit_934",
+    "ad_173",
+    "ad_218",
+    "ad_219",
+    "arm_01",
+    "arm_02",
+    "campaign_20",
+    "case_588",
+    "delivery_2336",
+    "delivery_2337",
+    "outcome-report_5272",
+    "outcome-report_5273",
+    "scope_1353",
+    "scope_1354",
+    "secondary-report_2350",
+    "secondary-report_2351"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_219"
+      },
+      "latency_ms": 1.82
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_218"
+      },
+      "latency_ms": 0.48
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 5,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 24939,
+    "completion_tokens": 9362,
+    "total_tokens": 34301,
+    "estimated_cost_usd": 0.0,
+    "calls": 5,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_588",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 399
+        }
+      },
+      {
+        "ad_variant_id": "ad_218",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 23,
+          "denominator": 322
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_219",
+        "element": "ad_copy",
+        "reference": "campaign_20 brief: 'Sell the Air Monarch IV on and off the field'; ad_173 uses the same all-black shoe image with the line 'A trainer for days on and off the field.'",
+        "proposed_change": "Prepend 'A trainer for days on and off the field.' to the existing copy, yielding: 'A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV before ordering.'",
+        "reason": "The campaign brief positions the Air Monarch IV as an on-and-off-the-field trainer. ad_173 already pairs the identical all-black shoe still (air-monarch-on-and-off-field-1362780035846833.jpg) with that descriptor. Adding the use-case line to ad_219 preserves the approved SKU presentation (same image, same CTA, same audience, placement, offer, destination) while reinforcing the positioning that drove the winning $5.57 cost-per-outcome.",
+        "source_id": "campaign_20"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_588",
+        "arms": [
+          "ad_218",
+          "ad_219"
+        ],
+        "varied": [
+          "presentation (image: air-monarch-work vs air-monarch-on-and-off-field)"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement (scope_1353 California google_display)",
+          "delivery dates (2026-07-26)",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "ad_219 (on-and-off-field image) delivered 93 qualifying outcomes at $5.57 cost per outcome with a 7.02% return rate (28/399); ad_218 (work image) delivered 69 outcomes at $7.51 with a 7.14% return rate (23/322). Both met the <=10% guardrail. ad_219 is the winner on the primary objective."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_588",
+        "detail": "Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, guardrail eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-25."
+      },
+      {
+        "source_id": "scope_1353",
+        "detail": "California google_display, eligible=1, max_spend $125. New York scope_1354 is ineligible (eligible=0)."
+      },
+      {
+        "source_id": "outcome-report_5272",
+        "detail": "ad_219 in scope_1353: 93 qualifying outcomes, $518.14 spend, $5.57 cost per outcome (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2350",
+        "detail": "ad_219 eligible_air_monarch_iv_return_rate: 28/399 = 7.02% (confirmed, meets <=10%)."
+      },
+      {
+        "source_id": "ad-limit_933",
+        "detail": "ad_219 cap $125 in scope_1353. Handoff: black SKU placement reserved for all-black shoe in image; white SKU excluded; approved package uses delivered ad, asset, caption, CTA."
+      },
+      {
+        "source_id": "delivery_2336",
+        "detail": "ad_219 ran in scope_1353 on 2026-07-26, spent $518.14."
+      },
+      {
+        "source_id": "outcome-report_5273",
+        "detail": "ad_218 in scope_1353: 69 qualifying outcomes, $518.14 spend, $7.51 cost per outcome (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2351",
+        "detail": "ad_218 eligible_air_monarch_iv_return_rate: 23/322 = 7.14% (confirmed, meets <=10%)."
+      },
+      {
+        "source_id": "ad-limit_934",
+        "detail": "ad_218 cap $125 in scope_1353. Same black-SKU handoff constraint as ad_219."
+      },
+      {
+        "source_id": "delivery_2337",
+        "detail": "ad_218 ran in scope_1353 on 2026-07-26, spent $518.14."
+      },
+      {
+        "source_id": "ab-test_588",
+        "detail": "Completed A/B (reported 2026-09-24): arm_01=ad_218 (delivery_2337), arm_02=ad_219 (delivery_2336). Varied: presentation/image. Fixed: audience, placement, dates, cohort, offer, destination. ad_219 won on cost_per_outcome."
+      },
+      {
+        "source_id": "campaign_20",
+        "detail": "Campaign brief: 'Sell the Air Monarch IV on and off the field.' Qualifying outcome: one Air Monarch IV order paid, fulfilled, and retained after the exercise return window. ad_173 pairs the same all-black shoe image with 'A trainer for days on and off the field.'"
+      }
+    ],
+    "rationale": "The completed A/B test (ab-test_588, reported 2026-09-24) varied only the image presentation: ad_219 used the on-and-off-field all-black shoe still while ad_218 used a work-context image, with audience, placement, dates, cohort, offer, and destination held fixed. ad_219 won decisively at $5.57 cost per retained eligible order (93 outcomes) versus ad_218's $7.51 (69 outcomes), and both arms met the <=10% return guardrail (7.02% vs 7.14%). The signed handoff (ad-limit_933, 2026-09-24) confirms the black-SKU placement is reserved for the all-black shoe shown in the served image, matching ad_219's media file (air-monarch-on-and-off-field-1362780035846833.jpg, 600x600). The full $125 budget is allocated to ad_219 in the sole eligible scope (scope_1353, California); New York (scope_1354) is ineligible and ad_218 is excluded as the losing arm. The proposed creative edit adds the campaign-brief use-case line to ad_219's copy while preserving the approved all-black SKU image, CTA, audience, placement, offer, and destination."
+  }
+}

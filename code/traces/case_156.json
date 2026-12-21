@@ -1,0 +1,185 @@
+{
+  "case_id": "case_156",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 18998.85,
+  "opened_source_ids": [
+    "ad-limit_186",
+    "ad-limit_187",
+    "ad_09",
+    "ad_11",
+    "campaign_02",
+    "case_156",
+    "delivery_1417",
+    "delivery_1418",
+    "delivery_1419",
+    "outcome-report_2984",
+    "outcome-report_2986",
+    "outcome-report_2988",
+    "scope_725",
+    "scope_726",
+    "secondary-report_1486",
+    "secondary-report_1487",
+    "secondary-report_1488"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4833,
+    "completion_tokens": 495,
+    "total_tokens": 5328,
+    "estimated_cost_usd": 0.000681,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_156",
+    "allocations": [
+      {
+        "allocation_usd": 62,
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_725"
+        }
+      },
+      {
+        "scope": {
+          "scope_id": "scope_726"
+        },
+        "allocation_usd": 35,
+        "ad_variant_id": "ad_11"
+      }
+    ],
+    "unallocated_budget_usd": 28.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_725"
+        },
+        "spend_usd": 1090.65,
+        "qualifying_outcomes": 187,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 187,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 913
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_725"
+        },
+        "spend_usd": 1090.65,
+        "qualifying_outcomes": 121,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 121,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 1404
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_726"
+        },
+        "spend_usd": 1158.85,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 88,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 638
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_156",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit; budget $125, cutoff 2026-12-17, guardrail late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_725",
+        "detail": "Eligible placement in Twin Cities. Spend cap $62."
+      },
+      {
+        "source_id": "scope_726",
+        "detail": "Eligible placement in Chicago. Spend cap $35."
+      },
+      {
+        "source_id": "ad-limit_186",
+        "detail": "Ad limit $62 for ad_09 in scope_725: Placement approval for this variant and segment."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_09 in scope_725: count=187.",
+        "source_id": "outcome-report_2984"
+      },
+      {
+        "source_id": "outcome-report_2988",
+        "detail": "Qualifying outcome report for ad_11 in scope_726: count=88."
+      }
+    ],
+    "rationale": "Fund ad_09 in scope_725 up to its $62 ad limit to capture 187 confirmed outcomes with a 2.41% late gift fulfillment rate. Fund ad_11 in scope_726 up to its $35 cap to secure 88 outcomes with a 3.45% late gift fulfillment rate. Both variants satisfy the secondary guardrail (<= 6%), leaving $28 unallocated from the $125 budget."
+  }
+}

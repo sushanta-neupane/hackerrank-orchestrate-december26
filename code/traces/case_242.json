@@ -1,0 +1,154 @@
+{
+  "case_id": "case_242",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 30989.55,
+  "opened_source_ids": [
+    "ad_97",
+    "ad_98",
+    "ad_99",
+    "campaign_21",
+    "case_242",
+    "delivery_2110",
+    "delivery_2111",
+    "outcome-report_4433",
+    "outcome-report_4435",
+    "scope_1188",
+    "scope_1189",
+    "secondary-report_2158",
+    "secondary-report_2159"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_97"
+      },
+      "latency_ms": 0.87
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7363,
+    "completion_tokens": 460,
+    "total_tokens": 7823,
+    "estimated_cost_usd": 0.00092,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_242",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1188"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1188"
+        },
+        "spend_usd": 567.63,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 378
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1188"
+        },
+        "spend_usd": 567.63,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 342
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Maintain current early-access drop wording.",
+        "element": "ad_copy",
+        "source_id": "ad_97",
+        "reference": "ad_97 copy: 'Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.'",
+        "reason": "The current copy aligns with the campaign requirement for early-access drop messaging, which helps filter for high-intent users.",
+        "ad_variant_id": "ad_97"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_97 meets the seven_day_uninstall_rate guardrail (7.41% <= 10%).",
+        "source_id": "secondary-report_2158"
+      },
+      {
+        "source_id": "scope_1188",
+        "detail": "ad_97 is eligible for scope_1188 with a max spend of $130."
+      },
+      {
+        "source_id": "campaign_21",
+        "detail": "Campaign brief requires early-access drop wording and visual."
+      }
+    ],
+    "rationale": "Ad_97 is funded because it meets the seven_day_uninstall_rate guardrail (7.41%) and aligns with the campaign brief's requirement for early-access drop messaging. Ad_98 is excluded from this specific allocation as ad_97 is sufficient to utilize the remaining $130 budget for scope_1188. Moving the first-order cue earlier in the copy is already reflected in ad_97, which shows strong performance and helps maintain low uninstall rates."
+  }
+}

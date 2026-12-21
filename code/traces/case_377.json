@@ -1,0 +1,141 @@
+{
+  "case_id": "case_377",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20772.5,
+  "opened_source_ids": [
+    "ad_12",
+    "ad_13",
+    "campaign_03",
+    "case_377",
+    "delivery_2215",
+    "delivery_2216",
+    "outcome-report_4655",
+    "outcome-report_4657",
+    "scope_1266",
+    "scope_1267",
+    "secondary-report_2245",
+    "secondary-report_2246"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4261,
+    "completion_tokens": 455,
+    "total_tokens": 4716,
+    "estimated_cost_usd": 0.000608,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_377",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "allocation_usd": 130,
+        "scope": {
+          "scope_id": "scope_1266"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1266"
+        },
+        "spend_usd": 1414.72,
+        "qualifying_outcomes": 320,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 598
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1266"
+        },
+        "spend_usd": 1414.72,
+        "qualifying_outcomes": 256,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 780
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Incorporate a 'Dunkin'-style' urgency or specific time-bound incentive to drive faster conversion.",
+        "ad_variant_id": "ad_13",
+        "reference": "The current copy focuses on convenience; benchmarking against Dunkin's engagement targets could improve the conversion rate of the 'first fulfilled order' objective.",
+        "source_id": "case_377",
+        "element": "ad_copy",
+        "reason": "Dunkin' creative often uses high-urgency, time-bound messaging which can serve as a benchmark for improving the current Starbucks 'tight break' copy."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_13 achieved a lower cost_per_outcome ($4.42) compared to ad_12 ($5.53) while maintaining a safe seven_day_uninstall_rate of 6.52%.",
+        "source_id": "outcome-report_4655"
+      },
+      {
+        "source_id": "scope_1266",
+        "detail": "Scope 1266 is the only eligible scope for spend in this case."
+      }
+    ],
+    "rationale": "Ad_13 is the clear performer with a lower cost_per_outcome of $4.42 and a healthy 6.52% uninstall rate, well within the 10% guardrail. Ad_12 is excluded due to its higher cost per outcome. The remaining $130 budget is allocated to ad_13 in scope_1266 to maximize first fulfilled orders. Dunkin' can be used as a benchmark for engagement targets by adopting more urgent, time-bound messaging in future creative tests."
+  }
+}

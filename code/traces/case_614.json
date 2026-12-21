@@ -1,0 +1,206 @@
+{
+  "case_id": "case_614",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 21477.75,
+  "opened_source_ids": [
+    "ad-limit_680",
+    "ad-limit_683",
+    "ad_18",
+    "ad_21",
+    "ad_23",
+    "campaign_04",
+    "case_614",
+    "delivery_2363",
+    "delivery_2364",
+    "outcome-report_4962",
+    "outcome-report_4964",
+    "scope_1373",
+    "scope_1374",
+    "secondary-report_2374",
+    "secondary-report_2375",
+    "video-segment_463",
+    "video-segment_464",
+    "video-segment_465",
+    "video-segment_466",
+    "video-segment_467",
+    "video-segment_500",
+    "video-segment_501"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.21
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6041,
+    "completion_tokens": 5105,
+    "total_tokens": 11146,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_614",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "allocation_usd": 116
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "allocation_usd": 19
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "spend_usd": 770.24,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "spend_usd": 770.24,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 352
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "video_cut_duration",
+        "reference": "secret-santa-shushing-santa-10s-4489686971290814.mp4",
+        "proposed_change": "Trim the 10s Shushing Santa cut to a ~6s version that retains the physical Postal Service sign and the presenter's purple gift message board (per live production sign-off). Preserve the 4000-10005 ms segment where CTA engagement peaks (288 clicks) and drop the lower-engagement opening. Do NOT substitute the animated-only card, which is explicitly excluded from this booking.",
+        "reason": "The sign-off (ad-limit_683) requires both the physical Postal Service sign and the presenter's purple gift message board to remain visible; the animated-only card is not in this booking. Video segment data (video-segment_501) shows the back half (4000-10005 ms) drives 288 CTA clicks vs 128+152 in the first 4 s, so a shorter cut anchored on that segment preserves the highest-engagement messaging while meeting the sign-off constraints.",
+        "source_id": "ad-limit_683"
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "element": "video_cut_duration",
+        "reference": "secret-santa-jeff-6s-1654608049659933.mp4",
+        "proposed_change": "Keep the existing 6 s Jeff cut as the primary shorter version. Ensure the 3300-4800 ms segment (presenter with purple gift message board, physical Postal Service sign visible) is not trimmed, as it is the CTA-engagement peak (220 clicks).",
+        "reason": "The 6 s Jeff cut already satisfies the sign-off requirement to show the physical Postal Service sign and the presenter's purple gift message board. Video segment video-segment_465 (3300-4800 ms) shows 220 CTA clicks with only 1,250 playback drop-off, making it the highest CTA-density window in the cut. Trimming earlier or later segments would risk losing the sign-off-mandated visual elements.",
+        "source_id": "video-segment_465"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_614",
+        "detail": "Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, guardrail rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-11."
+      },
+      {
+        "source_id": "scope_1373",
+        "detail": "Greater London, instagram_reels, eligible=1, max_spend $135. West Midlands (scope_1374) is not eligible."
+      },
+      {
+        "source_id": "ad-limit_680",
+        "detail": "ad_21 capped at $116 in scope_1373. Sign-off: talent window for live postal booth cleared; keep physical Postal Service sign and presenter's purple gift message board; animated-only card not in booking."
+      },
+      {
+        "source_id": "ad-limit_683",
+        "detail": "ad_23 capped at $135 in scope_1373. Same sign-off requirements as ad-limit_680."
+      },
+      {
+        "source_id": "outcome-report_4962",
+        "detail": "ad_21 in scope_1373: 144 confirmed qualifying outcomes, cost_per_outcome $5.35 (confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4964",
+        "detail": "ad_23 in scope_1373: 144 confirmed qualifying outcomes, cost_per_outcome $5.35 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2374",
+        "detail": "ad_21 rejected_eligible_area_claim_rate = 24/480 = 5.0% (confirmed, meets <= 8% limit)."
+      },
+      {
+        "source_id": "secondary-report_2375",
+        "detail": "ad_23 rejected_eligible_area_claim_rate = 16/352 = 4.55% (confirmed, meets <= 8% limit)."
+      },
+      {
+        "source_id": "video-segment_465",
+        "detail": "ad_21 (delivery_2363) 3300-4800 ms: 220 CTA clicks, 1,250 playback drop-off — highest CTA-density segment in the 6 s Jeff cut."
+      },
+      {
+        "source_id": "video-segment_501",
+        "detail": "ad_23 (delivery_2364) 4000-10005 ms: 288 CTA clicks, 3,136 playback drop-off — peak engagement in the back half of the 10 s Shushing Santa cut."
+      },
+      {
+        "source_id": "delivery_2363",
+        "detail": "ad_21 ran in scope_1373 on 2026-11-23, spent $770.24."
+      },
+      {
+        "source_id": "delivery_2364",
+        "detail": "ad_23 ran in scope_1373 on 2026-11-23, spent $770.24."
+      }
+    ],
+    "rationale": "Both ad_21 (6 s Jeff) and ad_23 (10 s Shushing Santa) have confirmed cost_per_outcome of $5.35 and confirmed rejected_eligible_area_claim_rate below the 8% guardrail (5.0% and 4.55% respectively), so both qualify for spend in the eligible Greater London scope. ad_21 is capped at $116 by ad-limit_680; the remaining $19 goes to ad_23 (within its $135 cap), fully allocating the $135 budget with $0 unallocated. The live production sign-off clears the talent window for the postal booth and mandates that both the physical Postal Service sign and the presenter's purple gift message board remain visible; the animated-only card is excluded. For a shorter cut, the 6 s Jeff version (ad_21) is the natural choice: its 3300-4800 ms segment carries the highest CTA density (220 clicks) while keeping the sign-off-required visuals on screen, and it avoids the 10 s Shushing Santa's lower-engagement opening (128+152 clicks in the first 4 s vs 288 in the back 6 s)."
+  }
+}

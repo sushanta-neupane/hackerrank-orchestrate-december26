@@ -1,0 +1,170 @@
+{
+  "case_id": "case_207",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20344.66,
+  "opened_source_ids": [
+    "ad-limit_514",
+    "ad-limit_515",
+    "ad_131",
+    "ad_132",
+    "campaign_28",
+    "case_207",
+    "delivery_2393",
+    "delivery_2394",
+    "outcome-report_5022",
+    "outcome-report_5024",
+    "scope_1394",
+    "scope_1395",
+    "secondary-report_2404",
+    "secondary-report_2405"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4724,
+    "completion_tokens": 591,
+    "total_tokens": 5315,
+    "estimated_cost_usd": 0.000708,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_207",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1394"
+        },
+        "ad_variant_id": "ad_131",
+        "allocation_usd": 70
+      },
+      {
+        "allocation_usd": 50,
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1395"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1394"
+        },
+        "spend_usd": 733.8,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1395"
+        },
+        "spend_usd": 733.8,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_131",
+        "proposed_change": "Move the draft-to-publish step before the high-level benefit.",
+        "source_id": "case_207",
+        "reference": "The draft creative question is ‘should the draft-to-publish step appear before the high-level benefit?’",
+        "reason": "To test if emphasizing the action step earlier improves conversion rates for the sandbox exercise.",
+        "element": "ad_copy_structure"
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "The current draft-to-publish step order is consistent across both ads. A test is proposed to evaluate if moving the draft-to-publish step before the high-level benefit improves conversion rates.",
+        "comparison_id": null,
+        "status": "proposed",
+        "varied": [
+          "ad_copy_structure"
+        ],
+        "arms": [
+          "ad_131",
+          "ad_132"
+        ],
+        "held_fixed": [
+          "campaign_id"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on verified_first_sandbox_campaign_published; budget $120, cutoff 2026-08-25, guardrail first_sandbox_publish_failure_rate <= 10%.",
+        "source_id": "case_207"
+      },
+      {
+        "source_id": "ad-limit_514",
+        "detail": "Ad limit $70 for ad_131 in scope_1394."
+      },
+      {
+        "detail": "Ad limit $50 for ad_132 in scope_1395.",
+        "source_id": "ad-limit_515"
+      }
+    ],
+    "rationale": "The $120 budget is fully allocated to ad_131 ($70) and ad_132 ($50) based on their respective ad limits and performance metrics, which meet the secondary guardrail of a <10% failure rate. A proposed A/B test is recommended to address the draft creative question regarding the placement of the draft-to-publish step relative to the high-level benefit. No further budget is available for additional testing at this time."
+  }
+}

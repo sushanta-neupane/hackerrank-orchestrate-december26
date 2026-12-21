@@ -1,0 +1,172 @@
+{
+  "case_id": "case_244",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20749.97,
+  "opened_source_ids": [
+    "ab-test_244",
+    "ad_150",
+    "ad_24",
+    "ad_25",
+    "arm_01",
+    "arm_02",
+    "campaign_05",
+    "case_244",
+    "delivery_552",
+    "delivery_553",
+    "outcome-report_1160",
+    "outcome-report_1162",
+    "scope_146",
+    "scope_147",
+    "secondary-report_642",
+    "secondary-report_643"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "case_id": "case_244"
+      },
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_05"
+      },
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4969,
+    "completion_tokens": 643,
+    "total_tokens": 5612,
+    "estimated_cost_usd": 0.000754,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_244",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "allocation_usd": 140,
+        "ad_variant_id": "ad_150"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "spend_usd": 484.32,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 376
+        }
+      },
+      {
+        "ad_variant_id": "ad_150",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "spend_usd": 484.32,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 585
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_150",
+        "element": "opening line and CTA",
+        "reason": "This combination resulted in a lower cost_per_outcome (3.10) compared to the control (6.73).",
+        "source_id": "ab-test_244",
+        "proposed_change": "Apply the 'Find out who owns each API before your next platform review.' opening line and 'Learn More' CTA to other platform engineering guide ads.",
+        "reference": "ab-test_244"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "The treatment (ad_150) with the new opening line 'Find out who owns each API before your next platform review.' and 'Learn More' CTA significantly outperformed the control (ad_24) in cost_per_outcome (3.10 vs 6.73).",
+        "varied": [
+          "opening line",
+          "CTA"
+        ],
+        "comparison_id": "ab-test_244",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_244",
+        "detail": "A/B test comparing ad_24 (control) and ad_150 (treatment) showed improved cost_per_outcome for ad_150."
+      },
+      {
+        "source_id": "outcome-report_1162",
+        "detail": "ad_150 performance in scope_146: 156 qualifying outcomes, 3.10 cost_per_outcome, 6.84% failed_guide_delivery_rate."
+      }
+    ],
+    "rationale": "Ad_150 is the clear winner, achieving a cost_per_outcome of 3.10 compared to 6.73 for the control (ad_24), while maintaining a failed_guide_delivery_rate of 6.84%, well within the 8% limit. The improvement is attributed to the new opening line and 'Learn More' CTA, which should be replicated across other platform engineering guide ads to drive efficiency. The full $140 budget is allocated to ad_150 in scope_146 to maximize outcomes."
+  }
+}

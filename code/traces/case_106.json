@@ -1,0 +1,149 @@
+{
+  "case_id": "case_106",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-18",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19201.97,
+  "opened_source_ids": [
+    "ad_117",
+    "ad_118",
+    "campaign_25",
+    "case_106",
+    "delivery_2011",
+    "delivery_2012",
+    "outcome-report_4225",
+    "outcome-report_4227",
+    "scope_1118",
+    "scope_1119",
+    "secondary-report_2074",
+    "secondary-report_2075"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4252,
+    "completion_tokens": 531,
+    "total_tokens": 4783,
+    "estimated_cost_usd": 0.000638,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_106",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "allocation_usd": 150,
+        "scope": {
+          "scope_id": "scope_1118"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1118"
+        },
+        "spend_usd": 1003.99,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 29,
+          "denominator": 348
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1118"
+        },
+        "spend_usd": 1003.99,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.02,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 252
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Incorporate Anker soundcore benchmark phrasing or lightweight acoustic comparison points into ad copy for upcoming creative testing.",
+        "source_id": "case_106",
+        "element": "ad_copy",
+        "reason": "Anker soundcore serves as a reference point for setting an engagement target in the next creative test, ensuring open-ear clip competitors are measured against clear retention thresholds.",
+        "reference": "Anker soundcore engagement target reference",
+        "ad_variant_id": "ad_117"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_106",
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order; budget $150, cutoff 2026-07-18, guardrail eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "detail": "Eligible placement in California. Spend cap $150.",
+        "source_id": "scope_1118"
+      },
+      {
+        "detail": "ad_117 achieved a cost_per_outcome of $5.15 with a return rate of 8.33% (meeting the <= 10% guardrail).",
+        "source_id": "case_106"
+      },
+      {
+        "source_id": "case_106",
+        "detail": "ad_118 achieved a cost_per_outcome of $7.02 with a return rate of 7.14%."
+      }
+    ],
+    "rationale": "Ad_117 wins on cost per retained outcome ($5.15 vs $7.02 for ad_118) while fully complying with the return rate guardrail (8.33% <= 10%). California scope_1118 is funded up to its $150 cap, while Florida and ad_118 are excluded due to higher acquisition costs and budget limits. Anker soundcore can be used as a brand benchmark to set engagement targets in future creative tests."
+  }
+}

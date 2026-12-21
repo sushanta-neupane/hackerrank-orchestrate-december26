@@ -1,0 +1,154 @@
+{
+  "case_id": "case_276",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-21",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 17466.5,
+  "opened_source_ids": [
+    "ad_46",
+    "ad_47",
+    "ad_49",
+    "campaign_10",
+    "case_276",
+    "delivery_2133",
+    "delivery_2134",
+    "outcome-report_4480",
+    "outcome-report_4482",
+    "scope_1204",
+    "scope_1205",
+    "secondary-report_2179",
+    "secondary-report_2180"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.21
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_46"
+      },
+      "latency_ms": 1.33
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7287,
+    "completion_tokens": 445,
+    "total_tokens": 7732,
+    "estimated_cost_usd": 0.000907,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_276",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1204"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1204"
+        },
+        "spend_usd": 400.56,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1204"
+        },
+        "spend_usd": 400.56,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 294
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad_copy",
+        "source_id": "campaign_10",
+        "proposed_change": "Update copy to explicitly mention AI factory build and infrastructure guide message.",
+        "reference": "campaign_brief_excerpt",
+        "ad_variant_id": "ad_47",
+        "reason": "The current copy focuses on sizing and cost, but the campaign brief requires the creative to use the AI factory build and infrastructure guide message."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_46 meets the failed_guide_delivery_rate guardrail (5% <= 8%) and has a confirmed cost_per_outcome.",
+        "source_id": "outcome-report_4480"
+      },
+      {
+        "source_id": "scope_1204",
+        "detail": "scope_1204 is eligible for $120 spend."
+      },
+      {
+        "source_id": "campaign_10",
+        "detail": "Campaign brief requires AI factory build and infrastructure guide messaging."
+      }
+    ],
+    "rationale": "Ad_46 is funded with the full $120 budget in scope_1204 because it meets the secondary guardrail (5% delivery failure rate) and aligns with the campaign's infrastructure messaging requirements. Ad_47 is excluded from funding due to its higher delivery failure rate (6.12%) and copy that focuses on sizing rather than the required AI factory build messaging. I recommend updating ad_47's copy to better align with the campaign brief's focus on AI factory build and infrastructure."
+  }
+}

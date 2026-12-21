@@ -1,0 +1,194 @@
+{
+  "case_id": "case_212",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 12769.29,
+  "opened_source_ids": [
+    "ad-limit_216",
+    "ad-limit_217",
+    "ad_123",
+    "ad_124",
+    "campaign_26",
+    "case_212",
+    "delivery_1496",
+    "delivery_1497",
+    "delivery_1498",
+    "outcome-report_3147",
+    "outcome-report_3149",
+    "outcome-report_3151",
+    "scope_772",
+    "scope_773",
+    "secondary-report_1565",
+    "secondary-report_1566",
+    "secondary-report_1567"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.09
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7793,
+    "completion_tokens": 664,
+    "total_tokens": 8457,
+    "estimated_cost_usd": 0.001045,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_212",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_772"
+        },
+        "ad_variant_id": "ad_123",
+        "allocation_usd": 77
+      },
+      {
+        "scope": {
+          "scope_id": "scope_773"
+        },
+        "allocation_usd": 35,
+        "ad_variant_id": "ad_124"
+      }
+    ],
+    "unallocated_budget_usd": 43.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_772"
+        },
+        "spend_usd": 1233.76,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "net_value",
+          "value": 3386.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 756
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_772"
+        },
+        "spend_usd": 1233.76,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": 6158.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 1056
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_773"
+        },
+        "spend_usd": 1310.87,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "net_value",
+          "value": 1923.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 726
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "Bose Sport Open Earbuds in the Coastal Collection copy",
+        "element": "ad_copy",
+        "source_id": "case_212",
+        "ad_variant_id": "ad_123",
+        "proposed_change": "Maintain open-ear availability messaging for Bose Sport Open Earbuds.",
+        "reason": "Generated superior net value ($6,158.24) and qualifying outcomes (176) compared to ad_124 in scope_772."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_772",
+        "detail": "Eligible placement in New York (scope_772) with max spend $77."
+      },
+      {
+        "detail": "Eligible placement in Massachusetts (scope_773) with max spend $35.",
+        "source_id": "scope_773"
+      },
+      {
+        "source_id": "ad-limit_217",
+        "detail": "Ad limit $77 for ad_123 in scope_772."
+      },
+      {
+        "detail": "Ad limit $77 for ad_124 in scope_772.",
+        "source_id": "ad-limit_216"
+      },
+      {
+        "source_id": "case_212",
+        "detail": "Decision metrics show ad_123 in scope_772 generated $6,158.24 net_value with 6.25% return rate (meets <= 8% guardrail)."
+      },
+      {
+        "detail": "Decision metrics show ad_124 in scope_773 generated $1,923.13 net_value with 4.55% return rate (meets <= 8% guardrail).",
+        "source_id": "case_212"
+      }
+    ],
+    "rationale": "Fund ad_123 in scope_772 up to its $77 cap because it delivered superior net value ($6,158.24) while satisfying the return rate guardrail (6.25% <= 8%). Fund ad_124 in scope_773 up to its $35 cap as it also met the return guardrail (4.55%) with positive net value ($1,923.13). Ad_124 in scope_772 is excluded in favor of the stronger performing ad_123 within the New York placement limit. Leave the remaining $43 unallocated."
+  }
+}

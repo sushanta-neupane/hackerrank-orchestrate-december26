@@ -1,0 +1,205 @@
+{
+  "case_id": "case_86",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 31032.23,
+  "opened_source_ids": [
+    "ab-test_86",
+    "ad-limit_867",
+    "ad-limit_868",
+    "ad_130",
+    "ad_208",
+    "ad_209",
+    "arm_01",
+    "arm_02",
+    "campaign_27",
+    "case_86",
+    "delivery_1995",
+    "delivery_1996",
+    "outcome-report_5250",
+    "outcome-report_5251",
+    "scope_1106",
+    "scope_1107",
+    "secondary-report_2059",
+    "secondary-report_2060",
+    "video-segment_603",
+    "video-segment_604",
+    "video-segment_605",
+    "video-segment_606",
+    "video-segment_607",
+    "video-segment_608"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_208"
+      },
+      "latency_ms": 0.33
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_209"
+      },
+      "latency_ms": 0.21
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 10759,
+    "completion_tokens": 966,
+    "total_tokens": 11725,
+    "estimated_cost_usd": 0.001463,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_86",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_208"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 101,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 368
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "video-segment_607",
+        "reason": "Video segment performance shows strong engagement and CTA clicks during the 1000ms-2219ms segment, supporting refined length testing on the winning 15s creative.",
+        "element": "Video duration / pacing",
+        "proposed_change": "Test a shorter 10s or optimized middle-segment cut while preserving the train-rider opening and 15s core messaging.",
+        "source_id": "video-segment_607",
+        "ad_variant_id": "ad_208"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "ab-test_86",
+        "status": "analyzed",
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "arms": [
+          "ad_208",
+          "ad_209"
+        ],
+        "finding": "ad_208 (15s video) achieved a superior cost_per_outcome of $7.84 (75 qualifying outcomes for ad_209 vs 101 for ad_208) while comfortably meeting the secondary guardrail (featured_bar_substitution_rate of 6.52% for ad_208 vs 7.41% for ad_209, both <= 10%).",
+        "varied": [
+          "Video duration and segment pacing (15s creative ad_208 vs 6s creative ad_209)."
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Campaign ID campaign_27, objective cost_per_outcome on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-07.",
+        "source_id": "case_86"
+      },
+      {
+        "detail": "Eligible scope_1106 in Northeast with ad limit $160.",
+        "source_id": "scope_1106"
+      },
+      {
+        "detail": "Ad_208 achieved cost_per_outcome of $7.84 with 101 qualifying outcomes.",
+        "source_id": "outcome-report_5250"
+      },
+      {
+        "detail": "Featured bar substitution rate for ad_208 was 6.52% (24/368), meeting the <= 10% guardrail.",
+        "source_id": "secondary-report_2059"
+      },
+      {
+        "source_id": "outcome-report_5251",
+        "detail": "Ad_209 achieved cost_per_outcome of $10.55 with 75 qualifying outcomes and substitution rate of 7.41% (32/432)."
+      },
+      {
+        "source_id": "ab-test_86",
+        "detail": "A/B test comparison between ad_208 (15s) and ad_209 (6s) under ab-test_86."
+      },
+      {
+        "detail": "Video segment CTA clicks and playbacks for delivery_1995 (ad_208).",
+        "source_id": "video-segment_607"
+      }
+    ],
+    "rationale": "Ad_208 is selected to go live in scope_1106 with $160 as it delivered a superior cost_per_outcome ($7.84 vs $10.55) and a lower substitution rate (6.52% vs 7.41%), fully satisfying the secondary guardrail of <= 10%. Ad_209 is excluded due to higher acquisition cost. A follow-up A/B test is proposed on the rollout-ready 15s creative to evaluate refined segment pacing based on high engagement in the 1000ms-2219ms window."
+  }
+}

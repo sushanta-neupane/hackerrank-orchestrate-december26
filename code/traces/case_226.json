@@ -1,0 +1,140 @@
+{
+  "case_id": "case_226",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 17345.38,
+  "opened_source_ids": [
+    "ad_75",
+    "ad_76",
+    "campaign_17",
+    "case_226",
+    "delivery_972",
+    "delivery_973",
+    "outcome-report_1992",
+    "outcome-report_1994",
+    "scope_433",
+    "scope_434",
+    "secondary-report_1041",
+    "secondary-report_1042"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4170,
+    "completion_tokens": 374,
+    "total_tokens": 4544,
+    "estimated_cost_usd": 0.000567,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_226",
+    "allocations": [
+      {
+        "allocation_usd": 155,
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_433"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_433"
+        },
+        "spend_usd": 485.05,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 19.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": false,
+          "numerator": 95,
+          "denominator": 500
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_433"
+        },
+        "spend_usd": 485.05,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 68,
+          "denominator": 425
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive; budget $155, cutoff 2026-04-26, guardrail dealer_no_show_rate <= 18%.",
+        "source_id": "case_226"
+      },
+      {
+        "source_id": "scope_433",
+        "detail": "Eligible placement in Greater London. Spend cap $155."
+      },
+      {
+        "source_id": "outcome-report_1994",
+        "detail": "Qualifying outcome report for ad_76 in scope_433: count=85."
+      },
+      {
+        "detail": "dealer_no_show_rate for ad_76 was 16%, which meets the <= 18% limit.",
+        "source_id": "secondary-report_1042"
+      }
+    ],
+    "rationale": "Ad_76 is the only eligible creative that satisfies the dealer_no_show_rate guardrail (16% <= 18%), whereas ad_75 failed the guardrail (19% > 18%). Therefore, the entire $155 budget is allocated to ad_76 in scope_433 to optimize for attended test drives."
+  }
+}

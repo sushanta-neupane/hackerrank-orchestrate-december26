@@ -1,0 +1,164 @@
+{
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 30945.18,
+  "opened_source_ids": [
+    "ad-limit_650",
+    "ad-limit_653",
+    "ad_101",
+    "ad_102",
+    "ad_106",
+    "campaign_22",
+    "case_101",
+    "delivery_2005",
+    "delivery_2006",
+    "outcome-report_4213",
+    "outcome-report_4215",
+    "scope_1113",
+    "scope_1114",
+    "secondary-report_2068",
+    "secondary-report_2069"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_101"
+      },
+      "latency_ms": 0.89
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_102"
+      },
+      "latency_ms": 0.94
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 8544,
+    "completion_tokens": 608,
+    "total_tokens": 9152,
+    "estimated_cost_usd": 0.001098,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_101",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "allocation_usd": 135,
+        "ad_variant_id": "ad_101"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "spend_usd": 709.17,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 357
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "spend_usd": 709.17,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 406
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "media_and_copy",
+        "proposed_change": "Feature a single served cocoa-topped cup of Da Hong Pao Oolong with Cap and an ingredient inset, and update ad copy to remove any mention of matcha.",
+        "ad_variant_id": "ad_101",
+        "reason": "Store ops sign-off states participating shops can safely show the Da Hong Pao with Cap only, using a single served cocoa-topped cup with an ingredient inset, while two served drinks or matcha heroes are outside the placement.",
+        "source_id": "ad-limit_653",
+        "reference": "Ad limit instruction for ad_101 / ad_102 in scope_1113."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Eligible budget $135 allocated to ad_101 in scope_1113.",
+        "source_id": "case_101"
+      },
+      {
+        "detail": "Ad limit $135 for ad_101 specifying Da Hong Pao with Cap only, single served cocoa-topped cup, ingredient inset allowed, no matcha hero.",
+        "source_id": "ad-limit_653"
+      },
+      {
+        "detail": "ad_101 meets paid_pickup_cancellation_rate guardrail (5.17% <= 8%).",
+        "source_id": "secondary-report_2069"
+      }
+    ],
+    "rationale": "Ad ad_101 is funded with $135 in scope_1113 because it satisfies the cost_per_outcome objective and meets the paid_pickup_cancellation_rate secondary guardrail of 5.17% (<= 8%). Per the LA store ops sign-off ad limit, participating shops can safely show the Da Hong Pao with Cap only (using a single served cocoa-topped cup with an ingredient inset) while excluding matcha heroes, making ad_101 (or image 2 / media variant 02) the correct image to put into the placement today and establishing the single cocoa-topped cup element to carry over to a refresh. Remaining budget is $0 unallocated."
+  }
+}

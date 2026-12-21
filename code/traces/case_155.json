@@ -1,0 +1,148 @@
+{
+  "case_id": "case_155",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20196.54,
+  "opened_source_ids": [
+    "ad_123",
+    "ad_124",
+    "campaign_26",
+    "case_155",
+    "delivery_920",
+    "delivery_921",
+    "outcome-report_1872",
+    "outcome-report_1874",
+    "scope_398",
+    "scope_399",
+    "secondary-report_989",
+    "secondary-report_990"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.1
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4125,
+    "completion_tokens": 504,
+    "total_tokens": 4629,
+    "estimated_cost_usd": 0.000614,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_155",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "allocation_usd": 155,
+        "scope": {
+          "scope_id": "scope_398"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "spend_usd": 856.88,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "value": 5863.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 488
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "spend_usd": 856.88,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 3847.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 190
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order; budget $155, cutoff 2026-06-19, guardrail coastal_collection_return_rate <= 8%.",
+        "source_id": "case_155"
+      },
+      {
+        "detail": "Eligible placement in New York. Spend cap $155.",
+        "source_id": "scope_398"
+      },
+      {
+        "source_id": "outcome-report_1872",
+        "detail": "Qualifying outcome report for ad_123 in scope_398: count=160."
+      },
+      {
+        "detail": "coastal_collection_return_rate was 28 of 488 over 7 days.",
+        "source_id": "secondary-report_989"
+      },
+      {
+        "detail": "ad_123 ran in scope_398 on 2026-06-05 and spent $856.88.",
+        "source_id": "delivery_920"
+      },
+      {
+        "detail": "Net value for ad_123 in scope_398 is $5,863.12 with return rate 5.74% (meets limit <= 8%).",
+        "source_id": "case_155"
+      }
+    ],
+    "rationale": "The client question concerns why featured Coastal Collection orders placed and final net results disagree, which is accounted for by returns and fulfillment status. Ad_123 in scope_398 successfully meets the primary net_value objective ($5,863.12) and satisfies the coastal_collection_return_rate guardrail at 5.74% (<= 8%). Therefore, the full $155 budget is allocated to ad_123 in scope_398, leaving $0 unallocated."
+  }
+}

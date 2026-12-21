@@ -1,0 +1,172 @@
+{
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 21391.73,
+  "opened_source_ids": [
+    "ab-test_317",
+    "ad_151",
+    "ad_28",
+    "ad_29",
+    "arm_01",
+    "arm_02",
+    "campaign_06",
+    "case_317",
+    "delivery_555",
+    "delivery_556",
+    "outcome-report_1166",
+    "outcome-report_1168",
+    "scope_148",
+    "scope_149",
+    "secondary-report_645",
+    "secondary-report_646"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "campaign_id": "campaign_06"
+      },
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_06"
+      },
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5044,
+    "completion_tokens": 650,
+    "total_tokens": 5694,
+    "estimated_cost_usd": 0.000765,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_317",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "spend_usd": 475.56,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 280
+        }
+      },
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "spend_usd": 475.56,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 504
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "opening line",
+        "reference": "ab-test_317",
+        "reason": "This specific edit significantly improved the cost_per_outcome by encouraging users to verify device compatibility before initiating the switch, leading to higher conversion efficiency.",
+        "proposed_change": "Use 'Check all four devices before you start switching your household.' as the opening line.",
+        "ad_variant_id": "ad_151",
+        "source_id": "ab-test_317"
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "The treatment (ad_151) with the opening line 'Check all four devices before you start switching your household.' outperformed the control (ad_28) in cost_per_outcome (4.4 vs 9.15) while maintaining a compliant number_transfer_failure_rate.",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "status": "analyzed",
+        "comparison_id": "ab-test_317",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "varied": [
+          "opening line of ad copy"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_317",
+        "detail": "Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete; budget $145, cutoff 2026-03-14, guardrail number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "ab-test_317",
+        "detail": "The treatment (ad_151) outperformed the control (ad_28) in cost_per_outcome (4.4 vs 9.15) while maintaining a compliant number_transfer_failure_rate."
+      }
+    ],
+    "rationale": "Ad_151 is the clear winner, demonstrating a superior cost_per_outcome of 4.4 compared to 9.15 for the control (ad_28), while successfully meeting the number_transfer_failure_rate guardrail (8.73% <= 10%). The creative edit—adding the opening line 'Check all four devices before you start switching your household.'—is the primary driver of this performance improvement. We recommend repeating this copy strategy in other regions, such as Houston, to drive similar efficiencies in household switching."
+  }
+}

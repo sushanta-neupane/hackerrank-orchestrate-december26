@@ -1,0 +1,145 @@
+{
+  "case_id": "case_74",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 6549.12,
+  "opened_source_ids": [
+    "ad-limit_74",
+    "ad_127",
+    "ad_128",
+    "campaign_27",
+    "case_74",
+    "delivery_848",
+    "delivery_849",
+    "outcome-report_1706",
+    "outcome-report_1708",
+    "scope_352",
+    "secondary-report_917",
+    "secondary-report_918"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.09
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6689,
+    "completion_tokens": 500,
+    "total_tokens": 7189,
+    "estimated_cost_usd": 0.000869,
+    "calls": 3,
+    "retries": 2
+  },
+  "final_output": {
+    "case_id": "case_74",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "spend_usd": 77.56,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 55
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "spend_usd": 77.56,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 74
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "Ad 127 delivers superior cost_per_outcome ($3.53) with 22 confirmed qualifying outcomes while staying well within the 10% substitution guardrail (7.27%).",
+        "source_id": "outcome-report_1708",
+        "ad_variant_id": "ad_127",
+        "proposed_change": "Maintain focused Affogato HERSHEY'S Creme Bar messaging.",
+        "element": "ad_copy",
+        "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1708",
+        "detail": "ad_127 achieved 22 qualifying outcomes at $3.53 cost_per_outcome in scope_352."
+      },
+      {
+        "source_id": "secondary-report_917",
+        "detail": "ad_127 featured_bar_substitution_rate was 7.27% (4 of 55), meeting the <= 10% guardrail."
+      },
+      {
+        "source_id": "ad-limit_74",
+        "detail": "ad_128 is constrained by ad-limit_74 with a max spend ceiling of $80 and higher cost_per_outcome ($5.97)."
+      }
+    ],
+    "rationale": "Ad 127 is fully funded at $160 because it exceeds the required 11 confirmed outcomes (delivering 22 outcomes) at a superior cost per outcome ($3.53) and comfortably satisfies the secondary substitution guardrail at 7.27%. Ad 128 is excluded from full funding due to its active spend limit cap ($80 ceiling) and less efficient cost per outcome ($5.97). No unallocated budget remains."
+  }
+}

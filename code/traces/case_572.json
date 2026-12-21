@@ -1,0 +1,158 @@
+{
+  "case_id": "case_572",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20007.3,
+  "opened_source_ids": [
+    "ad_131",
+    "ad_132",
+    "ad_134",
+    "campaign_28",
+    "case_572",
+    "delivery_2315",
+    "delivery_2316",
+    "outcome-report_4863",
+    "outcome-report_4865",
+    "scope_1337",
+    "scope_1338",
+    "secondary-report_2332",
+    "secondary-report_2333"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.09
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4805,
+    "completion_tokens": 3040,
+    "total_tokens": 7845,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_572",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "spend_usd": 457.8,
+        "qualifying_outcomes": 54,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 306
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "spend_usd": 457.8,
+        "qualifying_outcomes": 54,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 378
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "ad_copy",
+        "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+        "proposed_change": "Keep the draft-to-publish walkthrough as the primary visible copy element; do not reorder it behind a high-level benefit statement. The walkthrough ('take your first campaign from draft to published') must remain the dominant, first-action message to satisfy the placement requirement for first sandbox publish walkthrough copy.",
+        "reason": "Placement approval explicitly requires the shipped creative to use first sandbox publish walkthrough copy. ad_131's copy already centers on the draft-to-published sandbox step; preserving that ordering ensures compliance and keeps the actionable walkthrough visible before any broader benefit framing.",
+        "source_id": "ad_131"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_572",
+        "detail": "Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, guardrail first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-27."
+      },
+      {
+        "source_id": "scope_1337",
+        "detail": "Texas linkedin_feed, eligible=1, max_spend_usd=$120. Audience: Marketing leads who have yet to publish their first sandbox ad."
+      },
+      {
+        "source_id": "outcome-report_4863",
+        "detail": "ad_131 in scope_1337: 54 qualifying outcomes, cost_per_outcome $8.48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2332",
+        "detail": "ad_131 first_sandbox_publish_failure_rate = 24/306 = 7.84% (confirmed, meets <=10% limit)."
+      },
+      {
+        "source_id": "delivery_2315",
+        "detail": "ad_131 delivered in scope_1337 on 2025-10-29, spend $457.80."
+      },
+      {
+        "source_id": "ad_131",
+        "detail": "Creative copy: 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.' CTA: Learn More. Satisfies first sandbox publish walkthrough copy requirement."
+      }
+    ],
+    "rationale": "Fund ad_131 in scope_1337 (Texas) with the full $120 budget: it is the only ad whose shipped copy uses the required first sandbox publish walkthrough language (\"take your first campaign from draft to published\"), it has a confirmed cost_per_outcome of $8.48, and its failure rate of 7.84% passes the <=10% guardrail. ad_132, while metrically equivalent, uses a pain-point/benefit headline (\"3M+ views and no conversions?\") that does not satisfy the placement's walkthrough-copy requirement and is therefore excluded. scope_1338 (New York) is ineligible (eligible=0). The draft-to-publish walkthrough should remain the primary visible element in ad_131's copy, ahead of any high-level benefit framing, to maintain placement compliance."
+  }
+}

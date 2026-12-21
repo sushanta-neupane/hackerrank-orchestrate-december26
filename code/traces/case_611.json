@@ -1,0 +1,213 @@
+{
+  "case_id": "case_611",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19992.96,
+  "opened_source_ids": [
+    "ad_135",
+    "ad_136",
+    "campaign_29",
+    "case_611",
+    "delivery_1926",
+    "delivery_1927",
+    "delivery_1928",
+    "delivery_1929",
+    "outcome-report_4049",
+    "outcome-report_4051",
+    "outcome-report_4053",
+    "outcome-report_4055",
+    "scope_1058",
+    "scope_1059",
+    "scope_1060",
+    "secondary-report_1995",
+    "secondary-report_1996",
+    "secondary-report_1997",
+    "secondary-report_1998"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.2
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5365,
+    "completion_tokens": 1689,
+    "total_tokens": 7054,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_611",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 116
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 336
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1059"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 244
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1059"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 340
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_611",
+        "detail": "Objective cost_per_outcome on first_submitted_review_of_passing_agent_change; budget $125, cutoff 2026-10-09, guardrail first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1058",
+        "detail": "Eligible placement in Northeast. Spend cap $125."
+      },
+      {
+        "source_id": "scope_1059",
+        "detail": "Eligible placement in Northeast. Spend cap $0."
+      },
+      {
+        "source_id": "outcome-report_4049",
+        "detail": "Qualifying outcome report for ad_135 in scope_1058: count=80, CPO=$3.71."
+      },
+      {
+        "source_id": "secondary-report_1995",
+        "detail": "first_exercise_test_failure_rate was 12 of 116 (10.34%) over 3 days — meets <=12% guardrail."
+      },
+      {
+        "source_id": "delivery_1926",
+        "detail": "ad_135 ran in scope_1058 on 2026-04-11 and spent $297.16."
+      },
+      {
+        "source_id": "outcome-report_4051",
+        "detail": "Qualifying outcome report for ad_136 in scope_1058: count=48, CPO=$6.19."
+      },
+      {
+        "source_id": "secondary-report_1996",
+        "detail": "first_exercise_test_failure_rate was 32 of 336 (9.52%) over 3 days — meets <=12% guardrail."
+      }
+    ],
+    "rationale": "ad_135 in scope_1058 is the most efficient qualified delivery at $3.71 per first submitted review of a passing agent change, well below ad_136's $6.19 in the same scope, and its 10.34% first-exercise test failure rate clears the 12% guardrail. scope_1059 is capped at $0 spend and scope_1060 is ineligible, so all $125 is allocated to ad_135 in scope_1058, which is within that scope's $125 cap. No A/B tests or video segment data exist to ground creative changes, so no creative recommendations are issued."
+  }
+}

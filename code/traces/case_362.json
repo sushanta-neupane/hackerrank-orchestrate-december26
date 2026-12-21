@@ -1,0 +1,133 @@
+{
+  "case_id": "case_362",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19145.23,
+  "opened_source_ids": [
+    "ad_37",
+    "ad_38",
+    "campaign_08",
+    "case_362",
+    "delivery_1656",
+    "delivery_1657",
+    "outcome-report_3483",
+    "outcome-report_3485",
+    "scope_874",
+    "scope_875",
+    "scope_876",
+    "secondary-report_1725",
+    "secondary-report_1726"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4150,
+    "completion_tokens": 317,
+    "total_tokens": 4467,
+    "estimated_cost_usd": 0.000542,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_362",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_37",
+        "allocation_usd": 155,
+        "scope": {
+          "scope_id": "scope_874"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_874"
+        },
+        "spend_usd": 684.08,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 705
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_874"
+        },
+        "spend_usd": 684.08,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 546
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_37 has a lower cost_per_outcome ($5.70) compared to ad_38 ($12.22) while maintaining a compliant invalid_estimate_rate (5.67% <= 8%).",
+        "source_id": "outcome-report_3483"
+      },
+      {
+        "source_id": "scope_874",
+        "detail": "scope_874 is the only eligible scope for the remaining $155 budget."
+      }
+    ],
+    "rationale": "Ad_37 is the most efficient performer with a cost_per_outcome of $5.70, significantly outperforming ad_38 ($12.22). Both ads meet the secondary guardrail for invalid_estimate_rate, but ad_37's superior efficiency makes it the clear choice for the remaining $155 budget in scope_874. The primary metric of cost_per_outcome on first completed eligible trade-in estimates is the key driver for this allocation."
+  }
+}

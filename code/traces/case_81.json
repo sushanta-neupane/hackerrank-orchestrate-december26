@@ -1,0 +1,144 @@
+{
+  "case_id": "case_81",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 18615.06,
+  "opened_source_ids": [
+    "ad-limit_75",
+    "ad_123",
+    "ad_124",
+    "campaign_26",
+    "case_81",
+    "delivery_853",
+    "delivery_854",
+    "outcome-report_1718",
+    "outcome-report_1720",
+    "scope_355",
+    "secondary-report_922",
+    "secondary-report_923"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4225,
+    "completion_tokens": 470,
+    "total_tokens": 4695,
+    "estimated_cost_usd": 0.000611,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_81",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "allocation_usd": 155,
+        "scope": {
+          "scope_id": "scope_355"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_355"
+        },
+        "spend_usd": 96.14,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "net_value",
+          "value": 785.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 72
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_355"
+        },
+        "spend_usd": 96.14,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "net_value",
+          "value": 407.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.83,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 103
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order; budget $155, cutoff 2026-06-17, guardrail coastal_collection_return_rate <= 8%.",
+        "source_id": "case_81"
+      },
+      {
+        "source_id": "scope_355",
+        "detail": "Eligible placement in New York. Spend cap $155."
+      },
+      {
+        "source_id": "outcome-report_1720",
+        "detail": "Qualifying outcome report for ad_123 in scope_355: count=21."
+      },
+      {
+        "detail": "coastal_collection_return_rate was 4 of 72 over 7 days (5.56%, <= 8% limit).",
+        "source_id": "secondary-report_922"
+      },
+      {
+        "source_id": "ad-limit_75",
+        "detail": "Ad limit $77 for ad_124 in scope_355: Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "Allocate the full $155 budget to ad_123 in scope_355, as it achieved 21 confirmed qualifying outcomes (exceeding the required 10) and met the secondary guardrail with a 5.56% return rate (well below the 8% limit) while generating $785.86 in net value. Ad_124 is restricted by an active ad limit ceiling of $77 (ad-limit_75) and fewer confirmed qualifying outcomes (12). No controlled A/B tests or creative changes are required as performance and guardrails are fully established."
+  }
+}

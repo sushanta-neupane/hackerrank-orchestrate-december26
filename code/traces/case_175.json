@@ -1,0 +1,129 @@
+{
+  "case_id": "case_175",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19738.88,
+  "opened_source_ids": [
+    "ad_139",
+    "ad_140",
+    "campaign_30",
+    "case_175",
+    "delivery_1448",
+    "delivery_1449",
+    "outcome-report_3047",
+    "outcome-report_3049",
+    "scope_741",
+    "scope_742",
+    "scope_743",
+    "secondary-report_1517",
+    "secondary-report_1518"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.19
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4193,
+    "completion_tokens": 274,
+    "total_tokens": 4467,
+    "estimated_cost_usd": 0.000529,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_175",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_140",
+        "allocation_usd": 130,
+        "scope": {
+          "scope_id": "scope_742"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_742"
+        },
+        "spend_usd": 604.1,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 516
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_742"
+        },
+        "spend_usd": 604.1,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 56,
+          "denominator": 560
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_175",
+        "detail": "ad_140 achieved a lower cost_per_outcome ($3.32) compared to ad_139 ($6.64) while maintaining a workflow_verification_failure_rate of 10% (within the 12% limit)."
+      }
+    ],
+    "rationale": "Ad_140 is the most efficient performer with a cost_per_outcome of $3.32, significantly outperforming ad_139's $6.64. Both ads meet the secondary guardrail of a workflow_verification_failure_rate <= 12%. Therefore, the entire $130 budget is allocated to ad_140 in scope_742 to maximize the number of first verified assigned workflows."
+  }
+}

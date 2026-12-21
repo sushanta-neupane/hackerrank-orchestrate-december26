@@ -1,0 +1,183 @@
+{
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20427.49,
+  "opened_source_ids": [
+    "ab-test_397",
+    "ad-limit_873",
+    "ad-limit_874",
+    "ad_130",
+    "ad_208",
+    "ad_209",
+    "arm_01",
+    "arm_02",
+    "campaign_27",
+    "case_397",
+    "delivery_2232",
+    "delivery_2233",
+    "outcome-report_5252",
+    "outcome-report_5253",
+    "scope_1277",
+    "scope_1278",
+    "secondary-report_2260",
+    "secondary-report_2261",
+    "video-segment_609",
+    "video-segment_610",
+    "video-segment_611",
+    "video-segment_612",
+    "video-segment_613",
+    "video-segment_614"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "campaign_id": "campaign_27"
+      },
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_27"
+      },
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6040,
+    "completion_tokens": 614,
+    "total_tokens": 6654,
+    "estimated_cost_usd": 0.00085,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_397",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "ad_variant_id": "ad_208",
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 101,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 368
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "opening_second_visual",
+        "source_id": "ad-limit_873",
+        "ad_variant_id": "ad_208",
+        "reference": "ad-limit_873",
+        "proposed_change": "Test a variation with a close-up of the Salted Caramel Creme wrapper texture to see if it further reduces substitution rates.",
+        "reason": "The current creative is successful, but further visual emphasis on the specific product wrapper may improve consumer recognition and reduce substitution."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "varied": [
+          "ad_creative_presentation"
+        ],
+        "comparison_id": "ab-test_397",
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "arms": [
+          "ad_208",
+          "ad_209"
+        ],
+        "finding": "ad_208 achieved a lower cost_per_outcome ($7.84) compared to ad_209 ($10.55) while maintaining a featured_bar_substitution_rate of 6.52%, which is well within the 10% guardrail."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_208 outperformed ad_209 in cost_per_outcome (7.84 vs 10.55).",
+        "source_id": "outcome-report_5252"
+      },
+      {
+        "source_id": "secondary-report_2260",
+        "detail": "ad_208 substitution rate is 6.52%, meeting the <= 10% guardrail."
+      },
+      {
+        "source_id": "ad-limit_873",
+        "detail": "Ad limit for ad_208 requires legible Salted Caramel Creme wrapper in the opening second."
+      }
+    ],
+    "rationale": "Ad_208 is the clear winner based on the analyzed A/B test, delivering a superior cost_per_outcome of $7.84 while remaining safely under the 10% substitution guardrail. Ad_209 is excluded due to its higher cost_per_outcome. The $160 budget is allocated to ad_208 to continue driving performance in the Northeast retail placement."
+  }
+}

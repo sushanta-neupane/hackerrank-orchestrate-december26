@@ -1,0 +1,158 @@
+{
+  "case_id": "case_124",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 3964.14,
+  "opened_source_ids": [
+    "ad-limit_83",
+    "ad_113",
+    "ad_114",
+    "campaign_24",
+    "case_124",
+    "delivery_893",
+    "delivery_894",
+    "outcome-report_1811",
+    "outcome-report_1813",
+    "scope_381",
+    "scope_382",
+    "secondary-report_962",
+    "secondary-report_963"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6829,
+    "completion_tokens": 740,
+    "total_tokens": 7569,
+    "estimated_cost_usd": 0.00098,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_124",
+    "allocations": [
+      {
+        "allocation_usd": 72,
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_381"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "spend_usd": 383.05,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 648
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "spend_usd": 454.85,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.48,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 535
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "ad_113 had a settled count of zero qualifying outcomes, whereas ad_114 achieved 50 qualifying outcomes at $9.10 cost per outcome while keeping failure rates at 7.48% (well below the 10% guardrail). Account instructions explicitly recommend a follow-up creative test for ad_113 since its current cohort has a settled count of zero.",
+        "ad_variant_id": "ad_113",
+        "element": "ad_copy",
+        "proposed_change": "Revise ad_113 copy from 'Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.' to focus on building a working version and checking starter workflows similar to ad_114 ('Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.').",
+        "reference": "ad_113 copy and ad_114 performance comparison",
+        "source_id": "outcome-report_1813"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1813",
+        "detail": "Qualifying outcome report for ad_113 in scope_381: count=0."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_114 in scope_381: count=50.",
+        "source_id": "outcome-report_1811"
+      },
+      {
+        "detail": "Ad limit $72 for ad_114 in scope_381: Current approved ceiling for this delivery line.",
+        "source_id": "ad-limit_83"
+      },
+      {
+        "source_id": "secondary-report_963",
+        "detail": "post_publish_verification_failure_rate was 40 of 535 over 3 days (7.48%), meeting <= 10% guardrail."
+      },
+      {
+        "detail": "ad_113 copy: Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+        "source_id": "campaign_24"
+      },
+      {
+        "detail": "ad_114 copy: Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+        "source_id": "campaign_24"
+      }
+    ],
+    "rationale": "Fund ad_114 in scope_381 up to its $72 ad limit because it successfully delivered 50 qualifying outcomes at a cost of $9.10 per outcome with a safe post-publish verification failure rate of 7.48%. Exclude ad_113 from funding as its settled qualifying outcome count is zero. Because ad_113's cohort settled at zero, follow the account note by recommending a follow-up creative test revising ad_113's copy to mirror elements of the successful ad_114 creative. Leave the remaining $73 unallocated."
+  }
+}

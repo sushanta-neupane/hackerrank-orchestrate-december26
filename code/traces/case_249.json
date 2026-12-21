@@ -1,0 +1,180 @@
+{
+  "case_id": "case_249",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19194.63,
+  "opened_source_ids": [
+    "ab-test_249",
+    "ad-limit_771",
+    "ad-limit_772",
+    "ad_12",
+    "ad_13",
+    "ad_192",
+    "ad_193",
+    "arm_01",
+    "arm_02",
+    "campaign_03",
+    "case_249",
+    "delivery_1531",
+    "delivery_1532",
+    "outcome-report_5218",
+    "outcome-report_5219",
+    "scope_792",
+    "scope_793",
+    "scope_794",
+    "secondary-report_1600",
+    "secondary-report_1601",
+    "video-segment_507",
+    "video-segment_508",
+    "video-segment_509",
+    "video-segment_510",
+    "video-segment_511",
+    "video-segment_512"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6151,
+    "completion_tokens": 608,
+    "total_tokens": 6759,
+    "estimated_cost_usd": 0.000859,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_249",
+    "allocations": [
+      {
+        "allocation_usd": 130,
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "ad_variant_id": "ad_193"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_192",
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "spend_usd": 593.44,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 21.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 312
+        }
+      },
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "spend_usd": 593.44,
+        "qualifying_outcomes": 38,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 535
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "CTA",
+        "source_id": "outcome-report_5219",
+        "reason": "To further optimize the conversion rate for the pickup placement, testing a more direct action-oriented CTA is recommended.",
+        "proposed_change": "Test 'Order Now' vs 'Install Now'",
+        "ad_variant_id": "ad_193",
+        "reference": "ad_193 CTA performance"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "arms": [
+          "ad_192",
+          "ad_193"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "ad_193 outperformed ad_192 with a lower cost_per_outcome ($15.62 vs $21.19) while maintaining a safe seven_day_uninstall_rate (6.54% vs 5.13%). The comparison established that the 'Install Now' CTA in ad_193 drove higher engagement and conversion compared to the 'Learn More' CTA in ad_192.",
+        "varied": [
+          "CTA"
+        ],
+        "comparison_id": "ab-test_249"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_193 achieved a lower cost_per_outcome of $15.62 compared to ad_192's $21.19.",
+        "source_id": "outcome-report_5219"
+      },
+      {
+        "detail": "seven_day_uninstall_rate for ad_193 is 6.54%, which is within the 10% guardrail.",
+        "source_id": "secondary-report_1601"
+      },
+      {
+        "detail": "Ad limit for ad_193 in scope_792 is $130.",
+        "source_id": "ad-limit_772"
+      }
+    ],
+    "rationale": "Ad_193 is the clear winner based on the analyzed A/B test, delivering a significantly lower cost_per_outcome while remaining well within the seven_day_uninstall_rate guardrail. The 'Install Now' CTA proved more effective than 'Learn More' for this specific Seattle pickup placement. I am allocating the full $130 budget to ad_193 to maximize performance for the reopening."
+  }
+}

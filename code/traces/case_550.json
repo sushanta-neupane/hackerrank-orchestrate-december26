@@ -1,0 +1,176 @@
+{
+  "case_id": "case_550",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 8674.74,
+  "opened_source_ids": [
+    "ab-test_550",
+    "ad_09",
+    "ad_11",
+    "ad_145",
+    "arm_01",
+    "arm_02",
+    "campaign_02",
+    "case_550",
+    "delivery_529",
+    "delivery_530",
+    "outcome-report_1114",
+    "outcome-report_1116",
+    "scope_131",
+    "scope_132",
+    "secondary-report_618",
+    "secondary-report_619"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.11
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7481,
+    "completion_tokens": 695,
+    "total_tokens": 8176,
+    "estimated_cost_usd": 0.001026,
+    "calls": 3,
+    "retries": 2
+  },
+  "final_output": {
+    "case_id": "case_550",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_145",
+        "allocation_usd": 125,
+        "scope": {
+          "scope_id": "scope_131"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_131"
+        },
+        "spend_usd": 864.64,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 91,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 637
+        }
+      },
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_131"
+        },
+        "spend_usd": 864.64,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 154,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 5.36,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 784
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Apply the proposed creative edit adding the opening line regarding holiday pickup availability to ad copy in Twin Cities.",
+        "element": "ad_copy",
+        "ad_variant_id": "ad_145",
+        "reason": "Arm B (ad_145) successfully increased net fulfilled featured Apple units (154 vs 91) while maintaining the late gift fulfillment rate below the 6% guardrail (5.36% <= 6%).",
+        "reference": "Arm B treatment with opening line 'Check holiday pickup availability for this Apple Watch before you order.'",
+        "source_id": "ab-test_550"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "ad_09",
+          "ad_145"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "varied": [
+          "added opening line to existing ad copy: Check holiday pickup availability for this Apple Watch before you order."
+        ],
+        "finding": "Ad variant ad_145 (Arm B) achieved 154 confirmed net fulfilled featured Apple units with a late gift fulfillment rate of 5.36%, outperforming control ad_09 (Arm A) which achieved 91 confirmed outcomes with a late gift fulfillment rate of 5.49%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Eligible placement in Twin Cities with $125 spend cap.",
+        "source_id": "scope_131"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_145 in scope_131: count=154.",
+        "source_id": "outcome-report_1116"
+      },
+      {
+        "source_id": "secondary-report_619",
+        "detail": "late_gift_fulfillment_rate was 42 of 784 over 3 days for ad_145 (5.36% <= 6%)."
+      },
+      {
+        "detail": "A/B comparison showing Arm B (ad_145) with the added copy opening line outperformed control ad_09.",
+        "source_id": "ab-test_550"
+      }
+    ],
+    "rationale": "Fund winning ad variant ad_145 in scope_131 ($125) to maximize confirmed net fulfilled featured Apple units in Twin Cities. Ad_145 outperformed control ad_09 (154 vs 91 outcomes) while satisfying the late gift fulfillment guardrail of 5.36% (<= 6%). The team can successfully apply the proposed creative edit in Twin Cities before the next flight."
+  }
+}

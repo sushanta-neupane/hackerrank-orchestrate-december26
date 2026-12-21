@@ -1,0 +1,148 @@
+{
+  "case_id": "case_87",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20079.85,
+  "opened_source_ids": [
+    "ad-limit_77",
+    "ad_12",
+    "ad_13",
+    "campaign_03",
+    "case_87",
+    "delivery_861",
+    "delivery_862",
+    "outcome-report_1737",
+    "outcome-report_1738",
+    "scope_360",
+    "secondary-report_930",
+    "secondary-report_931"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4251,
+    "completion_tokens": 485,
+    "total_tokens": 4736,
+    "estimated_cost_usd": 0.000619,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_87",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "ad_variant_id": "ad_12",
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "spend_usd": 77.87,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 122
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "spend_usd": 77.87,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 102
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Eligible placement in Seattle. Spend cap $130.",
+        "source_id": "scope_360"
+      },
+      {
+        "detail": "Ad limit $65 for ad_12 in scope_360: Current approved ceiling for this delivery line.",
+        "source_id": "ad-limit_77"
+      },
+      {
+        "source_id": "outcome-report_1737",
+        "detail": "Qualifying outcome report for ad_12 in scope_360: count=13."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_13 in scope_360: count=None.",
+        "source_id": "outcome-report_1738"
+      },
+      {
+        "detail": "seven_day_uninstall_rate was 8 of 102 over 7 days.",
+        "source_id": "secondary-report_931"
+      },
+      {
+        "source_id": "secondary-report_930",
+        "detail": "seven_day_uninstall_rate was 9 of 122 over 7 days."
+      }
+    ],
+    "rationale": "We allocate $65 to ad_12 in scope_360 because it achieved 13 confirmed qualifying outcomes (surpassing the minimum requirement of 11) with a confirmed cost_per_outcome of $5.99 and a safe seven_day_uninstall_rate of 7.84% (meeting the <= 10% guardrail), respecting its $65 ad limit. ad_13 is excluded because its primary outcome status is pending with no confirmed qualifying outcomes. The remaining $65 of the $130 budget is left unallocated due to ad_limit constraints on ad_12 and lack of proven performance on ad_13."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "case_id": "case_372",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20245.05,
+  "opened_source_ids": [
+    "ad_117",
+    "ad_118",
+    "campaign_25",
+    "case_372",
+    "delivery_1672",
+    "delivery_1673",
+    "outcome-report_3515",
+    "outcome-report_3517",
+    "scope_885",
+    "scope_886",
+    "scope_887",
+    "secondary-report_1741",
+    "secondary-report_1742"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4203,
+    "completion_tokens": 298,
+    "total_tokens": 4501,
+    "estimated_cost_usd": 0.000539,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_372",
+    "allocations": [
+      {
+        "allocation_usd": 150,
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_886"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 407
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 550
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_372",
+        "detail": "ad_118 has a significantly lower cost_per_outcome ($4.69) compared to ad_117 ($14.84) while maintaining a return rate of 6%, well within the 10% guardrail."
+      }
+    ],
+    "rationale": "Ad_118 is the most efficient performer with a cost_per_outcome of $4.69, significantly outperforming ad_117's $14.84. Both ads meet the secondary guardrail of a return rate <= 10%, but ad_118's superior efficiency in driving retained orders makes it the optimal choice for the $150 budget allocation in scope_886. The return rate breakdown is critical here, as it ensures the orders are not just paid, but retained, satisfying the campaign's primary success criteria."
+  }
+}

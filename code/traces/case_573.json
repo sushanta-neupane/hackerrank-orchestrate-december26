@@ -1,0 +1,157 @@
+{
+  "case_id": "case_573",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19440.2,
+  "opened_source_ids": [
+    "ad_113",
+    "ad_114",
+    "campaign_24",
+    "case_573",
+    "delivery_2318",
+    "delivery_2319",
+    "outcome-report_4869",
+    "outcome-report_4871",
+    "scope_1339",
+    "scope_1340",
+    "scope_1341",
+    "secondary-report_2335",
+    "secondary-report_2336"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.1
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4761,
+    "completion_tokens": 1653,
+    "total_tokens": 6414,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_573",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "spend_usd": 869.64,
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 492
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "spend_usd": 869.64,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 564
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_573",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project; budget $145, cutoff 2026-02-08, guardrail post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1340",
+        "detail": "Eligible placement in Northeast facebook_feed; max_spend_usd $145."
+      },
+      {
+        "source_id": "outcome-report_4869",
+        "detail": "ad_113 in scope_1340: 204 qualifying outcomes, cost_per_outcome $4.26 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2335",
+        "detail": "ad_113 post_publish_verification_failure_rate 36/492 = 7.32% (confirmed, meets <=10% guardrail)."
+      },
+      {
+        "source_id": "outcome-report_4871",
+        "detail": "ad_114 in scope_1340: 156 qualifying outcomes, cost_per_outcome $5.57 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2336",
+        "detail": "ad_114 post_publish_verification_failure_rate 36/564 = 6.38% (confirmed, meets <=10% guardrail)."
+      },
+      {
+        "source_id": "delivery_2318",
+        "detail": "ad_113 ran in scope_1340 on 2026-01-28, spent $869.64."
+      },
+      {
+        "source_id": "delivery_2319",
+        "detail": "ad_114 ran in scope_1340 on 2026-01-28, spent $869.64."
+      }
+    ],
+    "rationale": "The past delivery (delivery_2318/2319, $869.64 each) provides a confirmed, cutoff-filtered benchmark: ad_113 achieved $4.26 cost_per_outcome with a 7.32% verification failure rate, both confirmed and within guardrails, making it a usable and superior benchmark versus ad_114 ($5.57 CPO). Only scope_1340 (Northeast, facebook_feed) is eligible; scopes 1339 and 1341 have eligible=0 and are excluded. The full $145 budget is allocated to ad_113 in scope_1340, the lowest-cost confirmed performer that satisfies the post_publish_verification_failure_rate <= 10% guardrail, leaving $0 unallocated."
+  }
+}

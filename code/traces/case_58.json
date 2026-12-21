@@ -1,0 +1,181 @@
+{
+  "case_id": "case_58",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20385.81,
+  "opened_source_ids": [
+    "ab-test_58",
+    "ad_131",
+    "ad_132",
+    "ad_184",
+    "arm_01",
+    "arm_02",
+    "campaign_28",
+    "case_58",
+    "delivery_697",
+    "delivery_698",
+    "delivery_699",
+    "outcome-report_1450",
+    "outcome-report_5213",
+    "outcome-report_5215",
+    "scope_241",
+    "scope_242",
+    "scope_243",
+    "secondary-report_795",
+    "secondary-report_796",
+    "secondary-report_797"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5096,
+    "completion_tokens": 753,
+    "total_tokens": 5849,
+    "estimated_cost_usd": 0.00081,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_58",
+    "allocations": [
+      {
+        "allocation_usd": 120,
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 315
+        }
+      },
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 570
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The treatment ad has a pending primary outcome status because the publisher check for both treatment batches is still open at the booking cutoff.",
+        "reference": "A/B comparison arm_02 and outcome report for ad_184",
+        "element": "caption",
+        "ad_variant_id": "ad_184",
+        "source_id": "ab-test_58",
+        "proposed_change": "Wait for the publisher check and settlement of verified first sandbox campaign publication outcomes before allocating spend to ad_184."
+      }
+    ],
+    "comparisons": [
+      {
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "comparison_id": "ab-test_58",
+        "finding": "Incumbent ad_131 has confirmed qualifying outcomes and passed publication verification, whereas treatment ad_184 has a pending outcome status because its publisher check remains open at the booking cutoff.",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "status": "analyzed"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on verified_first_sandbox_campaign_published; budget $120, cutoff 2026-08-28, guardrail first_sandbox_publish_failure_rate <= 10%.",
+        "source_id": "case_58"
+      },
+      {
+        "detail": "Eligible placement in Texas (scope_241) with max spend $120.",
+        "source_id": "scope_241"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_131 in scope_241: count=55.",
+        "source_id": "outcome-report_1450"
+      },
+      {
+        "source_id": "secondary-report_795",
+        "detail": "first_sandbox_publish_failure_rate for ad_131 was 8.89% (28 of 315), meeting the <= 10% guardrail."
+      },
+      {
+        "source_id": "outcome-report_5213",
+        "detail": "Qualifying outcome report for ad_184 in scope_241 has pending outcome status (count=None)."
+      },
+      {
+        "source_id": "ab-test_58",
+        "detail": "A/B comparison ab-test_58 notes publisher check for treatment batches is still open at the booking cutoff."
+      }
+    ],
+    "rationale": "Texas finances the incumbent ad_131 with the full $120 budget because it has confirmed qualifying outcomes (55) and meets the publication failure rate guardrail (8.89% <= 10%). The newer LinkedIn sandbox ad (ad_184) is excluded from funding for this enrollment because its primary outcome status is pending as its publisher check remains open at the booking cutoff. We await final settlement of the publisher check before evaluating treatment delivery for future enrollments."
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "case_id": "case_172",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19774.89,
+  "opened_source_ids": [
+    "ad-limit_88",
+    "ad_75",
+    "ad_76",
+    "campaign_17",
+    "case_172",
+    "delivery_932",
+    "delivery_933",
+    "outcome-report_1901",
+    "outcome-report_1903",
+    "scope_406",
+    "scope_407",
+    "secondary-report_1001",
+    "secondary-report_1002"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.22
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4340,
+    "completion_tokens": 543,
+    "total_tokens": 4883,
+    "estimated_cost_usd": 0.000652,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_172",
+    "allocations": [
+      {
+        "allocation_usd": 77,
+        "scope": {
+          "scope_id": "scope_406"
+        },
+        "ad_variant_id": "ad_76"
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_406"
+        },
+        "spend_usd": 448.88,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 38,
+          "denominator": 244
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_406"
+        },
+        "spend_usd": 533.04,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.93,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 452
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "outcome-report_1903",
+        "source_id": "outcome-report_1903",
+        "element": "ad_copy",
+        "ad_variant_id": "ad_75",
+        "proposed_change": "Revise copy to focus on direct test drive booking rather than 'Learn More' to align with ad_76's successful conversion path.",
+        "reason": "ad_75 currently has zero qualifying outcomes, suggesting the 'Learn More' CTA is not driving test drive attendance."
+      }
+    ],
+    "comparisons": [
+      {
+        "held_fixed": [
+          "scope_406"
+        ],
+        "status": "proposed",
+        "arms": [
+          "ad_75",
+          "ad_76"
+        ],
+        "finding": "ad_75 has zero qualifying outcomes while ad_76 is performing at $12.11 cost_per_outcome. Proposing a creative test for ad_75 to optimize messaging.",
+        "comparison_id": null,
+        "varied": [
+          "ad_75",
+          "ad_76"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_76 is performing at $12.11 cost_per_outcome and meets the dealer_no_show_rate guardrail (15.93% <= 18%).",
+        "source_id": "case_172"
+      },
+      {
+        "detail": "ad_75 has zero qualifying outcomes in scope_406.",
+        "source_id": "outcome-report_1903"
+      },
+      {
+        "detail": "ad_76 is capped at $77 in scope_406.",
+        "source_id": "ad-limit_88"
+      }
+    ],
+    "rationale": "We are allocating $77 to ad_76 as it is the only performing creative meeting the cost_per_outcome objective and dealer_no_show_rate guardrail. ad_75 is excluded from current spend due to zero qualifying outcomes, but we recommend a creative revision to its CTA and copy to test if it can improve performance. $78 remains unallocated due to the current ad limit on ad_76."
+  }
+}

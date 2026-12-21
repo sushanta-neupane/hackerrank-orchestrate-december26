@@ -1,0 +1,132 @@
+{
+  "case_id": "case_179",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19705.7,
+  "opened_source_ids": [
+    "ad_09",
+    "ad_11",
+    "campaign_02",
+    "case_179",
+    "delivery_937",
+    "delivery_938",
+    "outcome-report_1913",
+    "outcome-report_1915",
+    "scope_409",
+    "scope_410",
+    "secondary-report_1006",
+    "secondary-report_1007"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4189,
+    "completion_tokens": 321,
+    "total_tokens": 4510,
+    "estimated_cost_usd": 0.000547,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_179",
+    "allocations": [
+      {
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_409"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_409"
+        },
+        "spend_usd": 870.39,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 198,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 600
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_409"
+        },
+        "spend_usd": 870.39,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 153,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 750
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_09 achieved 198 qualifying outcomes compared to 153 for ad_11 in scope_409, while maintaining a 6% late_gift_fulfillment_rate, meeting the secondary guardrail.",
+        "source_id": "outcome-report_1913"
+      },
+      {
+        "source_id": "case_179",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit; budget $125, cutoff 2026-12-20, guardrail late_gift_fulfillment_rate <= 6%."
+      }
+    ],
+    "rationale": "Ad_09 is selected for the $125 allocation because it delivered a higher volume of qualifying outcomes (198) compared to ad_11 (153) while remaining within the 6% late_gift_fulfillment_rate guardrail. Both ads are eligible in scope_409, and ad_09 demonstrates superior performance in the primary objective."
+  }
+}

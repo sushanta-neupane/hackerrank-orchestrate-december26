@@ -1,0 +1,18 @@
+# Claims Ledger — What Is Proven vs. Not Claimed
+
+## What We Claim as Proven (Directly Measured in This Repo)
+
+1. **Exact deterministic match on public sample core fields:** **37 / 37** exact match against `dataset/sample_output.csv` on `allocations_json`, `unallocated_budget_usd`, and `decision_metrics_json` (`code/evaluation/sample_eval.py`).
+2. **Contract & invariant compliance on all 500 scored rows:** **500 / 500** rows pass `validate_csv_file` and `validate_case_output` with **0 contract errors** (`UTF-8`, `LF` line endings, exact 1-to-1 `case_id` ordering, budget reconciliation within `1e-6`, inclusive guardrails, confirmed `0` vs pending `null`, strict `reported_on <= as_of` cutoff).
+3. **Zero fallbacks & 100% citation grounding on the submitted run:** **500 / 500 PASS** in `code/evaluation/evaluation.md` (**442** first-try gate passes, **58** recovered via gate diff feedback, **0** deterministic fallbacks). Every cited `source_id` in `evidence_refs_json`, `creative_recommendations_json`, and analyzed `comparisons_json` was opened by a tool call in that case's trace.
+4. **Adversarial evaluator sensitivity:** `tests/test_evaluator_adversarial.py` proves `code/evaluation/main.py` fails on planted swapped allocations, fabricated unopened citations, blank/dropped rationales, and pending metrics mutated to `0`.
+5. **Byte-identical offline reproducibility:** `python3 code/main.py --replay code/traces --requests dataset/marketing_requests.csv --out out/replay_verify.csv` reproduces `output.csv` with identical SHA-256 (`1f21d1c536fca4620b5bf530d672709a7c6cf8cb966ca844c83868e19cb6c973`) and zero API calls.
+6. **Transparent token & cost accounting:** **1,176** model calls, **3,543,102** total tokens (**7,086.2**/request), **\$1.429326** list-price estimate (**\$0.002859**/request), and **\$0.00** net out-of-pocket spend (Gemini free tier + Cerebras promotional credits; Cerebras dashboard subtotal including retried attempts was \$1.12 covered by credits).
+
+## What We Explicitly Do NOT Claim as Proven
+
+1. **Hidden golden-set accuracy on free-text columns:** We do not have hidden ground-truth labels for the 500 scored requests; exactness of subjective prose in `rationale`, `creative_recommendations_json`, and `comparisons_json` is not provably 100% against the hidden judge.
+2. **Pixel-level image/video vision inspection:** `inspect_ad_media` inspects local file metadata and JPEG dimensions rather than sending raw image pixels or video frames to a multimodal vision endpoint. Creative recommendations are grounded in `ads.sqlite` copy/metadata, `video_segment_metrics.sqlite` millisecond retention windows, `ab_tests.sqlite`, and campaign briefs — not raw pixel inspection.
+3. **Independent model arithmetic without canonical guidance:** `get_case_dossier` returns pre-computed `canonical_allocations` alongside `decision_metrics` so the model spends its context on creative/A/B synthesis and rationale while `code/guards/gate.py` enforces exact numerical compliance. Our 88.4% first-try gate pass rate measures structured schema, citation, and synthesis adherence rather than unassisted LLM optimization math.
+4. **Cross-run live determinism:** Live API calls across multiple providers/models (`gemini-*` and `cerebras/qwen-3.8-27b`) are not byte-identical across fresh runs; determinism guarantees apply to `code/domain/` calculations and `--replay` reconstruction.
+5. **Comparative model superiority:** Because models were routed sequentially by free-tier RPD quota exhaustion rather than randomized A/B assignment, we do not claim one provider/model is strictly more accurate than another.

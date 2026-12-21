@@ -1,0 +1,175 @@
+{
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 18118.23,
+  "opened_source_ids": [
+    "ab-test_127",
+    "ad-limit_795",
+    "ad-limit_796",
+    "ad_151",
+    "ad_196",
+    "ad_197",
+    "arm_01",
+    "arm_02",
+    "campaign_06",
+    "case_127",
+    "delivery_2018",
+    "delivery_2019",
+    "outcome-report_5226",
+    "outcome-report_5227",
+    "scope_1122",
+    "scope_1123",
+    "secondary-report_2080",
+    "secondary-report_2081",
+    "video-segment_531",
+    "video-segment_532",
+    "video-segment_533",
+    "video-segment_534",
+    "video-segment_535",
+    "video-segment_536"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6131,
+    "completion_tokens": 790,
+    "total_tokens": 6921,
+    "estimated_cost_usd": 0.00093,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_127",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_197",
+        "allocation_usd": 145,
+        "scope": {
+          "scope_id": "scope_1122"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_196",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 31.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 340
+        }
+      },
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 23.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 372
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "varied": [
+          "CTA button (Learn More vs Shop Now) and video segment/presentation presentation detail."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "arms": [
+          "ad_196",
+          "ad_197"
+        ],
+        "status": "analyzed",
+        "finding": "Ad variant ad_197 (CTA: Shop Now) achieved a lower cost per outcome ($23.07 vs $31.57) and a lower number transfer failure rate (6.45% vs 7.35%) compared to ad_196 (CTA: Learn More), while holding the audience, placement, delivery dates, and offer fixed.",
+        "comparison_id": "ab-test_127"
+      },
+      {
+        "arms": [
+          "ad_197",
+          "ad_151"
+        ],
+        "held_fixed": [
+          "Audience (Dallas–Fort Worth households), placement (Instagram feed), offer, destination, and four-line bring-your-phone proposition."
+        ],
+        "finding": "Propose testing video variant ad_197 against static image ad_151 (with CTA Shop Now / static bring-your-phone asset) to measure whether video engagement lifts four-line switch rates in Dallas–Fort Worth.",
+        "comparison_id": null,
+        "varied": [
+          "Creative format (video ad_197 vs static ad_151)"
+        ],
+        "status": "proposed"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_197 achieved cost_per_outcome of $23.07 and number_transfer_failure_rate of 6.45% (<= 10%), meeting all guardrails.",
+        "source_id": "outcome-report_5227"
+      },
+      {
+        "source_id": "ad-limit_796",
+        "detail": "Ad limit for ad_197 in scope_1122 permits max spend of $145."
+      }
+    ],
+    "rationale": "Ad variant ad_197 outperforms ad_196 in the Dallas–Fort Worth scope (scope_1122) with a lower cost per outcome ($23.07 vs. $31.57) and a lower number transfer failure rate (6.45% vs. 7.35%), both well within the 10% secondary guardrail. Therefore, the full available budget of $145 is allocated to ad_197, while ad_196 is excluded due to higher CPO. A clean A/B test comparing video ad_197 against static ad_151 is proposed for the rollout-ready creative."
+  }
+}

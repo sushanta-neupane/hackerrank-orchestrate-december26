@@ -1,0 +1,154 @@
+{
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-17",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19433.62,
+  "opened_source_ids": [
+    "ab-test_85",
+    "ad_174",
+    "ad_97",
+    "ad_98",
+    "arm_01",
+    "arm_02",
+    "campaign_21",
+    "case_85",
+    "delivery_654",
+    "delivery_655",
+    "outcome-report_1364",
+    "outcome-report_1366",
+    "scope_213",
+    "scope_214",
+    "secondary-report_748",
+    "secondary-report_749"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4866,
+    "completion_tokens": 583,
+    "total_tokens": 5449,
+    "estimated_cost_usd": 0.00072,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_85",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_97"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 9.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 665
+        }
+      },
+      {
+        "ad_variant_id": "ad_174",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "varied": [
+          "Added an opening line to the existing ad copy."
+        ],
+        "comparison_id": "ab-test_85",
+        "finding": "Arm B (ad_174) achieved a lower cost_per_outcome ($3.24 vs $5.68), but its secondary seven_day_uninstall_rate is pending and does not settle until 2026-10-22 (after the as-of cutoff of 2026-10-17 and decision deadline). Therefore, the team cannot apply the proposed creative edit in Colorado before the next flight / decision deadline under verified confirmed metrics.",
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_85",
+        "detail": "ad_97 in scope_213 meets confirmed seven_day_uninstall_rate guardrail (9.47% <= 10%) with confirmed cost_per_outcome of $5.68."
+      },
+      {
+        "detail": "ad_174 seven_day_uninstall_rate is pending (settles 2026-10-22), making it ineligible before the decision deadline.",
+        "source_id": "case_85"
+      },
+      {
+        "detail": "Controlled A/B test comparison between Arm A (ad_97) and Arm B (ad_174).",
+        "source_id": "ab-test_85"
+      }
+    ],
+    "rationale": "Fund ad_97 in scope_213 with the full $130 budget because it meets the confirmed secondary guardrail (9.47% <= 10%) and has a confirmed primary cost_per_outcome. Exclude ad_174 because its secondary seven_day_uninstall_rate is pending and does not settle until 2026-10-22, which is past the decision deadline of 2026-10-21. Consequently, the team cannot apply the proposed creative edit in Colorado before the next flight."
+  }
+}

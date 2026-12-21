@@ -1,0 +1,141 @@
+{
+  "case_id": "case_485",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-23",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "elapsed_ms": 15597.89,
+  "opened_source_ids": [
+    "ad_46",
+    "ad_47",
+    "campaign_10",
+    "case_485",
+    "delivery_2283",
+    "delivery_2284",
+    "outcome-report_4795",
+    "outcome-report_4797",
+    "scope_1314",
+    "scope_1315",
+    "scope_1316",
+    "secondary-report_2305",
+    "secondary-report_2306"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.1
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4204,
+    "completion_tokens": 408,
+    "total_tokens": 4612,
+    "estimated_cost_usd": 0.000875,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_485",
+    "allocations": [
+      {
+        "allocation_usd": 120,
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "ad_variant_id": "ad_46"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "spend_usd": 383.76,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 147
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "spend_usd": 383.76,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 196
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download; budget $120, cutoff 2026-08-23, guardrail failed_guide_delivery_rate <= 8%.",
+        "source_id": "case_485"
+      },
+      {
+        "detail": "Eligible placement in Northeast. Spend cap $120.",
+        "source_id": "scope_1315"
+      },
+      {
+        "source_id": "outcome-report_4795",
+        "detail": "ad_46 achieved lower cost_per_outcome ($4.80 vs $6.00) in scope_1315."
+      },
+      {
+        "detail": "failed_guide_delivery_rate for ad_46 was 4.08%, satisfying guardrail <= 8%.",
+        "source_id": "secondary-report_2305"
+      }
+    ],
+    "rationale": "Past historical reports from unassigned scopes or past campaigns do not supersede active cutoff-verified case evidence. For this campaign, ad_46 achieves a lower cost per outcome ($4.80 vs. $6.00 for ad_47) in eligible scope_1315 while satisfying the secondary guardrail (failed delivery rate of 4.08% <= 8%). Therefore, the full $120 budget is allocated to ad_46 in scope_1315."
+  }
+}

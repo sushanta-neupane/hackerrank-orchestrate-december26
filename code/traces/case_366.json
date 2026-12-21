@@ -1,0 +1,163 @@
+{
+  "case_id": "case_366",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19529.48,
+  "opened_source_ids": [
+    "ad-limit_106",
+    "ad_28",
+    "ad_29",
+    "campaign_06",
+    "case_366",
+    "delivery_1101",
+    "delivery_1102",
+    "outcome-report_2290",
+    "outcome-report_2291",
+    "scope_517",
+    "scope_518",
+    "secondary-report_1170",
+    "secondary-report_1171"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4402,
+    "completion_tokens": 543,
+    "total_tokens": 4945,
+    "estimated_cost_usd": 0.000657,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_366",
+    "allocations": [
+      {
+        "allocation_usd": 72,
+        "scope": {
+          "scope_id": "scope_517"
+        },
+        "ad_variant_id": "ad_29"
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_517"
+        },
+        "spend_usd": 518.6,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 635
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_517"
+        },
+        "spend_usd": 615.8,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 530
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The current cohort for ad_28 has a settled count of zero qualifying outcomes, necessitating a creative revision.",
+        "source_id": "outcome-report_2291",
+        "reference": "outcome-report_2291",
+        "element": "ad_copy",
+        "proposed_change": "Update copy to emphasize the 'unlocked' phone requirement and the 7-day activation window more clearly, as current performance is zero outcomes.",
+        "ad_variant_id": "ad_28"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "varied": [
+          "ad_copy",
+          "cta"
+        ],
+        "comparison_id": null,
+        "held_fixed": [
+          "scope_517"
+        ],
+        "finding": "ad_29 is performing with a confirmed cost_per_outcome of 10.26 USD, while ad_28 has zero qualifying outcomes. ad_29 is within the number_transfer_failure_rate guardrail.",
+        "arms": [
+          "ad_28",
+          "ad_29"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_29 has a confirmed cost_per_outcome of 10.26 USD and meets the number_transfer_failure_rate guardrail (7.55% <= 10%).",
+        "source_id": "outcome-report_2290"
+      },
+      {
+        "detail": "ad_28 has zero qualifying outcomes in the current cohort.",
+        "source_id": "outcome-report_2291"
+      },
+      {
+        "detail": "ad_29 is capped at 72 USD in scope_517.",
+        "source_id": "ad-limit_106"
+      }
+    ],
+    "rationale": "We are allocating the remaining $72 to ad_29 in scope_517, as it is the only ad with confirmed qualifying outcomes and it remains within the number_transfer_failure_rate guardrail. ad_28 is excluded from further spend due to zero qualifying outcomes. Per the account note, we are recommending a creative revision for ad_28 to address the lack of conversions."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "case_id": "case_418",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20308.41,
+  "opened_source_ids": [
+    "ad-limit_109",
+    "ad_71",
+    "ad_72",
+    "campaign_16",
+    "case_418",
+    "delivery_1139",
+    "delivery_1140",
+    "outcome-report_2375",
+    "outcome-report_2377",
+    "scope_542",
+    "scope_543",
+    "secondary-report_1208",
+    "secondary-report_1209"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.22
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4320,
+    "completion_tokens": 348,
+    "total_tokens": 4668,
+    "estimated_cost_usd": 0.000571,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_418",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_542"
+        },
+        "allocation_usd": 150,
+        "ad_variant_id": "ad_72"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_542"
+        },
+        "spend_usd": 71.84,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 119
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_543"
+        },
+        "spend_usd": 71.84,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 113
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_72 has a lower cost_per_outcome ($3.78) compared to ad_71 ($7.18) and meets the secondary guardrail (7.56% <= 10%).",
+        "source_id": "case_418"
+      },
+      {
+        "detail": "ad_72 has 19 qualifying outcomes, exceeding the requirement of 8.",
+        "source_id": "outcome-report_2377"
+      },
+      {
+        "detail": "ad_71 is capped at $75 by ad-limit_109, limiting its scalability.",
+        "source_id": "ad-limit_109"
+      }
+    ],
+    "rationale": "Ad_72 is the clear performer with a significantly lower cost_per_outcome ($3.78 vs $7.18) and 19 confirmed outcomes, well above the 8-outcome threshold. Ad_71 is constrained by a $75 spend limit and higher costs, making it less efficient for the remaining $150 budget. Therefore, the full $150 is allocated to ad_72 to maximize verified in-store purchases."
+  }
+}

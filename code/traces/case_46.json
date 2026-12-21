@@ -1,0 +1,146 @@
+{
+  "case_id": "case_46",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-11",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20351.92,
+  "opened_source_ids": [
+    "ad_58",
+    "ad_61",
+    "campaign_13",
+    "case_46",
+    "delivery_1960",
+    "delivery_1961",
+    "outcome-report_4120",
+    "outcome-report_4122",
+    "scope_1081",
+    "scope_1082",
+    "scope_1083",
+    "secondary-report_2029",
+    "secondary-report_2030"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4167,
+    "completion_tokens": 509,
+    "total_tokens": 4676,
+    "estimated_cost_usd": 0.00062,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_46",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "allocation_usd": 135,
+        "ad_variant_id": "ad_58"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "spend_usd": 310.15,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 240
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "spend_usd": 310.15,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 255
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Keep concise 2-line copy (\"Schedule a test post \\n Open on the calendar\") which outperformed the 3-line checklist variant.",
+        "element": "ad_copy",
+        "reason": "Ad ad_58 achieved a lower cost_per_outcome ($4.14 vs $5.64) than ad_61 in scope_1082 while satisfying the failure rate guardrail.",
+        "ad_variant_id": "ad_58",
+        "reference": "delivery_1963 / outcome-report_4120 / outcome-report_4122",
+        "source_id": "case_46"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4120",
+        "detail": "ad_58 achieved cost_per_outcome of $4.14 with failure rate 10.42% (<=12%) in scope_1082."
+      },
+      {
+        "detail": "ad_61 achieved cost_per_outcome of $5.64 with failure rate 9.8% in scope_1082.",
+        "source_id": "outcome-report_4122"
+      },
+      {
+        "detail": "Scope scope_1082 has a max spend limit of $135.",
+        "source_id": "case_46"
+      }
+    ],
+    "rationale": "Ad variant ad_58 outperforms ad_61 on cost per first confirmed cross-post ($4.14 vs $5.64) while maintaining a safe two-channel publication failure rate of 10.42% (below the 12% guardrail). Past reports from delivery_1963 confirm ad_58's historical efficiency and reliability in US Eastern. The entire $135 budget is allocated to ad_58 in scope_1082."
+  }
+}

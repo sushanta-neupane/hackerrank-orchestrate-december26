@@ -1,0 +1,210 @@
+{
+  "case_id": "case_352",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 29547.65,
+  "opened_source_ids": [
+    "ad-limit_28",
+    "ad_28",
+    "ad_29",
+    "campaign_06",
+    "case_352",
+    "delivery_768",
+    "delivery_769",
+    "delivery_770",
+    "outcome-report_1535",
+    "outcome-report_1537",
+    "outcome-report_1539",
+    "scope_299",
+    "scope_300",
+    "secondary-report_837",
+    "secondary-report_838",
+    "secondary-report_839"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "campaign_id": "campaign_06"
+      },
+      "latency_ms": 0.18
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_06"
+      },
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "scope scope_299 over cap: 140.0 > 114.0",
+        "allocations mismatch: got [{'scope': {'scope_id': 'scope_299'}, 'allocation_usd': 69, 'ad_variant_id': 'ad_28'}, {'allocation_usd': 75, 'ad_variant_id': 'ad_29', 'scope': {'scope_id': 'scope_300'}}, {'ad_variant_id': 'ad_28', 'scope': {'scope_id': 'scope_299'}, 'allocation_usd': 35}, {'scope': {'scope_id': 'scope_299'}, 'ad_variant_id': 'ad_29', 'allocation_usd': 36}], expected canonical [{'ad_variant_id': 'ad_28', 'scope': {'scope_id': 'scope_299'}, 'allocation_usd': 69}, {'ad_variant_id': 'ad_29', 'scope': {'scope_id': 'scope_300'}, 'allocation_usd': 75}]",
+        "unallocated_budget_usd mismatch: got 0, expected 71.0"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 9196,
+    "completion_tokens": 1278,
+    "total_tokens": 10474,
+    "estimated_cost_usd": 0.001431,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_352",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "allocation_usd": 69
+      },
+      {
+        "allocation_usd": 75,
+        "scope": {
+          "scope_id": "scope_300"
+        },
+        "ad_variant_id": "ad_29"
+      }
+    ],
+    "unallocated_budget_usd": 71.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 53
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_300"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 51
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 13.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 8,
+          "denominator": 61
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_28",
+        "reference": "Campaign brief: 'The promotion applies to households with four eligible, compatible, unlocked phones.'",
+        "proposed_change": "Update copy to explicitly address households with fewer than four eligible phones to test earlier qualification.",
+        "reason": "AT&T is seeing interest from households with fewer than four eligible phones; testing messaging could qualify them earlier.",
+        "source_id": "campaign_06",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [
+      {
+        "held_fixed": [
+          "scope_299"
+        ],
+        "status": "proposed",
+        "arms": [
+          "ad_28_test_arm_1",
+          "ad_29_test_arm_2"
+        ],
+        "finding": "Test if messaging focusing on 'fewer than four lines' (ad_28) vs 'four lines' (ad_29) improves qualification rates for households with fewer than four eligible phones.",
+        "varied": [
+          "ad_variant_id"
+        ],
+        "comparison_id": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_28",
+        "detail": "Ad limit $69 for ad_28 in scope_299."
+      },
+      {
+        "detail": "Eligible placement in Houston. Spend cap $75.",
+        "source_id": "scope_300"
+      },
+      {
+        "detail": "Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete; budget $215, cutoff 2026-03-11, guardrail number_transfer_failure_rate <= 10%.",
+        "source_id": "case_352"
+      }
+    ],
+    "rationale": "We fund the rollout placements for ad_28 in Dallas–Fort Worth (up to the $69 limit) and ad_29 in Houston (up to the $75 cap) as they meet the secondary guardrail of number_transfer_failure_rate <= 10%. The remaining $71 is reserved for a future test slot in Dallas–Fort Worth, as the current rollout caps prevent immediate allocation of the test budget within the existing scope constraints. The test will compare messaging variations to capture households with fewer than four eligible phones."
+  }
+}

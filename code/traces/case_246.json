@@ -1,0 +1,197 @@
+{
+  "case_id": "case_246",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 21157.82,
+  "opened_source_ids": [
+    "ab-test_246",
+    "ad-limit_855",
+    "ad-limit_856",
+    "ad_137",
+    "ad_206",
+    "ad_207",
+    "arm_01",
+    "arm_02",
+    "campaign_29",
+    "case_246",
+    "delivery_2113",
+    "delivery_2114",
+    "outcome-report_5246",
+    "outcome-report_5247",
+    "scope_1190",
+    "scope_1191",
+    "secondary-report_2161",
+    "secondary-report_2162",
+    "video-segment_591",
+    "video-segment_592",
+    "video-segment_593",
+    "video-segment_594",
+    "video-segment_595",
+    "video-segment_596"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "case_id": "case_246"
+      },
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_29"
+      },
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6018,
+    "completion_tokens": 736,
+    "total_tokens": 6754,
+    "estimated_cost_usd": 0.000896,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_246",
+    "allocations": [
+      {
+        "allocation_usd": 125,
+        "scope": {
+          "scope_id": "scope_1190"
+        },
+        "ad_variant_id": "ad_207"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_206",
+        "scope": {
+          "scope_id": "scope_1190"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 402
+        }
+      },
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1190"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 414
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "campaign_29",
+        "element": "ad_copy",
+        "proposed_change": "Test ad_copy from ad_137 ('Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs.') against current ad_207 copy.",
+        "reference": "ad_137 copy",
+        "ad_variant_id": "ad_207",
+        "reason": "To determine if a more benefit-oriented copy improves conversion over the current instructional copy while keeping the high-performing CTA fixed."
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "ad_206",
+          "ad_207"
+        ],
+        "finding": "ad_207 outperformed ad_206 with a lower cost_per_outcome (11.27 vs 15.26) while maintaining a safe failure rate (8.7% vs 8.96%). The primary difference was the CTA (Sign Up vs Open the starter exercise).",
+        "comparison_id": "ab-test_246",
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination"
+        ],
+        "status": "analyzed"
+      },
+      {
+        "comparison_id": null,
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "destination"
+        ],
+        "finding": "Proposing a test between the current winner (ad_207) and ad_137 to isolate the impact of the ad copy on conversion rates.",
+        "status": "proposed",
+        "arms": [
+          "ad_207",
+          "ad_137"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_207 achieved a lower cost_per_outcome of 11.27 compared to 15.26 for ad_206. Both are within the 12% failure rate guardrail.",
+        "source_id": "outcome-report_5247"
+      },
+      {
+        "source_id": "ad-limit_856",
+        "detail": "The Northeast scope (scope_1190) has a $125 limit for the approved package. ad_207 is the winner of the analyzed A/B test."
+      }
+    ],
+    "rationale": "Ad_207 is the clear winner of the analyzed A/B test, delivering a lower cost_per_outcome of 11.27 while remaining well within the 12% failure rate guardrail. I am allocating the full $125 budget to ad_207 to maximize outcomes in the Northeast region. A follow-up test is proposed to compare the ad copy of the winner (ad_207) against ad_137 to further optimize performance."
+  }
+}

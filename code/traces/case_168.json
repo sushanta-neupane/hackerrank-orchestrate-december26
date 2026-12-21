@@ -1,0 +1,146 @@
+{
+  "case_id": "case_168",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 12652.37,
+  "opened_source_ids": [
+    "ad-limit_87",
+    "ad_28",
+    "ad_29",
+    "campaign_06",
+    "case_168",
+    "delivery_929",
+    "delivery_930",
+    "outcome-report_1893",
+    "outcome-report_1895",
+    "scope_404",
+    "scope_405",
+    "secondary-report_998",
+    "secondary-report_999"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6907,
+    "completion_tokens": 508,
+    "total_tokens": 7415,
+    "estimated_cost_usd": 0.000894,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_168",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_404"
+        },
+        "ad_variant_id": "ad_29",
+        "allocation_usd": 72
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_404"
+        },
+        "spend_usd": 470.7,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 254
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_404"
+        },
+        "spend_usd": 558.95,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 318
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "outcome-report_1895",
+        "reference": "ad_28 ad_copy and outcome-report_1895",
+        "element": "ad_copy",
+        "reason": "ad_28 has a settled count of zero qualifying outcomes, satisfying the account note condition to recommend a follow-up creative test.",
+        "proposed_change": "Revise creative to feature clear switch compatibility steps and proactive clarity on phone unlocking before transfer.",
+        "ad_variant_id": "ad_28"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_29 has confirmed cost_per_outcome of $9.32 and a compliant secondary transfer failure rate of 7.55% (limit 10%), with an active ad limit ceiling of $72 in scope_404.",
+        "source_id": "ad-limit_87"
+      },
+      {
+        "source_id": "outcome-report_1895",
+        "detail": "ad_28 has a settled count of zero qualifying outcomes in scope_404 (spend $470.7, transfer failure rate 7.87%)."
+      },
+      {
+        "detail": "Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero.",
+        "source_id": "case_168"
+      }
+    ],
+    "rationale": "We fund ad_29 at its maximum allowed cap of $72 in scope_404 because it delivered 60 qualifying outcomes at an efficient cost per outcome of $9.32 while keeping its transfer failure rate well below the 10% guardrail. We exclude ad_28 from further budget allocation because its current cohort has a settled count of zero qualifying outcomes, but in accordance with the account note, we recommend a follow-up creative test for ad_28 with revised copy. The remaining $73 of budget is left unallocated."
+  }
+}

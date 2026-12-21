@@ -1,0 +1,172 @@
+{
+  "case_id": "case_250",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-16",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 18508.87,
+  "opened_source_ids": [
+    "ab-test_250",
+    "ad_161",
+    "ad_54",
+    "ad_55",
+    "arm_01",
+    "arm_02",
+    "campaign_12",
+    "case_250",
+    "delivery_596",
+    "delivery_597",
+    "outcome-report_1248",
+    "outcome-report_1250",
+    "scope_175",
+    "scope_176",
+    "secondary-report_688",
+    "secondary-report_689"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4917,
+    "completion_tokens": 649,
+    "total_tokens": 5566,
+    "estimated_cost_usd": 0.000752,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_250",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "spend_usd": 291.06,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 208
+        }
+      },
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "spend_usd": 291.06,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 19.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 110
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "ab-test_250",
+        "element": "Opening line and CTA",
+        "ad_variant_id": "ad_161",
+        "reason": "This combination demonstrated superior efficiency in the Northeast, successfully driving qualified demos while meeting the no-show guardrail.",
+        "proposed_change": "Apply the 'See which team owns a charge before your next AI-spend review' opening and 'See Details' CTA to other regional campaigns.",
+        "source_id": "ab-test_250"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "ab-test_250",
+        "arms": [
+          "ad_54",
+          "ad_161"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "varied": [
+          "opening line of ad copy",
+          "CTA"
+        ],
+        "status": "analyzed",
+        "finding": "The creative edit (adding an opening line focusing on 'before your next AI-spend review' and changing the CTA to 'See Details') significantly improved performance, reducing cost_per_outcome from $8.82 (ad_54) to $3.88 (ad_161) while maintaining a qualified_demo_no_show_rate of 19.09% (below the 20% limit)."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_250",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo; budget $130, cutoff 2026-01-16, guardrail qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "detail": "A/B comparison showing ad_161 outperformed ad_54 in cost_per_outcome.",
+        "source_id": "ab-test_250"
+      },
+      {
+        "detail": "Eligible placement in Northeast. Spend cap $130.",
+        "source_id": "scope_175"
+      }
+    ],
+    "rationale": "Ad_161 is the clear winner, achieving a $3.88 cost_per_outcome compared to $8.82 for the control (ad_54), while remaining within the 20% no-show guardrail. The creative edit—specifically the proactive opening line and the 'See Details' CTA—is the driver of this improvement. We recommend scaling this creative pattern to other regions, as it effectively converts finance leads interested in AI spend visibility."
+  }
+}

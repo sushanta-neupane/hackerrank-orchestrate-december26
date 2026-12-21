@@ -1,0 +1,168 @@
+{
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 30576.21,
+  "opened_source_ids": [
+    "ab-test_479",
+    "ad_117",
+    "ad_118",
+    "ad_181",
+    "arm_01",
+    "arm_02",
+    "campaign_25",
+    "case_479",
+    "delivery_675",
+    "delivery_676",
+    "outcome-report_1406",
+    "outcome-report_1408",
+    "scope_227",
+    "scope_228",
+    "secondary-report_770",
+    "secondary-report_771"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4918,
+    "completion_tokens": 666,
+    "total_tokens": 5584,
+    "estimated_cost_usd": 0.000759,
+    "calls": 2,
+    "retries": 1
+  },
+  "final_output": {
+    "case_id": "case_479",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "allocation_usd": 150,
+        "ad_variant_id": "ad_181"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "spend_usd": 1109.88,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 9.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 472
+        }
+      },
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "spend_usd": 1109.88,
+        "qualifying_outcomes": 189,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 618
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The A/B test confirmed that the copy variation in ad_181 resulted in a lower cost_per_outcome (5.87) compared to the control (10.28) while meeting the return rate guardrail.",
+        "source_id": "ab-test_479",
+        "proposed_change": "Retain the current copy used in ad_181 as it outperformed the control in the A/B test.",
+        "reference": "ab-test_479",
+        "ad_variant_id": "ad_181",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [
+      {
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "status": "analyzed",
+        "finding": "Arm B (ad_181) demonstrated superior performance in cost_per_outcome (5.87) compared to Arm A (ad_117, 10.28) while maintaining a return rate of 8.74%, which is well within the 10% guardrail.",
+        "comparison_id": "ab-test_479",
+        "varied": [
+          "opening line of ad copy"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "A/B test comparing ad_117 and ad_181 in California (scope_227) showed ad_181 had a lower cost_per_outcome (5.87) and met the return rate guardrail (8.74%).",
+        "source_id": "ab-test_479"
+      },
+      {
+        "source_id": "case_479",
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order; budget $150, cutoff 2026-07-17, guardrail eligible_soundgear_clips_return_rate <= 10%."
+      }
+    ],
+    "rationale": "Ad_181 is the optimal choice for California (scope_227) as it achieved a lower cost_per_outcome (5.87) compared to the control (10.28) while maintaining a return rate of 8.74%, which satisfies the 10% guardrail. The team can proceed with this creative edit as it is proven to be effective and compliant with the campaign's performance and return rate requirements. The full $150 budget is allocated to this high-performing variant."
+  }
+}

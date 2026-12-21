@@ -1,0 +1,201 @@
+{
+  "case_id": "case_526",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 16726.62,
+  "opened_source_ids": [
+    "ad-limit_406",
+    "ad-limit_407",
+    "ad_97",
+    "ad_98",
+    "campaign_21",
+    "case_526",
+    "delivery_1821",
+    "delivery_1822",
+    "delivery_1823",
+    "outcome-report_3826",
+    "outcome-report_3828",
+    "outcome-report_3830",
+    "scope_990",
+    "scope_991",
+    "secondary-report_1890",
+    "secondary-report_1891",
+    "secondary-report_1892"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.18
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5291,
+    "completion_tokens": 2446,
+    "total_tokens": 7737,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_526",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_990"
+        },
+        "allocation_usd": 65
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_991"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_990"
+        },
+        "spend_usd": 903.87,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.91,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 834
+        }
+      },
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_990"
+        },
+        "spend_usd": 903.87,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 561
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_991"
+        },
+        "spend_usd": 960.41,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 17.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 352
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_526",
+        "detail": "Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, guardrail seven_day_uninstall_rate <= 10%, cutoff 2026-10-15."
+      },
+      {
+        "source_id": "scope_990",
+        "detail": "Colorado facebook_feed, eligible, max spend $65."
+      },
+      {
+        "source_id": "scope_991",
+        "detail": "Texas facebook_feed, eligible, max spend $35."
+      },
+      {
+        "source_id": "outcome-report_3828",
+        "detail": "ad_97 in scope_990: 154 qualifying outcomes, CPO $5.87 (best in case)."
+      },
+      {
+        "source_id": "secondary-report_1891",
+        "detail": "ad_97 in scope_990: seven_day_uninstall_rate 33/561 = 5.88%, meets <=10% guardrail."
+      },
+      {
+        "source_id": "ad-limit_407",
+        "detail": "Ad limit $65 for ad_97 in scope_990: placement approval."
+      },
+      {
+        "source_id": "delivery_1822",
+        "detail": "ad_97 ran in scope_990 on 2026-09-17, spent $903.87."
+      },
+      {
+        "source_id": "outcome-report_3830",
+        "detail": "ad_98 in scope_991: 55 qualifying outcomes, CPO $17.46."
+      },
+      {
+        "source_id": "secondary-report_1892",
+        "detail": "ad_98 in scope_991: seven_day_uninstall_rate 22/352 = 6.25%, meets <=10% guardrail."
+      },
+      {
+        "source_id": "delivery_1823",
+        "detail": "ad_98 ran in scope_991 on 2026-09-17, spent $960.41."
+      }
+    ],
+    "rationale": "ad_97 is the creative the performance deck credits: it delivers the lowest cost per fulfilled first app order ($5.87) with the strongest uninstall rate (5.88%) in scope_990 (Colorado), so it receives the full $65 scope cap. In scope_991 (Texas), ad_98 is the only variant with confirmed delivery-level results (CPO $17.46, uninstall 6.25%, both within guardrails), so it receives the $35 scope cap. ad_98 in scope_990 is excluded because ad_97 strictly dominates it on both primary and secondary metrics. $30 remains unallocated as no additional eligible scope or ad-limit room exists."
+  }
+}

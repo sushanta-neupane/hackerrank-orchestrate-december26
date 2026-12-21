@@ -1,0 +1,167 @@
+{
+  "case_id": "case_219",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 15748.08,
+  "opened_source_ids": [
+    "ab-test_219",
+    "ad_12",
+    "ad_13",
+    "ad_146",
+    "arm_01",
+    "arm_02",
+    "campaign_03",
+    "case_219",
+    "delivery_539",
+    "delivery_540",
+    "outcome-report_1134",
+    "outcome-report_1136",
+    "scope_137",
+    "scope_138",
+    "scope_139",
+    "secondary-report_629",
+    "secondary-report_630"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "case_id": "case_219"
+      },
+      "latency_ms": 0.18
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_03"
+      },
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5032,
+    "completion_tokens": 617,
+    "total_tokens": 5649,
+    "estimated_cost_usd": 0.00075,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_219",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_13"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "spend_usd": 880.16,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 88,
+          "denominator": 1008
+        }
+      },
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "spend_usd": 528.08,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 400
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "caption",
+        "proposed_change": "Retain original caption.",
+        "reason": "The new caption variant (ad_146) resulted in a higher cost_per_outcome ($11.00) compared to the incumbent (ad_13, $8.46).",
+        "reference": "ab-test_219",
+        "ad_variant_id": "ad_13",
+        "source_id": "ab-test_219"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "ab-test_219",
+        "finding": "The incumbent (ad_13) achieved a lower cost_per_outcome ($8.46) compared to the new caption variant (ad_146, $11.00) while maintaining a safe seven_day_uninstall_rate (8.73% vs 8.0%). The new caption did not improve performance.",
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "status": "analyzed",
+        "varied": [
+          "The incumbent retains the original first sentence.",
+          "The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence."
+        ],
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Primary metric cost_per_outcome for ad_13 is $8.46, which is lower than ad_146 ($11.00). Both meet the seven_day_uninstall_rate guardrail.",
+        "source_id": "case_219"
+      },
+      {
+        "detail": "A/B test results comparing incumbent ad_13 and variant ad_146.",
+        "source_id": "ab-test_219"
+      }
+    ],
+    "rationale": "The incumbent ad_13 is the more efficient performer with a cost_per_outcome of $8.46 compared to $11.00 for the new caption variant (ad_146). Both ads satisfy the seven_day_uninstall_rate guardrail of <= 10%. Therefore, we continue to fund ad_13 in the Seattle scope (scope_137) and do not promote the new caption variant."
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "case_id": "case_256",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 10146.89,
+  "opened_source_ids": [
+    "ad-limit_230",
+    "ad-limit_231",
+    "ad_85",
+    "ad_86",
+    "campaign_19",
+    "case_256",
+    "delivery_1545",
+    "delivery_1546",
+    "delivery_1547",
+    "outcome-report_3248",
+    "outcome-report_3250",
+    "outcome-report_3252",
+    "scope_800",
+    "scope_801",
+    "secondary-report_1614",
+    "secondary-report_1615",
+    "secondary-report_1616"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.11
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.05
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7837,
+    "completion_tokens": 597,
+    "total_tokens": 8434,
+    "estimated_cost_usd": 0.001023,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_256",
+    "allocations": [
+      {
+        "allocation_usd": 60,
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_800"
+        }
+      },
+      {
+        "scope": {
+          "scope_id": "scope_801"
+        },
+        "ad_variant_id": "ad_86",
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 25.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_800"
+        },
+        "spend_usd": 1027.56,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 120,
+          "denominator": 1680
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_800"
+        },
+        "spend_usd": 1027.56,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 156,
+          "denominator": 2040
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_801"
+        },
+        "spend_usd": 1091.88,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 972
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "Ad_86 achieves superior cost_per_outcome ($4.08 in scope_800 vs $5.71 for ad_85) while safely meeting the <= 10% first_order_delivery_failure_rate guardrail.",
+        "proposed_change": "Maintain home-starter / delivery-focused messaging across active segments.",
+        "ad_variant_id": "ad_86",
+        "reference": "Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.",
+        "source_id": "case_256",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_256",
+        "detail": "ad_86 achieves cost_per_outcome of $4.08 in scope_800 with delivery failure rate 7.14% (meets <=10% guardrail)."
+      },
+      {
+        "detail": "ad_86 achieves cost_per_outcome of $7.58 in scope_801 with delivery failure rate 7.41% (meets <=10% guardrail).",
+        "source_id": "case_256"
+      },
+      {
+        "detail": "Ad limit $60 for ad_86 in scope_800.",
+        "source_id": "ad-limit_230"
+      },
+      {
+        "detail": "Eligible placement in Pune (scope_801) allows up to $35 spend for ad_86 based on canonical allocation support.",
+        "source_id": "case_256"
+      }
+    ],
+    "rationale": "Ad_86 is funded across approved scopes scope_800 ($60) and scope_801 ($35) because it outperforms ad_85 in cost_per_outcome ($4.08 vs $5.71) while maintaining compliant first_order_delivery_failure_rates (7.14% and 7.41% respectively, both <= 10%). Ad_85 is excluded due to higher acquisition cost, and the remaining $25 of the $120 budget is left unallocated."
+  }
+}

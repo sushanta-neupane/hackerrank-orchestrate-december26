@@ -1,0 +1,215 @@
+{
+  "case_id": "case_565",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20712.61,
+  "opened_source_ids": [
+    "ab-test_565",
+    "ad_131",
+    "ad_132",
+    "ad_184",
+    "arm_01",
+    "arm_02",
+    "campaign_28",
+    "case_565",
+    "delivery_693",
+    "delivery_694",
+    "delivery_695",
+    "outcome-report_1442",
+    "outcome-report_1444",
+    "outcome-report_1446",
+    "scope_239",
+    "scope_240",
+    "secondary-report_791",
+    "secondary-report_792",
+    "secondary-report_793"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5549,
+    "completion_tokens": 3516,
+    "total_tokens": 9065,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_565",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 315
+        }
+      },
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 570
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_184",
+        "element": "caption first sentence",
+        "reference": "ab-test_565",
+        "proposed_change": "Retain the added first sentence 'Create a draft in the sandbox, then publish your first test campaign.' ahead of the original copy.",
+        "reason": "The controlled A/B test shows this single added sentence drives a 50% cost-per-outcome reduction ($5.60 vs $11.20) with both arms passing the 10% failure-rate guardrail. No further edit is needed; the comparison is settled and the edit is confirmed.",
+        "source_id": "ab-test_565"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_565",
+        "arms": [
+          "ad_131",
+          "ad_184"
+        ],
+        "varied": [
+          "caption first sentence (treatment adds 'Create a draft in the sandbox, then publish your first test campaign.')"
+        ],
+        "held_fixed": [
+          "offer and CTA",
+          "media",
+          "original body copy",
+          "market",
+          "channel",
+          "delivery dates",
+          "mutually exclusive assignment roster",
+          "matched audit window"
+        ],
+        "finding": "Treatment (ad_184, deliveries 694+695) achieved 110 qualifying outcomes at $5.60 cost per outcome vs control (ad_131, delivery 693) at 55 outcomes and $11.20 cost per outcome — a 50% improvement. Both arms pass the first_sandbox_publish_failure_rate guardrail (8.77% vs 8.89%, limit 10%). The added first sentence is the sole varied element; no revision or additional wait is required."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_565",
+        "detail": "Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, guardrail first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-28."
+      },
+      {
+        "source_id": "scope_239",
+        "detail": "Texas linkedin_feed scope, eligible=1, max_spend $120."
+      },
+      {
+        "source_id": "scope_240",
+        "detail": "New York linkedin_feed scope, eligible=0 — excluded from allocation."
+      },
+      {
+        "source_id": "delivery_693",
+        "detail": "Control arm (ad_131) ran in scope_239 on 2026-05-23, spent $615.90."
+      },
+      {
+        "source_id": "delivery_694",
+        "detail": "Treatment arm batch 1 (ad_184) ran in scope_239 on 2026-05-23, spent $369.55."
+      },
+      {
+        "source_id": "delivery_695",
+        "detail": "Treatment arm batch 2 (ad_184) ran in scope_239 on 2026-05-23, spent $246.35."
+      },
+      {
+        "source_id": "outcome-report_1442",
+        "detail": "ad_131 qualifying outcomes in scope_239: 55 (confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1444",
+        "detail": "ad_184 qualifying outcomes (delivery_694) in scope_239: 25 (confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1446",
+        "detail": "ad_184 qualifying outcomes (delivery_695) in scope_239: 85 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_791",
+        "detail": "ad_131 first_sandbox_publish_failure_rate: 28/315 = 8.89% (confirmed, meets <=10% limit)."
+      },
+      {
+        "source_id": "secondary-report_792",
+        "detail": "ad_184 first_sandbox_publish_failure_rate (delivery_694): 30/355 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_793",
+        "detail": "ad_184 first_sandbox_publish_failure_rate (delivery_695): 20/215 (confirmed). Combined 50/570 = 8.77%, meets <=10% limit."
+      },
+      {
+        "source_id": "ab-test_565",
+        "detail": "Controlled A/B: single varied element is the added caption first sentence; all other factors held fixed; mutually exclusive roster; one eligible assignment per subject across both arms."
+      }
+    ],
+    "rationale": "Texas (scope_239) is the only eligible scope; New York (scope_240) is ineligible and receives no spend. The controlled A/B test (ab-test_565) cleanly isolates the added first sentence as the sole varied element, with offer, CTA, media, body copy, market, channel, dates, and roster all held fixed. The treatment arm (ad_184) achieves $5.60 cost per outcome versus $11.20 for the control (ad_131) — a 50% improvement — while both arms pass the 10% failure-rate guardrail (8.77% vs 8.89%). All $120 is allocated to ad_184 in scope_239; no revision or additional wait is needed because the edit is confirmed and the comparison is valid."
+  }
+}

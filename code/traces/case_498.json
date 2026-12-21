@@ -1,0 +1,152 @@
+{
+  "case_id": "case_498",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "elapsed_ms": 60158.68,
+  "opened_source_ids": [
+    "ad-limit_115",
+    "ad_67",
+    "ad_68",
+    "campaign_15",
+    "case_498",
+    "delivery_1201",
+    "delivery_1202",
+    "outcome-report_2513",
+    "outcome-report_2514",
+    "scope_583",
+    "secondary-report_1270",
+    "secondary-report_1271"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.07
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4191,
+    "completion_tokens": 530,
+    "total_tokens": 4721,
+    "estimated_cost_usd": 0.000947,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_498",
+    "allocations": [
+      {
+        "allocation_usd": 72,
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_583"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "spend_usd": 111.76,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 80
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "spend_usd": 111.76,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 74
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_498",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order; budget $145, cutoff 2026-12-16, guardrail stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_583",
+        "detail": "Eligible placement in Greater London. Spend cap $145."
+      },
+      {
+        "detail": "Ad limit $72 for ad_68 in scope_583: Current approved ceiling for this delivery line.",
+        "source_id": "ad-limit_115"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_68 in scope_583: count=13.",
+        "source_id": "outcome-report_2513"
+      },
+      {
+        "detail": "stock_related_cancellation_rate was 4 of 74 over 3 days.",
+        "source_id": "secondary-report_1271"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_67 in scope_583: count=None.",
+        "source_id": "outcome-report_2514"
+      },
+      {
+        "source_id": "secondary-report_1270",
+        "detail": "stock_related_cancellation_rate was 5 of 80 over 3 days."
+      }
+    ],
+    "rationale": "Ad variant ad_68 is funded to its active cap of $72 in scope_583 because it has 13 confirmed qualifying outcomes (meeting the >= 11 threshold) at a cost_per_outcome of $8.60 and a stock_related_cancellation_rate of 5.41% (below the 8% guardrail). Ad variant ad_67 is excluded as its primary outcome remains pending, precluding spend commitment. The remaining $73 cannot be absorbed due to ad_68's limit, leaving it unallocated."
+  }
+}

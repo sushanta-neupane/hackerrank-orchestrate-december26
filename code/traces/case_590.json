@@ -1,0 +1,145 @@
+{
+  "case_id": "case_590",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 11940.19,
+  "opened_source_ids": [
+    "ad_131",
+    "ad_132",
+    "campaign_28",
+    "case_590",
+    "delivery_1290",
+    "delivery_1291",
+    "outcome-report_2712",
+    "outcome-report_2714",
+    "scope_640",
+    "scope_641",
+    "secondary-report_1359",
+    "secondary-report_1360"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.1
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4157,
+    "completion_tokens": 485,
+    "total_tokens": 4642,
+    "estimated_cost_usd": 0.00061,
+    "calls": 2,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_590",
+    "allocations": [
+      {
+        "allocation_usd": 120,
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "ad_variant_id": "ad_131"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "spend_usd": 397.12,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 210
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "spend_usd": 397.12,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 400
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad_copy",
+        "reason": "Ad ad_131 achieves a superior cost_per_outcome of $4.96 while meeting the failure rate guardrail (10%), outperforming ad_132 ($6.62).",
+        "proposed_change": "Retain current onboarding-focused messaging emphasizing the sandbox exercise.",
+        "source_id": "case_590",
+        "ad_variant_id": "ad_131",
+        "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_590",
+        "detail": "Objective cost_per_outcome on verified_first_sandbox_campaign_published; budget $120, cutoff 2026-08-29, guardrail first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_640",
+        "detail": "Eligible placement in Texas. Spend cap $120."
+      },
+      {
+        "source_id": "case_590",
+        "detail": "ad_131 achieved cost_per_outcome of $4.96 with first_sandbox_publish_failure_rate at 10% (meeting <= 10% guardrail)."
+      }
+    ],
+    "rationale": "Ad ad_131 is selected for the $120 budget in scope_640 because it delivers a superior cost per outcome of $4.96 while maintaining the first sandbox publish failure rate at the 10% guardrail threshold. Ad ad_132 is excluded due to its higher cost per outcome of $6.62. Creative recommendations reflect ad_131's superior efficiency in driving verified sandbox campaign publications."
+  }
+}

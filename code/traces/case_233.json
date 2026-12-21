@@ -1,0 +1,198 @@
+{
+  "case_id": "case_233",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 24739.24,
+  "opened_source_ids": [
+    "ad-limit_31",
+    "ad_28",
+    "ad_29",
+    "campaign_06",
+    "case_233",
+    "delivery_771",
+    "delivery_772",
+    "delivery_773",
+    "outcome-report_1541",
+    "outcome-report_1543",
+    "outcome-report_1545",
+    "scope_301",
+    "scope_302",
+    "secondary-report_840",
+    "secondary-report_841",
+    "secondary-report_842"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4816,
+    "completion_tokens": 615,
+    "total_tokens": 5431,
+    "estimated_cost_usd": 0.000728,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_233",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "allocation_usd": 96
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_302"
+        },
+        "allocation_usd": 75
+      }
+    ],
+    "unallocated_budget_usd": 44.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 53
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_302"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 51
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 13.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 8,
+          "denominator": 61
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Update copy to: 'Have fewer than four lines? Check if your household qualifies for our flexible AT&T plan today.'",
+        "element": "ad_copy",
+        "ad_variant_id": "ad_28",
+        "reference": "Campaign brief: AT&T is seeing interest from households that may have fewer than four eligible phones.",
+        "source_id": "campaign_06",
+        "reason": "To test if highlighting eligibility for smaller households qualifies them earlier as requested."
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": null,
+        "arms": [
+          "ad_28_test_A",
+          "ad_28_test_B"
+        ],
+        "status": "proposed",
+        "varied": [
+          "ad_copy"
+        ],
+        "finding": "Testing messaging that highlights eligibility for households with fewer than four lines to qualify earlier.",
+        "held_fixed": [
+          "region: Dallas–Fort Worth",
+          "channel: facebook_feed"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_840",
+        "detail": "ad_28 in scope_301 meets guardrail (7.55% <= 10%) and is within limit ($96)."
+      },
+      {
+        "source_id": "secondary-report_841",
+        "detail": "ad_29 in scope_302 meets guardrail (7.84% <= 10%) and is within limit ($75)."
+      },
+      {
+        "source_id": "secondary-report_842",
+        "detail": "ad_29 in scope_301 failed guardrail (13.11% > 10%) and is excluded."
+      }
+    ],
+    "rationale": "I have allocated the full $96 to ad_28 in Dallas–Fort Worth and $75 to ad_29 in Houston, as both meet the secondary guardrail of <10% number_transfer_failure_rate. Ad_29 in scope_301 is excluded due to a 13.11% failure rate. The remaining $44 is insufficient for the $64 minimum required for a two-arm test ($32 per arm), so no test budget is allocated at this time. The proposed test copy aims to address the interest from households with fewer than four lines."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "case_id": "case_545",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19923.33,
+  "opened_source_ids": [
+    "ad-limit_119",
+    "ad_97",
+    "ad_98",
+    "campaign_21",
+    "case_545",
+    "delivery_1240",
+    "delivery_1241",
+    "outcome-report_2600",
+    "outcome-report_2601",
+    "scope_608",
+    "secondary-report_1309",
+    "secondary-report_1310"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.2
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4738,
+    "completion_tokens": 1219,
+    "total_tokens": 5957,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_545",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_608"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_608"
+        },
+        "spend_usd": 118.68,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 69
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_608"
+        },
+        "spend_usd": 118.68,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 7,
+          "denominator": 88
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2600",
+        "detail": "ad_98 in scope_608 has 11 confirmed qualifying outcomes (cost_per_outcome $10.79), exceeding the 9-outcome threshold for funding."
+      },
+      {
+        "source_id": "secondary-report_1310",
+        "detail": "ad_98 seven_day_uninstall_rate is 7.95% (7/88), confirmed and within the <=10% guardrail."
+      },
+      {
+        "source_id": "ad-limit_119",
+        "detail": "Approved ceiling for ad_98 in scope_608 is $65, capping the allocation."
+      },
+      {
+        "source_id": "outcome-report_2601",
+        "detail": "ad_97 in scope_608 has null (pending) qualifying outcomes; cannot be funded per the 9-confirmed-outcome rule."
+      },
+      {
+        "source_id": "secondary-report_1309",
+        "detail": "ad_97 seven_day_uninstall_rate is 7.25% (5/69), confirmed and within guardrail, but primary outcome is still pending."
+      },
+      {
+        "source_id": "scope_608",
+        "detail": "Eligible placement in Colorado, google_display, max spend $130."
+      }
+    ],
+    "rationale": "ad_98 is the only fundable variant: it has 11 confirmed fulfilled first-app-order outcomes (exceeding the 9-outcome minimum), a confirmed cost_per_outcome of $10.79, and a seven-day uninstall rate of 7.95% within the 10% guardrail. Its allocation is capped at $65 by ad-limit_119. ad_97's qualifying outcomes are still pending (null), so it cannot receive spend under the 9-confirmed-outcome rule. The remaining $65 is left unallocated rather than placed on an unproven variant, preserving budget for a follow-up decision once ad_97's outcome data settles."
+  }
+}

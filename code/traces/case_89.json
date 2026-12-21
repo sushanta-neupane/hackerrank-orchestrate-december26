@@ -1,0 +1,170 @@
+{
+  "case_id": "case_89",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20582.92,
+  "opened_source_ids": [
+    "ab-test_89",
+    "ad_153",
+    "ad_33",
+    "ad_34",
+    "arm_01",
+    "arm_02",
+    "campaign_07",
+    "case_89",
+    "delivery_564",
+    "delivery_565",
+    "outcome-report_1184",
+    "outcome-report_1186",
+    "scope_154",
+    "scope_155",
+    "secondary-report_654",
+    "secondary-report_655"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5347,
+    "completion_tokens": 717,
+    "total_tokens": 6064,
+    "estimated_cost_usd": 0.000822,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_89",
+    "allocations": [
+      {
+        "allocation_usd": 150,
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 618
+        }
+      },
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_153",
+        "source_id": "ab-test_89",
+        "reference": "ab-test_89",
+        "element": "ad_copy",
+        "reason": "A/B test ab-test_89 shows improved cost_per_outcome ($4.97 vs $8.17), but deployment must wait until secondary metrics settle on 2026-05-19.",
+        "proposed_change": "Keep the proposed creative edit adding the opening line 'Check your iPhone model before choosing a Stack Leatherette color.'"
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "Arm B (ad_153) achieved a lower cost_per_outcome ($4.97 vs $8.17 for ad_33), but its eligible_case_return_rate status is pending settlement until 2026-05-19 (after the 2026-05-16 cutoff). Therefore, the team cannot yet verify guardrail compliance for ad_153 before the next flight.",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "comparison_id": "ab-test_89",
+        "status": "analyzed",
+        "varied": [
+          "added opening line to existing ad copy"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_33 meets confirmed secondary guardrail eligible_case_return_rate 8.74% <= 10% in scope_154, with confirmed cost_per_outcome $8.17.",
+        "source_id": "case_89"
+      },
+      {
+        "detail": "ad_153 has pending secondary guardrail status at cutoff 2026-05-16 and cannot be funded.",
+        "source_id": "secondary-report_655"
+      },
+      {
+        "source_id": "ab-test_89",
+        "detail": "A/B test ab-test_89 compares control ad_33 and treatment ad_153 in Mumbai."
+      }
+    ],
+    "rationale": "Fund ad_33 in scope_154 ($150) because it meets the confirmed secondary guardrail (eligible_case_return_rate of 8.74% <= 10%) with a confirmed cost_per_outcome of $8.17. Disqualify ad_153 from funding because its secondary guardrail status is pending settlement until 2026-05-19, past the 2026-05-16 cutoff. Consequently, the team cannot yet apply the proposed creative edit in Mumbai before the next flight until return metrics settle."
+  }
+}

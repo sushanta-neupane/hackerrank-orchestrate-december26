@@ -1,0 +1,157 @@
+{
+  "case_id": "case_54",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 29807.98,
+  "opened_source_ids": [
+    "ad-limit_713",
+    "ad-limit_715",
+    "ad_41",
+    "ad_42",
+    "campaign_09",
+    "case_54",
+    "delivery_825",
+    "delivery_826",
+    "outcome-report_1653",
+    "outcome-report_1654",
+    "scope_336",
+    "scope_337",
+    "secondary-report_894",
+    "secondary-report_895"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "allocations mismatch: got [{'allocation_usd': 71, 'scope': {'scope_id': 'scope_336'}, 'ad_variant_id': 'ad_42'}], expected canonical [{'ad_variant_id': 'ad_42', 'scope': {'scope_id': 'scope_336'}, 'allocation_usd': 71}, {'ad_variant_id': 'ad_41', 'scope': {'scope_id': 'scope_336'}, 'allocation_usd': 89}]",
+        "unallocated_budget_usd mismatch: got 89, expected 0.0"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 8735,
+    "completion_tokens": 908,
+    "total_tokens": 9643,
+    "estimated_cost_usd": 0.001237,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_54",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_42",
+        "allocation_usd": 71,
+        "scope": {
+          "scope_id": "scope_336"
+        }
+      },
+      {
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "ad_variant_id": "ad_41",
+        "allocation_usd": 89
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "spend_usd": 1453.08,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 108,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 90,
+          "denominator": 1180
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "spend_usd": 1453.08,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 156,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 972
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_54",
+        "detail": "Canonical budget allocations specify $71 for ad_42 and $89 for ad_41 in scope_336."
+      },
+      {
+        "detail": "Ad limit $71 for ad_42 in scope_336: Signed indivisible booking for $71 total.",
+        "source_id": "ad-limit_715"
+      },
+      {
+        "source_id": "ad-limit_713",
+        "detail": "Ad limit $150 for ad_41 in scope_336: Signed indivisible booking for $150 total."
+      },
+      {
+        "source_id": "secondary-report_895",
+        "detail": "eligible_fold8_return_rate meets guardrail (7.41% for ad_42, 7.63% for ad_41 <= 10%)."
+      }
+    ],
+    "rationale": "Both ad_41 and ad_42 satisfy the return rate guardrail (<= 10%). Allocating according to the canonical budget allocations distributes the full $160 budget across ad_42 ($71) and ad_41 ($89), fully utilizing available capacity within the active limits and budget."
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "case_id": "case_604",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 17948.01,
+  "opened_source_ids": [
+    "ad_71",
+    "ad_72",
+    "campaign_16",
+    "case_604",
+    "delivery_1295",
+    "delivery_1296",
+    "outcome-report_2725",
+    "outcome-report_2726",
+    "scope_643",
+    "scope_644",
+    "scope_645",
+    "secondary-report_1364",
+    "secondary-report_1365"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.3
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4739,
+    "completion_tokens": 1988,
+    "total_tokens": 6727,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_604",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_644"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_643"
+        },
+        "spend_usd": 165.21,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 200
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_644"
+        },
+        "spend_usd": 165.21,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 225
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_604",
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase; budget $150, cutoff 2026-05-21, guardrail invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_644",
+        "detail": "Eligible placement in Nashik. No scope spend cap."
+      },
+      {
+        "source_id": "scope_643",
+        "detail": "Eligible placement in Parbhani. Spend cap $150."
+      },
+      {
+        "source_id": "outcome-report_2725",
+        "detail": "Qualifying outcome report for ad_71 in scope_644: count=42."
+      },
+      {
+        "source_id": "secondary-report_1365",
+        "detail": "invalid_campaign_code_rate was 15 of 225 over 3 days (6.67%)."
+      },
+      {
+        "source_id": "delivery_1296",
+        "detail": "ad_71 ran in scope_644 on 2026-01-14 and spent $165.21."
+      },
+      {
+        "source_id": "outcome-report_2726",
+        "detail": "Qualifying outcome report for ad_72 in scope_643: count=30."
+      },
+      {
+        "source_id": "secondary-report_1364",
+        "detail": "invalid_campaign_code_rate was 16 of 200 over 3 days (8.0%)."
+      },
+      {
+        "source_id": "delivery_1295",
+        "detail": "ad_72 ran in scope_643 on 2026-01-14 and spent $165.21."
+      }
+    ],
+    "rationale": "Allocate the full $150 to ad_71 in scope_644 (Nashik) because it delivers the lower cost_per_outcome ($3.93 vs $5.51 for ad_72/Parbhani) and the tighter invalid_campaign_code_rate (6.67% vs 8.0%), both confirmed at the 2026-05-21 cutoff and within the <=10% guardrail. The client's observed gap between \"directions taps\" and verified purchases is explained by the funnel: the audience targets people searching for directions, but only a subset redeem a valid campaign code at a participating parlour and produce a verified store receipt; scope_645 (nonparticipating catchment) is ineligible and excluded, and the 6.67–8% invalid-code rates further reduce the tap-to-purchase conversion. No A/B tests or video segments exist in this case, so no creative changes are proposed."
+  }
+}

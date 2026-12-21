@@ -1,0 +1,171 @@
+{
+  "case_id": "case_393",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19873.12,
+  "opened_source_ids": [
+    "ab-test_393",
+    "ad_01",
+    "ad_05",
+    "ad_144",
+    "arm_01",
+    "arm_02",
+    "campaign_01",
+    "case_393",
+    "delivery_526",
+    "delivery_527",
+    "outcome-report_1108",
+    "outcome-report_1110",
+    "scope_129",
+    "scope_130",
+    "secondary-report_615",
+    "secondary-report_616"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4923,
+    "completion_tokens": 602,
+    "total_tokens": 5525,
+    "estimated_cost_usd": 0.000733,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_393",
+    "allocations": [
+      {
+        "allocation_usd": 120,
+        "scope": {
+          "scope_id": "scope_129"
+        },
+        "ad_variant_id": "ad_144"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_129"
+        },
+        "spend_usd": 464.45,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 10.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 420
+        }
+      },
+      {
+        "ad_variant_id": "ad_144",
+        "scope": {
+          "scope_id": "scope_129"
+        },
+        "spend_usd": 464.45,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 10.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 505
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Retain the opening line 'Check your dresser model before requesting the free anchoring kit.' and the 'See Details' CTA.",
+        "source_id": "ab-test_393",
+        "reference": "ab-test_393",
+        "reason": "This combination demonstrated superior performance in the A/B test (ab-test_393) compared to the control.",
+        "element": "opening line and CTA",
+        "ad_variant_id": "ad_144"
+      }
+    ],
+    "comparisons": [
+      {
+        "varied": [
+          "opening line",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy"
+        ],
+        "comparison_id": "ab-test_393",
+        "status": "analyzed",
+        "arms": [
+          "ad_01",
+          "ad_144"
+        ],
+        "finding": "The treatment (ad_144) with the added opening line and 'See Details' CTA significantly outperformed the control (ad_01) in cost_per_outcome (3.57 vs 7.74) while maintaining a compliant kit_eligibility_rejection_rate."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "A/B test comparing ad_01 and ad_144 in scope_129.",
+        "source_id": "ab-test_393"
+      },
+      {
+        "detail": "Performance metrics for ad_144 in scope_129.",
+        "source_id": "outcome-report_1110"
+      },
+      {
+        "source_id": "outcome-report_1108",
+        "detail": "Performance metrics for ad_01 in scope_129."
+      }
+    ],
+    "rationale": "Ad_144 is the clear winner, achieving a significantly lower cost_per_outcome of $3.57 compared to $7.74 for ad_01, while remaining well within the 12% kit_eligibility_rejection_rate guardrail. The improvement is attributed to the specific creative edit (adding an opening line and changing the CTA to 'See Details'), which can be repeated in other eligible regions like Chicago. The full $120 budget is allocated to ad_144 in scope_129 to maximize verified eligible kit requests."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "case_id": "case_311",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 14122.74,
+  "opened_source_ids": [
+    "ad-limit_102",
+    "ad_131",
+    "ad_132",
+    "campaign_28",
+    "case_311",
+    "delivery_1054",
+    "delivery_1055",
+    "outcome-report_2182",
+    "outcome-report_2183",
+    "scope_486",
+    "secondary-report_1123",
+    "secondary-report_1124"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4222,
+    "completion_tokens": 320,
+    "total_tokens": 4542,
+    "estimated_cost_usd": 0.00055,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_311",
+    "allocations": [
+      {
+        "allocation_usd": 60,
+        "scope": {
+          "scope_id": "scope_486"
+        },
+        "ad_variant_id": "ad_132"
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_486"
+        },
+        "spend_usd": 104.7,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.28,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 151
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_486"
+        },
+        "spend_usd": 104.7,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 7,
+          "denominator": 86
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_132 has 10 confirmed outcomes, meeting the requirement of at least 8 outcomes before funding.",
+        "source_id": "outcome-report_2182"
+      },
+      {
+        "source_id": "secondary-report_1124",
+        "detail": "ad_132 maintains a first_sandbox_publish_failure_rate of 8.14%, which is within the 10% limit."
+      },
+      {
+        "detail": "ad_132 is capped at $60 in scope_486.",
+        "source_id": "ad-limit_102"
+      }
+    ],
+    "rationale": "Ad_132 is the only eligible option that has met the requirement of at least 8 confirmed outcomes and maintains a failure rate below the 10% guardrail. It is capped at $60 for this scope, so the remaining $60 of the $120 budget is left unallocated. Ad_131 is excluded as it has no confirmed outcomes."
+  }
+}

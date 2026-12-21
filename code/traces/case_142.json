@@ -1,0 +1,142 @@
+{
+  "case_id": "case_142",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-09",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19803.33,
+  "opened_source_ids": [
+    "ad_127",
+    "ad_128",
+    "campaign_27",
+    "case_142",
+    "delivery_2036",
+    "delivery_2037",
+    "outcome-report_4279",
+    "outcome-report_4281",
+    "scope_1135",
+    "scope_1136",
+    "scope_1137",
+    "secondary-report_2095",
+    "secondary-report_2096"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4282,
+    "completion_tokens": 451,
+    "total_tokens": 4733,
+    "estimated_cost_usd": 0.000609,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_142",
+    "allocations": [
+      {
+        "allocation_usd": 160,
+        "scope": {
+          "scope_id": "scope_1136"
+        },
+        "ad_variant_id": "ad_127"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1136"
+        },
+        "spend_usd": 1563.3,
+        "qualifying_outcomes": 330,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 555
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1136"
+        },
+        "spend_usd": 1563.3,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 75,
+          "denominator": 960
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad_copy",
+        "reference": "ad_127 ad copy and performance metrics",
+        "ad_variant_id": "ad_127",
+        "reason": "ad_127 achieved a lower cost_per_outcome ($4.74 vs $5.79) and met the substitution rate guardrail (8.11% <= 10%) compared to ad_128.",
+        "source_id": "case_142",
+        "proposed_change": "Maintain focused messaging on the Affogato HERSHEY'S Creme Bar as tested in ad_127."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_127 achieved the optimal cost_per_outcome of $4.74 in scope_1136 while meeting the secondary guardrail (featured_bar_substitution_rate of 8.11% <= 10%).",
+        "source_id": "case_142"
+      },
+      {
+        "source_id": "scope_1136",
+        "detail": "Eligible placement in Northeast (scope_1136) with max spend cap $160."
+      }
+    ],
+    "rationale": "Allocate the full $160 budget to ad_127 in scope_1136 because it delivered a superior cost_per_outcome of $4.74 compared to ad_128 ($5.79) while satisfying the featured_bar_substitution_rate guardrail of 8.11% (<= 10%). ad_128 is excluded due to its higher cost per outcome. There is no unallocated budget remaining."
+  }
+}

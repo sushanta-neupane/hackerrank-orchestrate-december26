@@ -1,0 +1,160 @@
+{
+  "case_id": "case_621",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20216.11,
+  "opened_source_ids": [
+    "ad-limit_128",
+    "ad_85",
+    "ad_86",
+    "campaign_19",
+    "case_621",
+    "delivery_1302",
+    "delivery_1303",
+    "outcome-report_2741",
+    "outcome-report_2743",
+    "scope_648",
+    "secondary-report_1371",
+    "secondary-report_1372"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.1
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4760,
+    "completion_tokens": 2085,
+    "total_tokens": 6845,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_621",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_648"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_648"
+        },
+        "spend_usd": 98.05,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 113
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_648"
+        },
+        "spend_usd": 98.05,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 73
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_621",
+        "detail": "Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, guardrail first_order_delivery_failure_rate <= 10%, cutoff 2026-11-17."
+      },
+      {
+        "source_id": "scope_648",
+        "detail": "Eligible scope: Hyderabad, facebook_feed, New app shoppers who saved an eligible clothing item. Max spend $120."
+      },
+      {
+        "source_id": "outcome-report_2743",
+        "detail": "ad_85 in scope_648: 22 qualifying outcomes (>= 11 threshold met)."
+      },
+      {
+        "source_id": "secondary-report_1371",
+        "detail": "ad_85 first_order_delivery_failure_rate = 7.08% (8/113), confirmed, meets <= 10% guardrail."
+      },
+      {
+        "source_id": "delivery_1302",
+        "detail": "ad_85 spent $98.05 in scope_648 on 2026-11-06; CPO $4.46 confirmed."
+      },
+      {
+        "source_id": "outcome-report_2741",
+        "detail": "ad_86 in scope_648: 13 qualifying outcomes (>= 11 threshold met)."
+      },
+      {
+        "source_id": "secondary-report_1372",
+        "detail": "ad_86 first_order_delivery_failure_rate = 8.22% (6/73), confirmed, meets <= 10% guardrail."
+      },
+      {
+        "source_id": "ad-limit_128",
+        "detail": "ad_86 capped at $60 in scope_648 (approved ceiling for this delivery line)."
+      },
+      {
+        "source_id": "delivery_1303",
+        "detail": "ad_86 spent $98.05 in scope_648 on 2026-11-06; CPO $7.54 confirmed."
+      }
+    ],
+    "rationale": "Fund the full $120 to ad_85 in scope_648: it delivers the lowest confirmed CPO ($4.46 vs $7.54 for ad_86), has 22 qualifying outcomes (well above the 11-outcome proof threshold), and its 7.08% delivery-failure rate comfortably meets the <= 10% guardrail. ad_86, while also proven (13 outcomes, 8.22% failure rate), is both more expensive per outcome and capped at $60 by ad-limit_128, making it a suboptimal use of the remaining budget. No creative changes or A/B tests are warranted given the clear single-winner signal and the absence of controlled test data."
+  }
+}

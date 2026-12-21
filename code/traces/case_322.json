@@ -1,0 +1,128 @@
+{
+  "case_id": "case_322",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 22138.29,
+  "opened_source_ids": [
+    "ad_101",
+    "ad_102",
+    "campaign_22",
+    "case_322",
+    "delivery_1058",
+    "delivery_1059",
+    "outcome-report_2191",
+    "outcome-report_2193",
+    "scope_488",
+    "scope_489",
+    "secondary-report_1127",
+    "secondary-report_1128"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4193,
+    "completion_tokens": 262,
+    "total_tokens": 4455,
+    "estimated_cost_usd": 0.000524,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_322",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_102",
+        "allocation_usd": 135,
+        "scope": {
+          "scope_id": "scope_488"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_488"
+        },
+        "spend_usd": 1002.1,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 875
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_488"
+        },
+        "spend_usd": 1002.1,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 900
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_322",
+        "detail": "ad_102 has a lower cost_per_outcome ($4.34) compared to ad_101 ($5.69) while maintaining a compliant paid_pickup_cancellation_rate (8%)."
+      }
+    ],
+    "rationale": "Ad_102 is selected because it demonstrates superior performance with a cost_per_outcome of $4.34, outperforming ad_101's $5.69. Both ads meet the secondary guardrail of a paid_pickup_cancellation_rate <= 8%, but ad_102's efficiency makes it the optimal choice for the remaining $135 budget in scope_488."
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "case_id": "case_294",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 22111.66,
+  "opened_source_ids": [
+    "ab-test_294",
+    "ad_152",
+    "ad_28",
+    "ad_29",
+    "arm_01",
+    "arm_02",
+    "campaign_06",
+    "case_294",
+    "delivery_558",
+    "delivery_559",
+    "outcome-report_1172",
+    "outcome-report_1174",
+    "scope_150",
+    "scope_151",
+    "secondary-report_648",
+    "secondary-report_649"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5054,
+    "completion_tokens": 669,
+    "total_tokens": 5723,
+    "estimated_cost_usd": 0.000773,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_294",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_152",
+        "allocation_usd": 145,
+        "scope": {
+          "scope_id": "scope_150"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_150"
+        },
+        "spend_usd": 621.54,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 245
+        }
+      },
+      {
+        "ad_variant_id": "ad_152",
+        "scope": {
+          "scope_id": "scope_150"
+        },
+        "spend_usd": 621.54,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.66,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 381
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "This combination significantly improved the cost_per_outcome compared to the control.",
+        "source_id": "ab-test_294",
+        "proposed_change": "Retain the opening line 'Check all four devices before you start switching your household.' and CTA 'Learn More' for future campaigns.",
+        "reference": "ab-test_294",
+        "ad_variant_id": "ad_152",
+        "element": "opening line and CTA"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "finding": "The treatment (ad_152) with the added opening line 'Check all four devices before you start switching your household.' and CTA 'Learn More' outperformed the control (ad_28) in cost_per_outcome (3.84 vs 7.97).",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "comparison_id": "ab-test_294",
+        "varied": [
+          "opening line",
+          "CTA"
+        ],
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete; budget $145, cutoff 2026-03-14, guardrail number_transfer_failure_rate <= 10%.",
+        "source_id": "case_294"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_152 in scope_150: count=162.",
+        "source_id": "outcome-report_1174"
+      },
+      {
+        "detail": "number_transfer_failure_rate for ad_152 was 8.66%, meeting the <= 10% guardrail.",
+        "source_id": "secondary-report_649"
+      },
+      {
+        "source_id": "ab-test_294",
+        "detail": "A/B test results showing ad_152 outperformed ad_28."
+      }
+    ],
+    "rationale": "Ad_152 is the clear winner, achieving a cost_per_outcome of $3.84 while maintaining a number_transfer_failure_rate of 8.66%, which is well within the 10% guardrail. The improvement is attributed to the specific creative edit (added opening line and 'Learn More' CTA), which should be repeated in future campaigns targeting similar households. The full $145 budget is allocated to this high-performing variant in scope_150."
+  }
+}

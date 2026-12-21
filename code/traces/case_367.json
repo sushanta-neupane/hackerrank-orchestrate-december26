@@ -1,0 +1,138 @@
+{
+  "case_id": "case_367",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20041.25,
+  "opened_source_ids": [
+    "ad-limit_301",
+    "ad-limit_303",
+    "ad_12",
+    "ad_13",
+    "campaign_03",
+    "case_367",
+    "delivery_1664",
+    "delivery_1665",
+    "outcome-report_3499",
+    "outcome-report_3501",
+    "scope_879",
+    "scope_880",
+    "secondary-report_1733",
+    "secondary-report_1734"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4456,
+    "completion_tokens": 341,
+    "total_tokens": 4797,
+    "estimated_cost_usd": 0.000582,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_367",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_879"
+        },
+        "spend_usd": 742.91,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 567
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "spend_usd": 742.91,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 217
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Ad limit $65 for ad_12 in scope_880: Approved local backup capacity.",
+        "source_id": "ad-limit_303"
+      },
+      {
+        "detail": "Ad limit $0 for ad_13 in scope_879: Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred.",
+        "source_id": "ad-limit_301"
+      },
+      {
+        "source_id": "secondary-report_1734",
+        "detail": "seven_day_uninstall_rate for ad_12 was 6.45%, meeting the <= 10% guardrail."
+      }
+    ],
+    "rationale": "Ad_12 in scope_880 is funded with $65, the maximum allowed by the current operational limit, as it meets the seven_day_uninstall_rate guardrail. Ad_13 in scope_879 is excluded due to a $0 spend limit resulting from local operational constraints. The remaining $65 of the $130 budget is left unallocated as no other eligible, non-capped placements are available."
+  }
+}

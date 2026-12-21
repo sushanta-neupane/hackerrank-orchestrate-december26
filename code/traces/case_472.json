@@ -1,0 +1,169 @@
+{
+  "case_id": "case_472",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20678.82,
+  "opened_source_ids": [
+    "ad-limit_368",
+    "ad-limit_369",
+    "ad_50",
+    "ad_51",
+    "campaign_11",
+    "case_472",
+    "delivery_1766",
+    "delivery_1767",
+    "delivery_1768",
+    "outcome-report_3711",
+    "outcome-report_3713",
+    "outcome-report_3715",
+    "scope_949",
+    "scope_950",
+    "secondary-report_1835",
+    "secondary-report_1836",
+    "secondary-report_1837"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.18
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4809,
+    "completion_tokens": 371,
+    "total_tokens": 5180,
+    "estimated_cost_usd": 0.000629,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_472",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_51",
+        "allocation_usd": 62,
+        "scope": {
+          "scope_id": "scope_949"
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "allocation_usd": 35,
+        "scope": {
+          "scope_id": "scope_950"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 28.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_949"
+        },
+        "spend_usd": 553.6,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "net_value",
+          "value": 2982.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 510
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_949"
+        },
+        "spend_usd": 553.6,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "net_value",
+          "value": 4230.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 660
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_950"
+        },
+        "spend_usd": 588.16,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 2323.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.43,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 903
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_472",
+        "detail": "Ad 51 outperformed Ad 50 in net_value (4230.4 vs 2982.4) in scope_949 while maintaining a safe late_gift_delivery_rate (5.45% <= 8%)."
+      },
+      {
+        "detail": "Ad 51 in scope_950 shows strong performance with 112 qualifying outcomes and a safe late_gift_delivery_rate (5.43% <= 8%).",
+        "source_id": "case_472"
+      }
+    ],
+    "rationale": "Ad 51 is the superior creative, delivering higher net value across both eligible regions while consistently meeting the late_gift_delivery_rate guardrail. I have allocated the maximum allowable spend for Ad 51 in both the Northeast (scope_949) and Midwest (scope_950) markets to maximize net contribution. The remaining $28 of the $125 budget is left unallocated as no further eligible, high-performing placements are available under current constraints."
+  }
+}

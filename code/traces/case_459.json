@@ -1,0 +1,161 @@
+{
+  "case_id": "case_459",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 18688.52,
+  "opened_source_ids": [
+    "ad-limit_701",
+    "ad_24",
+    "ad_25",
+    "campaign_05",
+    "case_459",
+    "delivery_2271",
+    "delivery_2272",
+    "outcome-report_4771",
+    "outcome-report_4773",
+    "scope_1305",
+    "scope_1306",
+    "scope_1307",
+    "secondary-report_2296",
+    "secondary-report_2297"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.18
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4664,
+    "completion_tokens": 548,
+    "total_tokens": 5212,
+    "estimated_cost_usd": 0.000686,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_459",
+    "allocations": [
+      {
+        "allocation_usd": 110,
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1306"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "spend_usd": 74.04,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 43
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "spend_usd": 74.04,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 47
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "opening_copy",
+        "proposed_change": "Test alternative opening copy to improve engagement while maintaining the existing PDF, CTA, and placement.",
+        "reference": "ad-limit_701",
+        "source_id": "ad-limit_701",
+        "reason": "The current ad_24 performs well and has sufficient user availability to support a controlled test of the opening copy."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "finding": "Testing opening copy requires 24 users per arm (Standard) or 16 users per arm (Accelerated). Standard slot has 30 users available, Accelerated has 13. Only Standard slot meets the minimum user requirement for a meaningful test.",
+        "varied": [
+          "opening_copy"
+        ],
+        "arms": [
+          "ad_24_standard",
+          "ad_24_accelerated"
+        ],
+        "held_fixed": [
+          "PDF",
+          "CTA",
+          "placement"
+        ],
+        "comparison_id": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Ad limit 701 specifies that the Standard slot requires 24 users per arm and has 30 available, while the Accelerated slot requires 16 but only has 13 available. Therefore, only the Standard slot is viable for a test.",
+        "source_id": "ad-limit_701"
+      },
+      {
+        "detail": "ad_24 is the supported US general guide with a confirmed cost_per_outcome of 5.29 and failed_guide_delivery_rate of 4.65%.",
+        "source_id": "case_459"
+      }
+    ],
+    "rationale": "Ad_24 is the only viable candidate for the US general guide, as it meets the performance guardrails and has sufficient user availability for a test. The Accelerated slot is disqualified because it only has 13 users available, failing the 16-user minimum requirement. The Standard slot is selected for the opening-copy test as it meets the 24-user minimum requirement with 30 users available, allowing for a meaningful readout by February 25."
+  }
+}

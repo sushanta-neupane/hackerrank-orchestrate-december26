@@ -1,0 +1,142 @@
+{
+  "case_id": "case_193",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 22476.96,
+  "opened_source_ids": [
+    "ad_101",
+    "ad_102",
+    "campaign_22",
+    "case_193",
+    "delivery_2075",
+    "delivery_2076",
+    "outcome-report_4360",
+    "outcome-report_4362",
+    "scope_1163",
+    "scope_1164",
+    "scope_1165",
+    "secondary-report_2128",
+    "secondary-report_2129"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4311,
+    "completion_tokens": 439,
+    "total_tokens": 4750,
+    "estimated_cost_usd": 0.000606,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_193",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1164"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1164"
+        },
+        "spend_usd": 596.32,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 13,
+          "denominator": 299
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1164"
+        },
+        "spend_usd": 596.32,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad_copy",
+        "reference": "The campaign brief highlights the need to sell featured drinks to adults within pickup range, and peer creative strategies often utilize community-driven engagement to lower cost-per-outcome.",
+        "reason": "The current copy is purely descriptive; adding a community-focused engagement hook could improve conversion rates based on successful peer benchmarks.",
+        "proposed_change": "Incorporate a specific engagement call-to-action referencing the 'Gong cha Vietnam' style of community interaction to drive higher pickup intent.",
+        "source_id": "campaign_22",
+        "ad_variant_id": "ad_102"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4360",
+        "detail": "ad_102 achieved a lower cost_per_outcome ($3.92) compared to ad_101 ($4.97) while maintaining a safe paid_pickup_cancellation_rate (4.35% <= 8%)."
+      },
+      {
+        "source_id": "scope_1164",
+        "detail": "Scope scope_1164 is the only eligible scope for the $135 budget allocation."
+      }
+    ],
+    "rationale": "Ad_102 is the clear performer with a $3.92 cost_per_outcome, significantly outperforming ad_101. It remains well within the 8% cancellation guardrail, justifying the full $135 allocation to this variant in scope_1164. Gong cha Vietnam's engagement style is a viable benchmark for future creative testing to improve conversion efficiency."
+  }
+}

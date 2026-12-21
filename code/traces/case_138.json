@@ -1,0 +1,172 @@
+{
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19333.84,
+  "opened_source_ids": [
+    "ad-limit_22",
+    "ad_21",
+    "ad_23",
+    "campaign_04",
+    "case_138",
+    "delivery_762",
+    "delivery_763",
+    "delivery_764",
+    "outcome-report_1523",
+    "outcome-report_1525",
+    "outcome-report_1527",
+    "scope_295",
+    "scope_296",
+    "secondary-report_831",
+    "secondary-report_832",
+    "secondary-report_833"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4937,
+    "completion_tokens": 396,
+    "total_tokens": 5333,
+    "estimated_cost_usd": 0.000653,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_138",
+    "allocations": [
+      {
+        "allocation_usd": 58,
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "ad_variant_id": "ad_21"
+      },
+      {
+        "allocation_usd": 77,
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 46.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 51
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 48
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 10.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 59
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Eligible placement in Greater London (scope_295) with max spend $76 and ad_limit ad-limit_22 capping ad_21 spend at $58.",
+        "source_id": "scope_295"
+      },
+      {
+        "detail": "Eligible placement in West Midlands (scope_296) with max spend $77, funding ad_23 at $77.",
+        "source_id": "scope_296"
+      },
+      {
+        "source_id": "ad-limit_22",
+        "detail": "Ad limit $58 for ad_21 in scope_295, with confirmed qualifying outcomes and secondary guardrail meeting the <= 8% limit."
+      }
+    ],
+    "rationale": "Fund ad_21 in Greater London (scope_295) up to its ad limit of $58 and ad_23 in West Midlands (scope_296) up to $77, respecting all scope spend caps and secondary guardrails (rejected_eligible_area_claim_rate <= 8%). The remaining $46 of the $181 budget is left unallocated. Both arms cannot settle by December 13 due to delivery and claim review timing."
+  }
+}

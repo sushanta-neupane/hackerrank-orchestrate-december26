@@ -1,0 +1,198 @@
+{
+  "case_id": "case_374",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20403.83,
+  "opened_source_ids": [
+    "ad-limit_37",
+    "ad_33",
+    "ad_34",
+    "campaign_07",
+    "case_374",
+    "delivery_777",
+    "delivery_778",
+    "delivery_779",
+    "outcome-report_1553",
+    "outcome-report_1555",
+    "outcome-report_1557",
+    "scope_305",
+    "scope_306",
+    "secondary-report_846",
+    "secondary-report_847",
+    "secondary-report_848"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.17
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4984,
+    "completion_tokens": 513,
+    "total_tokens": 5497,
+    "estimated_cost_usd": 0.000704,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_374",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_305"
+        },
+        "allocation_usd": 88
+      },
+      {
+        "scope": {
+          "scope_id": "scope_306"
+        },
+        "allocation_usd": 82,
+        "ad_variant_id": "ad_34"
+      }
+    ],
+    "unallocated_budget_usd": 37.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_305"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 47
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_306"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 44
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_305"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 12.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 7,
+          "denominator": 55
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "case_374",
+        "proposed_change": "Update copy to lead with 'Check your phone model compatibility first' before mentioning colour selection.",
+        "source_id": "case_374",
+        "element": "ad_copy",
+        "ad_variant_id": "ad_33",
+        "reason": "To test if explicit compatibility guidance reduces returns and improves conversion efficiency."
+      }
+    ],
+    "comparisons": [
+      {
+        "held_fixed": [
+          "media_assets",
+          "region_mumbai"
+        ],
+        "finding": "Proposed test to determine if leading with compatibility messaging reduces return rates and improves cost_per_outcome.",
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+          "ad_33_control",
+          "ad_33_test_compatibility_first"
+        ],
+        "varied": [
+          "ad_copy_lead_compatibility"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_37",
+        "detail": "Ad limit $88 for ad_33 in scope_305: Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "scope_306",
+        "detail": "Eligible placement in Delhi NCR. Spend cap $82."
+      },
+      {
+        "source_id": "scope_305",
+        "detail": "Eligible placement in Mumbai. Spend cap $106."
+      }
+    ],
+    "rationale": "Funded ad_33 in Mumbai ($88) and ad_34 in Delhi NCR ($82) based on confirmed performance and adherence to the 10% return rate guardrail. The remaining $37 is insufficient for the required $56 minimum ($20 per arm + $16 setup) to initiate the proposed compatibility A/B test in Mumbai. The test is proposed for future consideration once additional budget is available."
+  }
+}

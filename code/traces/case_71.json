@@ -1,0 +1,189 @@
+{
+  "case_id": "case_71",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 19567.3,
+  "opened_source_ids": [
+    "ab-test_71",
+    "ad-limit_819",
+    "ad-limit_820",
+    "ad_181",
+    "ad_200",
+    "ad_201",
+    "arm_01",
+    "arm_02",
+    "campaign_25",
+    "case_71",
+    "delivery_1978",
+    "delivery_1979",
+    "outcome-report_5234",
+    "outcome-report_5235",
+    "scope_1094",
+    "scope_1095",
+    "secondary-report_2044",
+    "secondary-report_2045",
+    "video-segment_555",
+    "video-segment_556",
+    "video-segment_557",
+    "video-segment_558",
+    "video-segment_559",
+    "video-segment_560"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.18
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6023,
+    "completion_tokens": 706,
+    "total_tokens": 6729,
+    "estimated_cost_usd": 0.000884,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_71",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "allocation_usd": 150,
+        "ad_variant_id": "ad_201"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 315
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Test minor variation in caption hook or CTA button text while keeping the winning training video asset and destination fixed.",
+        "reference": "ad_201 ad_copy and cta",
+        "ad_variant_id": "ad_201",
+        "reason": "ad_201 proved highly efficient ($9.94 CPO); testing minor copy variations can optimize conversion further without altering the successful training footage.",
+        "element": "ad_copy / CTA",
+        "source_id": "ab-test_71"
+      }
+    ],
+    "comparisons": [
+      {
+        "varied": [
+          "The presentation/footage framing between side profile and training footage."
+        ],
+        "finding": "ad_201 delivered a lower cost per outcome ($9.94 vs $13.45) while meeting the secondary return rate guardrail (6.35% <= 10%).",
+        "comparison_id": "ab-test_71",
+        "held_fixed": [
+          "Same eligible randomized audience",
+          "placement",
+          "delivery dates and qualifying cohort",
+          "offer and destination"
+        ],
+        "arms": [
+          "ad_200",
+          "ad_201"
+        ],
+        "status": "analyzed"
+      },
+      {
+        "arms": [
+          "ad_201",
+          "ad_201_cta_test"
+        ],
+        "comparison_id": null,
+        "status": "proposed",
+        "varied": [
+          "CTA button text or caption hook"
+        ],
+        "held_fixed": [
+          "Target audience (California shoppers comparing open-ear earbuds for calls)",
+          "media asset",
+          "placement (scope_1094)"
+        ],
+        "finding": "Propose testing CTA variant or text hook adjustment on rollout-ready ad_201."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_201 achieved cost_per_outcome of $9.94 with return rate 6.35% (<= 10%), outperforming ad_200 in scope_1094.",
+        "source_id": "outcome-report_5235"
+      },
+      {
+        "source_id": "case_71",
+        "detail": "ad_201 is allocated $150 budget for California open-ear placement scope_1094."
+      }
+    ],
+    "rationale": "We allocate the $150 budget to ad_201 in scope_1094 because it established superior performance with a $9.94 cost per outcome and a compliant 6.35% return rate, satisfying the secondary guardrail (<= 10%). Ad_200 and ad_201 completed a controlled A/B test (ab-test_71), where ad_201 proved more efficient. We propose a follow-up A/B test varying CTA or caption copy on ad_201 while holding the winning training video and audience fixed."
+  }
+}

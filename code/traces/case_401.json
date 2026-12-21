@@ -1,0 +1,171 @@
+{
+  "case_id": "case_401",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19784.53,
+  "opened_source_ids": [
+    "ad-limit_570",
+    "ad-limit_571",
+    "ad_46",
+    "ad_47",
+    "campaign_10",
+    "case_401",
+    "delivery_2428",
+    "delivery_2429",
+    "outcome-report_5092",
+    "outcome-report_5094",
+    "scope_1423",
+    "scope_1424",
+    "secondary-report_2439",
+    "secondary-report_2440"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4685,
+    "completion_tokens": 647,
+    "total_tokens": 5332,
+    "estimated_cost_usd": 0.000728,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_401",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1423"
+        },
+        "allocation_usd": 70
+      },
+      {
+        "allocation_usd": 50,
+        "scope": {
+          "scope_id": "scope_1424"
+        },
+        "ad_variant_id": "ad_47"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1423"
+        },
+        "spend_usd": 434.04,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 3.03,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 132
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1424"
+        },
+        "spend_usd": 434.04,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 380
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The draft creative question asks if the sizing guide should show its audience more explicitly; ad_47 is the primary candidate for this copy iteration.",
+        "source_id": "case_401",
+        "reference": "Draft creative question: 'should the sizing guide show its audience more explicitly?'",
+        "proposed_change": "Update copy to explicitly state the audience (e.g., 'For infrastructure architects: Sizing your next AI deployment? Download the NVIDIA DGX guide...') to test if explicit audience targeting improves conversion.",
+        "ad_variant_id": "ad_47",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "arms": [
+          "ad_46",
+          "ad_47"
+        ],
+        "comparison_id": null,
+        "finding": "The client is testing whether the sizing guide should show its audience more explicitly. ad_47 currently focuses on sizing/capacity, while ad_46 focuses on system overview. A controlled A/B test comparing these two variants will isolate the impact of explicit audience-sizing copy on download conversion rates.",
+        "held_fixed": [
+          "channel",
+          "region_audience_intent"
+        ],
+        "varied": [
+          "ad_copy"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_401",
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download; budget $120, cutoff 2026-08-19, guardrail failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "ad-limit_570",
+        "detail": "Ad limit $70 for ad_46 in scope_1423: Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "ad-limit_571",
+        "detail": "Ad limit $50 for ad_47 in scope_1424: Current signed spend clearance for this placement."
+      }
+    ],
+    "rationale": "The $120 budget is fully allocated to ad_46 ($70) and ad_47 ($50) based on their respective spend limits and performance metrics, both of which meet the failed_guide_delivery_rate guardrail of <= 8%. A proposed A/B test between ad_46 and ad_47 will address the creative question regarding explicit audience targeting in the sizing guide copy. No budget remains unallocated."
+  }
+}

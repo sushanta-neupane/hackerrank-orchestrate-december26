@@ -1,0 +1,132 @@
+{
+  "case_id": "case_209",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19883.4,
+  "opened_source_ids": [
+    "ad_54",
+    "ad_55",
+    "campaign_12",
+    "case_209",
+    "delivery_961",
+    "delivery_962",
+    "outcome-report_1966",
+    "outcome-report_1968",
+    "scope_425",
+    "scope_426",
+    "secondary-report_2506",
+    "secondary-report_2508"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4277,
+    "completion_tokens": 279,
+    "total_tokens": 4556,
+    "estimated_cost_usd": 0.000539,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_209",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_55",
+        "allocation_usd": 130,
+        "scope": {
+          "scope_id": "scope_425"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "spend_usd": 425.46,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 77.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": false,
+          "numerator": 93,
+          "denominator": 120
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "spend_usd": 425.46,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 82.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": true,
+          "numerator": 99,
+          "denominator": 120
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_55 met the secondary guardrail (82.5% >= 80%) while ad_54 failed (77.5% < 80%).",
+        "source_id": "secondary-report_2508"
+      },
+      {
+        "detail": "ad_55 is the only eligible ad meeting the target_company_share_of_booked_demos guardrail.",
+        "source_id": "case_209"
+      }
+    ],
+    "rationale": "Ad 55 is the only ad that satisfies the secondary guardrail requirement of >= 80% target company share of booked demos (82.5% vs 77.5% for ad 54). Consequently, the entire $130 budget is allocated to ad 55 to maximize efficient, qualified demo attendance in the Northeast region."
+  }
+}

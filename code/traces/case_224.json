@@ -1,0 +1,182 @@
+{
+  "case_id": "case_224",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 21657.53,
+  "opened_source_ids": [
+    "ad-limit_522",
+    "ad-limit_523",
+    "ad_97",
+    "ad_98",
+    "ad_99",
+    "campaign_21",
+    "case_224",
+    "delivery_2397",
+    "delivery_2398",
+    "delivery_2399",
+    "outcome-report_5030",
+    "outcome-report_5032",
+    "outcome-report_5034",
+    "scope_1398",
+    "scope_1399",
+    "secondary-report_2408",
+    "secondary-report_2409",
+    "secondary-report_2410"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.16
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4958,
+    "completion_tokens": 435,
+    "total_tokens": 5393,
+    "estimated_cost_usd": 0.000669,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_224",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1398"
+        },
+        "allocation_usd": 45
+      },
+      {
+        "scope": {
+          "scope_id": "scope_1399"
+        },
+        "ad_variant_id": "ad_98",
+        "allocation_usd": 75
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1398"
+        },
+        "spend_usd": 880.64,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 312
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1399"
+        },
+        "spend_usd": 880.64,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 518
+        }
+      },
+      {
+        "ad_variant_id": "ad_99",
+        "scope": {
+          "scope_id": "scope_1398"
+        },
+        "spend_usd": 880.64,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 15.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 48,
+          "denominator": 320
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Ad limit $45 for ad_97 in scope_1398.",
+        "source_id": "ad-limit_522"
+      },
+      {
+        "detail": "Ad limit $75 for ad_98 in scope_1399.",
+        "source_id": "ad-limit_523"
+      },
+      {
+        "detail": "seven_day_uninstall_rate for ad_97 is 7.69% (<= 10%).",
+        "source_id": "secondary-report_2408"
+      },
+      {
+        "detail": "seven_day_uninstall_rate for ad_98 is 6.76% (<= 10%).",
+        "source_id": "secondary-report_2409"
+      },
+      {
+        "detail": "ad_99 excluded due to seven_day_uninstall_rate of 15% (> 10%).",
+        "source_id": "secondary-report_2410"
+      }
+    ],
+    "rationale": "Ad_97 and ad_98 are funded up to their respective ad limits of $45 and $75, as both meet the seven_day_uninstall_rate guardrail of <= 10%. Ad_99 is excluded because its uninstall rate of 15% exceeds the guardrail. The proposed creative test is not yet approved and therefore does not affect today's spend allocation."
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "case_id": "case_406",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20246.42,
+  "opened_source_ids": [
+    "ad-limit_108",
+    "ad_113",
+    "ad_114",
+    "campaign_24",
+    "case_406",
+    "delivery_1127",
+    "delivery_1128",
+    "outcome-report_2349",
+    "outcome-report_2350",
+    "scope_534",
+    "scope_535",
+    "secondary-report_1196",
+    "secondary-report_1197"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4313,
+    "completion_tokens": 526,
+    "total_tokens": 4839,
+    "estimated_cost_usd": 0.000642,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_406",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_114",
+        "allocation_usd": 72,
+        "scope": {
+          "scope_id": "scope_534"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "spend_usd": 352.45,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 34,
+          "denominator": 459
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "spend_usd": 418.5,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.48,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 321
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "outcome-report_2350",
+        "element": "ad_copy",
+        "proposed_change": "Revise copy to emphasize the 'starter brief' and 'prescribed workflow' more clearly, as seen in the successful ad_114.",
+        "reason": "ad_113 has zero settled outcomes, suggesting the current messaging is not driving the required verified first published project.",
+        "reference": "outcome-report_2350",
+        "ad_variant_id": "ad_113"
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "ad_113",
+          "ad_114"
+        ],
+        "finding": "ad_113 has zero settled outcomes while ad_114 is performing with a confirmed cost_per_outcome. Recommend testing ad_113 with new creative.",
+        "comparison_id": null,
+        "status": "proposed",
+        "varied": [
+          "ad_variant_id"
+        ],
+        "held_fixed": [
+          "scope_534"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2349",
+        "detail": "ad_114 is performing with a confirmed cost_per_outcome of 8.37 USD and meets the secondary guardrail."
+      },
+      {
+        "detail": "ad_113 has zero settled outcomes in the current cohort.",
+        "source_id": "outcome-report_2350"
+      },
+      {
+        "detail": "ad_114 is capped at 72 USD in scope_534.",
+        "source_id": "ad-limit_108"
+      }
+    ],
+    "rationale": "We are committing the remaining $72 to ad_114, which is the only ad currently delivering confirmed outcomes within the secondary guardrail limits. Because ad_113 has zero settled outcomes, we recommend a creative revision to its copy to better align with the successful messaging of ad_114. The remaining $73 is left unallocated due to the current ad-limit constraints on the performing creative."
+  }
+}

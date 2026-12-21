@@ -1,0 +1,194 @@
+{
+  "case_id": "case_561",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20609.8,
+  "opened_source_ids": [
+    "ab-test_561",
+    "ad_166",
+    "ad_67",
+    "ad_68",
+    "arm_01",
+    "arm_02",
+    "campaign_15",
+    "case_561",
+    "delivery_614",
+    "delivery_615",
+    "outcome-report_1284",
+    "outcome-report_1286",
+    "scope_187",
+    "scope_188",
+    "secondary-report_706",
+    "secondary-report_707"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.21
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5332,
+    "completion_tokens": 3077,
+    "total_tokens": 8409,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_561",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "spend_usd": 641.41,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 672
+        }
+      },
+      {
+        "ad_variant_id": "ad_166",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "spend_usd": 641.41,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_166",
+        "element": "opening line in ad copy",
+        "reference": "Check participating retailers for the featured multipack before the holidays.",
+        "proposed_change": "Hold the proposed opening-line edit until stock_related_cancellation_rate settles (2026-12-23); do not apply before the next flight.",
+        "reason": "The treatment arm (ad_166) shows a lower CPO ($3.98 vs $6.54) and more outcomes (161 vs 98), but its stock_related_cancellation_rate is still pending and settles 2026-12-23—after the 2026-12-22 decision deadline. A pending guardrail cannot be treated as passing, so the creative edit cannot be cleared for the next flight.",
+        "source_id": "ab-test_561"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_561",
+        "arms": [
+          "ad_67",
+          "ad_166"
+        ],
+        "varied": [
+          "opening line in ad copy (treatment adds 'Check participating retailers for the featured multipack before the holidays.')"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement (Instagram feed, Greater London)",
+          "delivery dates (2026-12-05)",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label (Learn more)",
+          "total arm spend"
+        ],
+        "finding": "Treatment (ad_166) achieved a lower cost_per_outcome ($3.98 vs $6.54) and more qualifying outcomes (161 vs 98), but its stock_related_cancellation_rate is pending (settles 2026-12-23) and therefore cannot be funded at the 2026-12-19 cutoff. Control (ad_67) passes the <=8% guardrail at 7.29% and is the only fundable variant."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_561",
+        "detail": "Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, guardrail stock_related_cancellation_rate <= 8%, cutoff 2026-12-19."
+      },
+      {
+        "source_id": "scope_187",
+        "detail": "Greater London, instagram_feed, eligible, max_spend $145."
+      },
+      {
+        "source_id": "outcome-report_1284",
+        "detail": "ad_67 qualifying outcomes = 98 in scope_187."
+      },
+      {
+        "source_id": "secondary-report_706",
+        "detail": "ad_67 stock_related_cancellation_rate = 49/672 = 7.29% (confirmed, meets <=8%)."
+      },
+      {
+        "source_id": "delivery_614",
+        "detail": "ad_67 ran in scope_187 on 2026-12-05, spend $641.41."
+      },
+      {
+        "source_id": "outcome-report_1286",
+        "detail": "ad_166 qualifying outcomes = 161 in scope_187."
+      },
+      {
+        "source_id": "secondary-report_707",
+        "detail": "ad_166 stock_related_cancellation_rate is pending; settles 2026-12-23 (after decision deadline)."
+      },
+      {
+        "source_id": "delivery_615",
+        "detail": "ad_166 ran in scope_187 on 2026-12-05, spend $641.41."
+      },
+      {
+        "source_id": "ab-test_561",
+        "detail": "Controlled A/B: Arm A (ad_67) control vs Arm B (ad_166) treatment adding an opening line; all other elements held fixed; reported 2026-12-17."
+      }
+    ],
+    "rationale": "ad_67 is the only variant that passes both the primary objective (CPO $6.54, confirmed) and the secondary guardrail (stock_related_cancellation_rate 7.29% <= 8%, confirmed), so it receives the full $145 in scope_187. ad_166, despite a superior CPO of $3.98 and 161 outcomes, has a pending stock_related_cancellation_rate that settles 2026-12-23—after the 2026-12-22 decision deadline—and therefore cannot receive spend. The proposed creative edit (adding the opening line \"Check participating retailers for the featured multipack before the holidays.\") shows promise in the A/B test but cannot be applied before the next flight until the guardrail is confirmed."
+  }
+}

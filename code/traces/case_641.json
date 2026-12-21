@@ -1,0 +1,201 @@
+{
+  "case_id": "case_641",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 19529.93,
+  "opened_source_ids": [
+    "ab-test_641",
+    "ad_190",
+    "ad_85",
+    "ad_86",
+    "arm_01",
+    "arm_02",
+    "campaign_19",
+    "case_641",
+    "delivery_2479",
+    "delivery_2480",
+    "outcome-report_5194",
+    "outcome-report_5196",
+    "scope_1460",
+    "scope_1461",
+    "secondary-report_2490",
+    "secondary-report_2491"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.21
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 16968,
+    "completion_tokens": 5401,
+    "total_tokens": 22369,
+    "estimated_cost_usd": 0.0,
+    "calls": 4,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_641",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_190",
+        "scope": {
+          "scope_id": "scope_1460"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1460"
+        },
+        "spend_usd": 723.84,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 792
+        }
+      },
+      {
+        "ad_variant_id": "ad_190",
+        "scope": {
+          "scope_id": "scope_1460"
+        },
+        "spend_usd": 723.84,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 904
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "arms": [
+          "ad_85",
+          "ad_190"
+        ],
+        "comparison_id": "ab-test_641",
+        "finding": "Telugu + Learn More (ad_190) achieved $3.23 CPO (224 outcomes) vs $6.46 CPO (112 outcomes) for English + Shop Now (ad_85), a 50% cost reduction. Both arms met the 10% delivery-failure guardrail (8.85% vs 9.09%). Because language and CTA changed simultaneously, the improvement cannot be cleanly attributed to translation alone.",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement (Instagram feed, Hyderabad)",
+          "delivery dates (2026-10-26)",
+          "media asset",
+          "offer",
+          "destination",
+          "total arm spend"
+        ],
+        "status": "analyzed",
+        "varied": [
+          "primary_ad_copy_language (English to Telugu)",
+          "CTA (Shop Now to Learn More)"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, guardrail first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20.",
+        "source_id": "case_641"
+      },
+      {
+        "detail": "Eligible Hyderabad Instagram feed scope, max spend $120.",
+        "source_id": "scope_1460"
+      },
+      {
+        "detail": "ad_190 qualifying outcomes = 224 in scope_1460.",
+        "source_id": "outcome-report_5196"
+      },
+      {
+        "detail": "ad_85 qualifying outcomes = 112 in scope_1460.",
+        "source_id": "outcome-report_5194"
+      },
+      {
+        "detail": "ad_190 first_order_delivery_failure_rate = 80/904 = 8.85% (meets <=10% limit).",
+        "source_id": "secondary-report_2491"
+      },
+      {
+        "detail": "ad_85 first_order_delivery_failure_rate = 72/792 = 9.09% (meets <=10% limit).",
+        "source_id": "secondary-report_2490"
+      },
+      {
+        "detail": "ad_190 ran in scope_1460 on 2026-10-26, spent $723.84.",
+        "source_id": "delivery_2480"
+      },
+      {
+        "detail": "ad_85 ran in scope_1460 on 2026-10-26, spent $723.84.",
+        "source_id": "delivery_2479"
+      },
+      {
+        "detail": "Controlled A/B: Arm A (ad_85, English, Shop Now) vs Arm B (ad_190, Telugu, Learn More); varied language + CTA; held fixed audience, platform, dates, media, offer, destination, spend.",
+        "source_id": "ab-test_641"
+      }
+    ],
+    "rationale": "Fund ad_190 (Telugu, Learn More) in scope_1460 at the full $120: it delivered $3.23 CPO (224 outcomes) versus $6.46 (112 outcomes) for the English control, a 50% cost advantage, and meets the 10% delivery-failure guardrail at 8.85%. Pune (scope_1461) is ineligible, so no budget goes there. The A/B test varied both language and CTA simultaneously, so the team cannot cleanly credit the improvement to translation alone; a follow-up single-variable test isolating CTA while holding Telugu fixed is recommended to answer that question."
+  }
+}

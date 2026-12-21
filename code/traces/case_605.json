@@ -1,0 +1,201 @@
+{
+  "case_id": "case_605",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20525.3,
+  "opened_source_ids": [
+    "ad-limit_466",
+    "ad-limit_467",
+    "ad_67",
+    "ad_68",
+    "campaign_15",
+    "case_605",
+    "delivery_1917",
+    "delivery_1918",
+    "delivery_1919",
+    "outcome-report_4030",
+    "outcome-report_4032",
+    "outcome-report_4034",
+    "scope_1053",
+    "scope_1054",
+    "secondary-report_1986",
+    "secondary-report_1987",
+    "secondary-report_1988"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.25
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5291,
+    "completion_tokens": 1688,
+    "total_tokens": 6979,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_605",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1053"
+        },
+        "allocation_usd": 72
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1054"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 38.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1053"
+        },
+        "spend_usd": 1060.36,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 602
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1053"
+        },
+        "spend_usd": 1060.36,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 770
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1054"
+        },
+        "spend_usd": 1126.58,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 56,
+          "denominator": 952
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_605",
+        "detail": "Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, guardrail stock_related_cancellation_rate <= 8%, cutoff 2026-12-17."
+      },
+      {
+        "source_id": "outcome-report_4032",
+        "detail": "ad_68 in scope_1053: 224 qualifying outcomes, CPO $4.73 (confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4034",
+        "detail": "ad_68 in scope_1054: 98 qualifying outcomes, CPO $11.50 (confirmed)."
+      },
+      {
+        "source_id": "outcome-report_4030",
+        "detail": "ad_67 in scope_1053: 140 qualifying outcomes, CPO $7.57 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1987",
+        "detail": "ad_68 scope_1053 cancellation rate 42/770 = 5.45% (passes <= 8%)."
+      },
+      {
+        "source_id": "secondary-report_1988",
+        "detail": "ad_68 scope_1054 cancellation rate 56/952 = 5.88% (passes <= 8%)."
+      },
+      {
+        "source_id": "secondary-report_1986",
+        "detail": "ad_67 scope_1053 cancellation rate 28/602 = 4.65% (passes <= 8%)."
+      },
+      {
+        "source_id": "ad-limit_467",
+        "detail": "Ad limit $72 for ad_68 in scope_1053 (placement approval)."
+      },
+      {
+        "source_id": "scope_1053",
+        "detail": "Greater London facebook_stories, eligible, max spend $72."
+      },
+      {
+        "source_id": "scope_1054",
+        "detail": "West Midlands facebook_stories, eligible, max spend $35."
+      }
+    ],
+    "rationale": "ad_68 is the clear winner on cost_per_outcome: $4.73 in Greater London (scope_1053) versus ad_67's $7.57, and it is the only variant with confirmed delivery in West Midlands (scope_1054, $11.50 CPO). All three delivery-level results pass the stock_related_cancellation_rate guardrail (≤ 8%), so both eligible scopes receive their full approved caps ($72 + $35 = $107). The remaining $38 is unallocated because no additional eligible scope or ad-limit room exists within the $145 budget."
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20251.08,
+  "opened_source_ids": [
+    "ab-test_379",
+    "ad-limit_861",
+    "ad-limit_862",
+    "ad_137",
+    "ad_206",
+    "ad_207",
+    "arm_01",
+    "arm_02",
+    "campaign_29",
+    "case_379",
+    "delivery_2219",
+    "delivery_2220",
+    "outcome-report_5248",
+    "outcome-report_5249",
+    "scope_1268",
+    "scope_1269",
+    "secondary-report_2248",
+    "secondary-report_2249",
+    "video-segment_597",
+    "video-segment_598",
+    "video-segment_599",
+    "video-segment_600",
+    "video-segment_601",
+    "video-segment_602"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5995,
+    "completion_tokens": 716,
+    "total_tokens": 6711,
+    "estimated_cost_usd": 0.000886,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_379",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_207"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_206",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 402
+        }
+      },
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 414
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The current winner (ad_207) uses a generic 'Sign Up' CTA. Testing a more specific CTA may further optimize the cost_per_outcome.",
+        "element": "CTA",
+        "ad_variant_id": "ad_207",
+        "source_id": "ab-test_379",
+        "proposed_change": "Change 'Sign Up' to 'Start Your Review' to test if a more specific action-oriented CTA improves conversion for the starter exercise.",
+        "reference": "ab-test_379"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "arms": [
+          "ad_206",
+          "ad_207"
+        ],
+        "comparison_id": "ab-test_379",
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "ad_207 outperformed ad_206 with a lower cost_per_outcome (11.27 vs 15.26) while maintaining a similar first_exercise_test_failure_rate (8.7% vs 8.96%). The primary difference was the CTA (ad_206: 'Open the starter exercise'; ad_207: 'Sign Up').",
+        "varied": [
+          "CTA"
+        ]
+      },
+      {
+        "held_fixed": [
+          "ad_207_creative_video",
+          "ad_copy",
+          "audience",
+          "placement"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "arms": [
+          "ad_207",
+          "ad_207_variant_test"
+        ],
+        "finding": "Proposed test to isolate the impact of the 'Sign Up' CTA versus a more descriptive 'Start Your Review' CTA on the winning ad_207 creative.",
+        "comparison_id": null,
+        "status": "proposed"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "ad_207 achieved a lower cost_per_outcome of 11.27 compared to 15.26 for ad_206. Both met the secondary guardrail of first_exercise_test_failure_rate <= 12%.",
+        "source_id": "outcome-report_5249"
+      },
+      {
+        "detail": "ad_207 is approved for the Northeast scope_1268 with a $125 limit.",
+        "source_id": "ad-limit_862"
+      }
+    ],
+    "rationale": "Ad_207 is the clear winner based on the analyzed experiment (ab-test_379), delivering a lower cost_per_outcome of 11.27 while remaining well within the 12% failure rate guardrail. Ad_206 is excluded due to its higher cost. The proposed follow-up test will isolate the CTA's impact on the winning creative to further optimize performance."
+  }
+}

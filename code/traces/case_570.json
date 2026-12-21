@@ -1,0 +1,176 @@
+{
+  "case_id": "case_570",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20646.6,
+  "opened_source_ids": [
+    "ad-limit_632",
+    "ad-limit_635",
+    "ad_12",
+    "ad_13",
+    "ad_146",
+    "campaign_03",
+    "case_570",
+    "delivery_2312",
+    "delivery_2313",
+    "outcome-report_4857",
+    "outcome-report_4859",
+    "scope_1335",
+    "scope_1336",
+    "secondary-report_2329",
+    "secondary-report_2330",
+    "video-segment_460",
+    "video-segment_461",
+    "video-segment_462",
+    "video-segment_499"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5574,
+    "completion_tokens": 2704,
+    "total_tokens": 8278,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_570",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "spend_usd": 732.08,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 306
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "spend_usd": 732.08,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 322
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_12",
+        "element": "ad_copy",
+        "reference": "ad_146 copy front-loads a direct imperative: 'Choose a pickup time in the Starbucks app before you leave.'",
+        "proposed_change": "Prepend the line 'Choose a pickup time in the Starbucks app before you leave.' before the existing caption so the pickup-time promise leads the copy.",
+        "reason": "The placement note (ad-limit_632) requires the pickup-time promise to be prominent in caption-only copy; front-loading a direct imperative makes the promise the first thing a scroller reads, mirroring the structure already used in ad_146.",
+        "source_id": "ad-limit_632"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_570",
+        "detail": "Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, guardrail seven_day_uninstall_rate <= 10%, cutoff 2026-06-04."
+      },
+      {
+        "source_id": "scope_1335",
+        "detail": "Seattle facebook_feed scope, eligible, max spend $130."
+      },
+      {
+        "source_id": "ad-limit_632",
+        "detail": "ad_12 in scope_1335: caption-only placement confirmed; show pickup-time promise in copy with Install Now; no attached image or video. Max $130."
+      },
+      {
+        "source_id": "ad-limit_635",
+        "detail": "ad_13 in scope_1335: cross-check against same placement sign-off; caption-only, no attached image or video. Max $130."
+      },
+      {
+        "source_id": "delivery_2313",
+        "detail": "ad_12 ran in scope_1335 on 2026-04-19, spent $732.08."
+      },
+      {
+        "source_id": "outcome-report_4859",
+        "detail": "ad_12 qualifying outcomes in scope_1335: 104 first fulfilled paid app orders."
+      },
+      {
+        "source_id": "secondary-report_2330",
+        "detail": "ad_12 seven_day_uninstall_rate: 21/322 = 6.52%, meets <= 10% guardrail."
+      },
+      {
+        "source_id": "delivery_2312",
+        "detail": "ad_13 ran in scope_1335 on 2026-04-19, spent $732.08; carries attached video media/starbucks/scheduled-pickup-1094349916323568.mp4."
+      },
+      {
+        "source_id": "video-segment_462",
+        "detail": "ad_13 video segment 4000-7800 ms: 7231→4583 playbacks, 149 CTA clicks — strongest creative evidence but irrelevant to caption-only placement."
+      }
+    ],
+    "rationale": "Yes, Seattle's caption-only pickup placement can be filled without a new asset: ad_12 already carries the required pickup-time promise in copy, the Install Now CTA, and no attached image or video (media_path is empty), satisfying ad-limit_632 exactly. ad_13, despite richer video-segment creative evidence, is disqualified for this placement because it ships an attached .mp4, violating the \"send no attached image or video\" sign-off. ad_12's confirmed cost_per_outcome of $7.04 and 6.52% seven-day uninstall rate both clear the objective and guardrail, so the full $130 is allocated to ad_12 in scope_1335 with $0 unallocated. For a future test, front-loading a direct imperative (\"Choose a pickup time in the Starbucks app before you leave.\") would strengthen the pickup-time promise in the caption-only format."
+  }
+}

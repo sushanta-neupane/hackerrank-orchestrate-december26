@@ -1,0 +1,180 @@
+{
+  "case_id": "case_424",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 13462.01,
+  "opened_source_ids": [
+    "ab-test_424",
+    "ad_157",
+    "ad_46",
+    "ad_47",
+    "arm_01",
+    "arm_02",
+    "campaign_10",
+    "case_424",
+    "delivery_581",
+    "delivery_582",
+    "outcome-report_1218",
+    "outcome-report_1220",
+    "scope_165",
+    "scope_166",
+    "secondary-report_672",
+    "secondary-report_673"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.09
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7382,
+    "completion_tokens": 756,
+    "total_tokens": 8138,
+    "estimated_cost_usd": 0.001041,
+    "calls": 3,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_424",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "ad_variant_id": "ad_157",
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "spend_usd": 544.24,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 336
+        }
+      },
+      {
+        "ad_variant_id": "ad_157",
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "spend_usd": 544.24,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 396
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "ab-test_424",
+        "proposed_change": "Add the opening line 'Start here if you are planning AI factory infrastructure.' to existing infrastructure planning copy.",
+        "reason": "Controlled A/B test ab-test_424 demonstrates that this specific creative edit improves unique confirmed AI factory guide downloads and reduces cost per outcome while keeping the failed guide delivery rate within the guardrail limit.",
+        "ad_variant_id": "ad_157",
+        "element": "caption opening line",
+        "reference": "Start here if you are planning AI factory infrastructure."
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "ab-test_424",
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "finding": "Adding the opening line 'Start here if you are planning AI factory infrastructure.' to ad_157 improved performance, achieving a lower cost per outcome ($5.04 vs $10.47 for control ad_46) while maintaining a safe failed_guide_delivery_rate (7.07% vs 7.14%).",
+        "status": "analyzed",
+        "varied": [
+          "caption opening line"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_424",
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download; budget $120, cutoff 2026-08-22, guardrail failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "detail": "Eligible placement in Northeast. Spend cap $120.",
+        "source_id": "scope_165"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_157 in scope_165: count=108.",
+        "source_id": "outcome-report_1220"
+      },
+      {
+        "source_id": "secondary-report_673",
+        "detail": "failed_guide_delivery_rate was 28 of 396 over 3 days."
+      },
+      {
+        "source_id": "ab-test_424",
+        "detail": "A/B test ab-test_424 comparing control ad_46 and treatment ad_157 in Northeast facebook_feed."
+      }
+    ],
+    "rationale": "Allocate the full $120 budget to ad_157 in scope_165 because it achieved a superior cost per outcome ($5.04 vs $10.47) and satisfied the secondary guardrail (failed_guide_delivery_rate of 7.07% <= 8%). We can claim that adding the opening caption line 'Start here if you are planning AI factory infrastructure.' improved unique confirmed AI factory guide downloads, and this edit can be repeated across similar infrastructure-focused placements. Ad_46 is excluded due to a higher cost per outcome."
+  }
+}

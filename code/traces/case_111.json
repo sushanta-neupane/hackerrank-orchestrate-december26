@@ -1,0 +1,145 @@
+{
+  "case_id": "case_111",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20199.05,
+  "opened_source_ids": [
+    "ad_139",
+    "ad_140",
+    "campaign_30",
+    "case_111",
+    "delivery_877",
+    "delivery_878",
+    "outcome-report_1774",
+    "outcome-report_1776",
+    "scope_370",
+    "scope_371",
+    "secondary-report_946",
+    "secondary-report_947"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4163,
+    "completion_tokens": 534,
+    "total_tokens": 4697,
+    "estimated_cost_usd": 0.00063,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_111",
+    "allocations": [
+      {
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_370"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "spend_usd": 440.05,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 13.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false,
+          "numerator": 39,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "spend_usd": 440.05,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 420
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "Ad_140 meets the workflow verification failure rate guardrail (10% <= 12%), whereas ad_139 fails the guardrail (13% > 12%).",
+        "ad_variant_id": "ad_140",
+        "source_id": "secondary-report_947",
+        "reference": "Secondary guardrail workflow_verification_failure_rate <= 12%",
+        "element": "ad_copy",
+        "proposed_change": "Maintain current instruction-focused ad copy directing users to install the app, open the assigned workflow, and verify output."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_139 met cost_per_outcome of $4.19 but failed the secondary guardrail with a workflow_verification_failure_rate of 13% (exceeding the 12% limit).",
+        "source_id": "secondary-report_946"
+      },
+      {
+        "detail": "ad_140 met the secondary guardrail with a workflow_verification_failure_rate of 10% (39/300 was ad_139; 42/420 was ad_140 at 10%, meeting <=12%) and achieved cost_per_outcome of $5.50 in scope_370.",
+        "source_id": "secondary-report_947"
+      },
+      {
+        "detail": "Eligible scope scope_370 in Northeast permits up to $130 in spend.",
+        "source_id": "case_111"
+      }
+    ],
+    "rationale": "Ad_140 is funded with the full $130 budget in scope_370 because it successfully meets the secondary guardrail with a workflow verification failure rate of 10% (<=12%). Ad_139 is disqualified from receiving the new budget because its workflow verification failure rate of 13% violates the 12% ceiling. With no remaining unallocated budget, $0 is left unallocated."
+  }
+}

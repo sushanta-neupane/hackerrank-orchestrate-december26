@@ -1,0 +1,246 @@
+{
+  "case_id": "case_598",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 38823.53,
+  "opened_source_ids": [
+    "ad-limit_34",
+    "ad_33",
+    "ad_34",
+    "campaign_07",
+    "case_598",
+    "delivery_774",
+    "delivery_775",
+    "delivery_776",
+    "outcome-report_1547",
+    "outcome-report_1549",
+    "outcome-report_1551",
+    "scope_303",
+    "scope_304",
+    "secondary-report_843",
+    "secondary-report_844",
+    "secondary-report_845"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 17091,
+    "completion_tokens": 8461,
+    "total_tokens": 25552,
+    "estimated_cost_usd": 0.0,
+    "calls": 4,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_598",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "allocation_usd": 82
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 47
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 44
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 12.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 7,
+          "denominator": 55
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_33",
+        "element": "ad_copy",
+        "reference": "Current copy: Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+        "proposed_change": "Restructure to lead with the compatibility check: Check your phone model for compatibility first, then pick your Stack Leatherette colour.",
+        "reason": "Tests whether explicitly leading with the compatibility check before colour selection improves cost_per_outcome while keeping eligible_case_return_rate at or below 10 percent, per the campaign brief goal of having buyers verify their phone model before choosing a colour.",
+        "source_id": "ad_33"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": "",
+        "arms": [
+          "ad_33 control with current copy",
+          "ad_33 variant with compatibility-first copy"
+        ],
+        "varied": [
+          "ad_copy_headline"
+        ],
+        "held_fixed": [
+          "media",
+          "audience",
+          "channel",
+          "region"
+        ],
+        "finding": "Budget supports the test: 65 balance is at least 56 minimum (2 x 20 media per arm plus 16 one-time setup). However the 48-hour decision window from 2026-05-13 to 2026-05-15 is too short for a new test to mature. Switching would be justified only if the compatibility-first arm shows lower cost_per_outcome than the control 5.00 while keeping return rate at or below 10 percent."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_598",
+        "detail": "Budget 207, objective cost_per_outcome on retained_eligible_stack_case_order, guardrail eligible_case_return_rate at or below 10 percent, cutoff 2026-05-13, deadline 2026-05-15."
+      },
+      {
+        "source_id": "scope_303",
+        "detail": "Mumbai facebook_feed, eligible, max spend 106."
+      },
+      {
+        "source_id": "scope_304",
+        "detail": "Delhi NCR facebook_feed, eligible, max spend 82."
+      },
+      {
+        "source_id": "ad-limit_34",
+        "detail": "ad_33 in scope_303 capped at 60 (signed placement clearance for current rollout)."
+      },
+      {
+        "source_id": "outcome-report_1547",
+        "detail": "ad_33 scope_303: 20 qualifying retained eligible orders."
+      },
+      {
+        "source_id": "outcome-report_1549",
+        "detail": "ad_34 scope_304: 14 qualifying retained eligible orders."
+      },
+      {
+        "source_id": "outcome-report_1551",
+        "detail": "ad_34 scope_303: 27 qualifying retained eligible orders."
+      },
+      {
+        "source_id": "secondary-report_843",
+        "detail": "ad_33 scope_303 return rate 3 of 47 = 6.38 percent (meets guardrail)."
+      },
+      {
+        "source_id": "secondary-report_844",
+        "detail": "ad_34 scope_304 return rate 3 of 44 = 6.82 percent (meets guardrail)."
+      },
+      {
+        "source_id": "secondary-report_845",
+        "detail": "ad_34 scope_303 return rate 7 of 55 = 12.73 percent (FAILS guardrail)."
+      },
+      {
+        "source_id": "ad_33",
+        "detail": "Ad copy: Find the Stack Leatherette case for your phone model and pick the colour that suits you. 8-image carousel media."
+      }
+    ],
+    "rationale": "Fund ad_33 in Mumbai scope_303 at 60 (capped by ad-limit_34) and ad_34 in Delhi NCR scope_304 at 82 (scope cap); both meet cost_per_outcome and the return-rate guardrail at 6.38 and 6.82 percent. ad_34 in scope_303 is excluded because its 12.73 percent return rate violates the guardrail. The 65 balance could fund a 2-arm compatibility-first A/B test in Mumbai (56 minimum) but the 48-hour window is too short for maturity, so it stays unallocated. Total eligible retained Stack Leatherette orders: 61 (20+14+27)."
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "case_id": "case_430",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 5104.63,
+  "opened_source_ids": [
+    "ad-limit_338",
+    "ad-limit_339",
+    "ad_67",
+    "ad_68",
+    "campaign_15",
+    "case_430",
+    "delivery_1713",
+    "delivery_1714",
+    "delivery_1715",
+    "outcome-report_3600",
+    "outcome-report_3602",
+    "outcome-report_3604",
+    "scope_913",
+    "scope_914",
+    "secondary-report_1782",
+    "secondary-report_1783",
+    "secondary-report_1784"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.18
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.07
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 7733,
+    "completion_tokens": 459,
+    "total_tokens": 8192,
+    "estimated_cost_usd": 0.000956,
+    "calls": 3,
+    "retries": 1
+  },
+  "final_output": {
+    "case_id": "case_430",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_913"
+        },
+        "allocation_usd": 72
+      },
+      {
+        "scope": {
+          "scope_id": "scope_914"
+        },
+        "allocation_usd": 35,
+        "ad_variant_id": "ad_68"
+      }
+    ],
+    "unallocated_budget_usd": 38.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_913"
+        },
+        "spend_usd": 1076.18,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 602
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_913"
+        },
+        "spend_usd": 1076.18,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 550
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_914"
+        },
+        "spend_usd": 1143.38,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 663
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Eligible placement in Greater London with ad limit $72.",
+        "source_id": "scope_913"
+      },
+      {
+        "detail": "Eligible placement in West Midlands with ad limit $35.",
+        "source_id": "scope_914"
+      },
+      {
+        "source_id": "ad-limit_338",
+        "detail": "Ad limit $72 for ad_67 in scope_913: Placement approval for this variant and segment."
+      },
+      {
+        "detail": "Ad limit $72 for ad_68 in scope_913: Placement approval for this variant and segment.",
+        "source_id": "ad_68"
+      },
+      {
+        "source_id": "case_430",
+        "detail": "Decision metrics confirm ad_67 in scope_913 has cost_per_outcome $4.80 and stock_related_cancellation_rate 4.65% (meets <= 8% limit)."
+      }
+    ],
+    "rationale": "Funding ad_67 in Greater London (scope_913) up to its $72 cap maximizes low cost-per-outcome performance ($4.80) while safely satisfying the stock-related cancellation rate guardrail (4.65% <= 8%). Funding ad_68 in West Midlands (scope_914) utilizes its approved $35 cap where delivery results support fulfillment. The remaining $38 of the $145 budget is left unallocated due to strict placement caps and guardrail constraints."
+  }
+}

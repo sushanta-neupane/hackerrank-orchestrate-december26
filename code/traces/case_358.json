@@ -1,0 +1,132 @@
+{
+  "case_id": "case_358",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 24623.35,
+  "opened_source_ids": [
+    "ad_139",
+    "ad_140",
+    "campaign_30",
+    "case_358",
+    "delivery_1089",
+    "delivery_1090",
+    "outcome-report_2263",
+    "outcome-report_2265",
+    "scope_509",
+    "scope_510",
+    "secondary-report_2520",
+    "secondary-report_2521"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4262,
+    "completion_tokens": 303,
+    "total_tokens": 4565,
+    "estimated_cost_usd": 0.000547,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_358",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_509"
+        },
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_140"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_509"
+        },
+        "spend_usd": 496.0,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": 78.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": false,
+          "numerator": 68,
+          "denominator": 87
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_509"
+        },
+        "spend_usd": 496.0,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": 84.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": true,
+          "numerator": 76,
+          "denominator": 90
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_2521",
+        "detail": "ad_140 meets the secondary guardrail (84.44% >= 82%) while ad_139 fails (78.16% < 82%)."
+      },
+      {
+        "source_id": "case_358",
+        "detail": "ad_140 is the only eligible creative for the Northeast scope (scope_509) that satisfies the practice workspace quality floor."
+      }
+    ],
+    "rationale": "Ad_140 is the only creative that meets the required 82% practice organization share guardrail (84.44%), whereas ad_139 falls below the threshold at 78.16%. Consequently, the entire $130 budget is allocated to ad_140 to maximize performance within the Northeast scope. No further testing is proposed as ad_140 is the only compliant option."
+  }
+}

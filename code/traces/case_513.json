@@ -1,0 +1,168 @@
+{
+  "case_id": "case_513",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 7551.0,
+  "opened_source_ids": [
+    "ad-limit_656",
+    "ad-limit_659",
+    "ad_101",
+    "ad_102",
+    "ad_106",
+    "campaign_22",
+    "case_513",
+    "delivery_2295",
+    "delivery_2296",
+    "outcome-report_4821",
+    "outcome-report_4823",
+    "scope_1323",
+    "scope_1324",
+    "secondary-report_2314",
+    "secondary-report_2499"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.26
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    },
+    {
+      "iteration": 3,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_101"
+      },
+      "latency_ms": 1.06
+    },
+    {
+      "iteration": 4,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_102"
+      },
+      "latency_ms": 1.21
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 5,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 14821,
+    "completion_tokens": 686,
+    "total_tokens": 15507,
+    "estimated_cost_usd": 0.001757,
+    "calls": 5,
+    "retries": 1
+  },
+  "final_output": {
+    "case_id": "case_513",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1323"
+        },
+        "allocation_usd": 135,
+        "ad_variant_id": "ad_102"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1323"
+        },
+        "spend_usd": 736.08,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 306
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1323"
+        },
+        "spend_usd": 736.08,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 8.91,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false,
+          "numerator": 31,
+          "denominator": 348
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Switch media from single-serve oolong artwork (-02.jpg) to the dual-presentation matcha artwork showing the green-topped cup (-01.jpg) as required by ad-limit_656.",
+        "reference": "Ad limit ad-limit_656 and media inspect for ad_101 (-02.jpg) versus ad_102 (-01.jpg).",
+        "source_id": "ad-limit_656",
+        "element": "media_path",
+        "reason": "Ad ad_101 failed the pickup card requirement (showing single-serve oolong instead of both matcha presentations with the green-topped cup) and exceeded the paid_pickup_cancellation_rate guardrail (8.91% > 8%).",
+        "ad_variant_id": "ad_101"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1323",
+        "detail": "Eligible scope_1323 in Los Angeles with $135 spend cap."
+      },
+      {
+        "source_id": "secondary-report_2314",
+        "detail": "Ad ad_102 meets paid_pickup_cancellation_rate guardrail (5.88% <= 8%, 18 of 306)."
+      },
+      {
+        "detail": "Ad ad_102 features the inventory-approved pickup card showing both matcha presentations including the green-topped cup (-01.jpg).",
+        "source_id": "ad-limit_659"
+      },
+      {
+        "source_id": "secondary-report_2499",
+        "detail": "Ad ad_101 fails paid_pickup_cancellation_rate guardrail (8.91% > 8%, 31 of 348) and uses excluded single-serve oolong artwork (-02.jpg)."
+      }
+    ],
+    "rationale": "Ad ad_102 is fully funded at its $135 cap in scope_1323 because it satisfies the secondary guardrail (paid pickup cancellation rate of 5.88% <= 8%) and uses the inventory-approved product card (-01.jpg) showing both matcha presentations together with the green-topped cup. Ad ad_101 is excluded because its cancellation rate of 8.91% violates the <= 8% limit and its media (-02.jpg) displays single-serve oolong artwork. No other eligible scopes exist, leaving $0 unallocated."
+  }
+}

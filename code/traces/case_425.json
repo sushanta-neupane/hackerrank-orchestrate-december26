@@ -1,0 +1,150 @@
+{
+  "case_id": "case_425",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 12190.2,
+  "opened_source_ids": [
+    "ad_97",
+    "ad_98",
+    "campaign_21",
+    "case_425",
+    "delivery_2245",
+    "delivery_2246",
+    "outcome-report_4718",
+    "outcome-report_4720",
+    "scope_1286",
+    "scope_1287",
+    "scope_1288",
+    "secondary-report_2272",
+    "secondary-report_2273"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.08
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4257,
+    "completion_tokens": 514,
+    "total_tokens": 4771,
+    "estimated_cost_usd": 0.000631,
+    "calls": 2,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_425",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_1287"
+        },
+        "ad_variant_id": "ad_97",
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1287"
+        },
+        "spend_usd": 951.36,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 564
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1287"
+        },
+        "spend_usd": 951.36,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 612
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Maintain current early-access drop messaging",
+        "ad_variant_id": "ad_97",
+        "element": "ad_copy",
+        "source_id": "case_425",
+        "reference": "ad_97 ad_copy and decision metrics",
+        "reason": "ad_97 successfully achieves a lower cost per fulfilled first app order ($5.66 vs $7.93) while meeting the secondary uninstall guardrail."
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "reason": "ad_98 underperforms ad_97 on cost per fulfilled first app order ($7.93 vs $5.66).",
+        "proposed_change": "Refine copy to focus on early access rather than general browsing",
+        "reference": "ad_98 ad_copy and decision metrics",
+        "source_id": "case_425",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_97 achieved cost_per_outcome of $5.66 with a 8.51% seven_day_uninstall_rate in scope_1287.",
+        "source_id": "case_425"
+      },
+      {
+        "detail": "ad_98 achieved cost_per_outcome of $7.93 with a 7.84% seven_day_uninstall_rate in scope_1287.",
+        "source_id": "case_425"
+      }
+    ],
+    "rationale": "Allocate the full $130 budget to ad_97 in scope_1287 because it delivers a superior cost per fulfilled first app order ($5.66 vs $7.93 for ad_98) while successfully passing the seven-day uninstall rate guardrail of 8.51% (<= 10%). ad_98 is excluded from funding due to its higher acquisition cost. No unallocated budget remains."
+  }
+}

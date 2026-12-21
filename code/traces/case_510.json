@@ -1,0 +1,153 @@
+{
+  "case_id": "case_510",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 13891.03,
+  "opened_source_ids": [
+    "ad_131",
+    "ad_132",
+    "campaign_28",
+    "case_510",
+    "delivery_1212",
+    "delivery_1213",
+    "outcome-report_2536",
+    "outcome-report_2538",
+    "scope_590",
+    "scope_591",
+    "secondary-report_1281",
+    "secondary-report_1282"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.08
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    },
+    {
+      "iteration": 3,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_132"
+      },
+      "latency_ms": 0.7
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 4,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 9419,
+    "completion_tokens": 489,
+    "total_tokens": 9908,
+    "estimated_cost_usd": 0.001138,
+    "calls": 4,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_510",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_132",
+        "allocation_usd": 120,
+        "scope": {
+          "scope_id": "scope_590"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_590"
+        },
+        "spend_usd": 272.1,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 11,
+          "denominator": 100
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_590"
+        },
+        "spend_usd": 272.1,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 250
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_132",
+        "source_id": "secondary-report_1282",
+        "element": "ad_copy",
+        "proposed_change": "Retain the high-performing angle focusing on eliminating wasted spend (bullspend) and offering the campaign exercise.",
+        "reference": "3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads",
+        "reason": "Ad 132 successfully met the secondary guardrail (8% failure rate <= 10%), whereas ad_131 failed (11%)."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_1281",
+        "detail": "ad_131 failed the secondary guardrail with a 11% first_sandbox_publish_failure_rate (limit <= 10%)."
+      },
+      {
+        "detail": "ad_132 met the secondary guardrail with a 8% first_sandbox_publish_failure_rate (20/250) and a confirmed cost_per_outcome of $6.05.",
+        "source_id": "secondary-report_1282"
+      },
+      {
+        "source_id": "case_510",
+        "detail": "Scope scope_590 allows a max spend of $120."
+      }
+    ],
+    "rationale": "Ad 131 is disqualified because its first_sandbox_publish_failure_rate of 11% violates the secondary guardrail limit of <= 10%. Ad 132 successfully meets the guardrail at 8% failure rate and earns the full $120 allocation in scope_590. No budget remains unallocated as the scope limit is fully utilized."
+  }
+}

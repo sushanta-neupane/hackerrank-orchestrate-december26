@@ -1,0 +1,174 @@
+{
+  "case_id": "case_268",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20707.13,
+  "opened_source_ids": [
+    "ab-test_268",
+    "ad-limit_831",
+    "ad-limit_832",
+    "ad_141",
+    "ad_202",
+    "ad_203",
+    "arm_01",
+    "arm_02",
+    "campaign_30",
+    "case_268",
+    "delivery_2122",
+    "delivery_2123",
+    "outcome-report_5238",
+    "outcome-report_5239",
+    "scope_1196",
+    "scope_1197",
+    "secondary-report_2170",
+    "secondary-report_2171",
+    "video-segment_567",
+    "video-segment_568",
+    "video-segment_569",
+    "video-segment_570",
+    "video-segment_571",
+    "video-segment_572"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5942,
+    "completion_tokens": 610,
+    "total_tokens": 6552,
+    "estimated_cost_usd": 0.000839,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_268",
+    "allocations": [
+      {
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1196"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_202",
+        "scope": {
+          "scope_id": "scope_1196"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 47,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 305
+        }
+      },
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1196"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 294
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "proposed_change": "Optimize the automation setup dialog trigger fields display duration.",
+        "element": "video_segment_9627_10758ms",
+        "ad_variant_id": "ad_203",
+        "source_id": "video-segment_568",
+        "reference": "video-segment_568",
+        "reason": "This segment (9627-10758ms) drove the highest CTA clicks (50) in the winning ad_203, indicating high user engagement with the setup dialog."
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "ad_203 outperformed ad_202 with a lower cost_per_outcome (6.55 vs 8.92) while maintaining a compliant workflow_verification_failure_rate (8.16%).",
+        "varied": [
+          "presentation"
+        ],
+        "comparison_id": "ab-test_268",
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "qualifying_cohort",
+          "offer",
+          "destination"
+        ],
+        "status": "analyzed",
+        "arms": [
+          "ad_202",
+          "ad_203"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_5239",
+        "detail": "ad_203 outperformed ad_202 in cost_per_outcome (6.55 vs 8.92) and met the workflow_verification_failure_rate guardrail (8.16% <= 12%)."
+      },
+      {
+        "detail": "Ad limit $130 for ad_203 in scope_1196.",
+        "source_id": "ad-limit_832"
+      }
+    ],
+    "rationale": "Ad_203 is the clear winner based on the analyzed A/B test (ab-test_268), delivering a lower cost_per_outcome of 6.55 compared to 8.92 for ad_202, while remaining well within the 12% workflow verification failure rate guardrail. I have allocated the full $130 budget to ad_203 in the Northeast scope (scope_1196) to maximize outcomes. The creative recommendation focuses on the high-performing automation setup segment (9627-10758ms) identified in the video segment metrics."
+  }
+}

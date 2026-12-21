@@ -1,0 +1,188 @@
+{
+  "case_id": "case_515",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "provider": "gemini",
+  "model": "gemini-4-hydrogen",
+  "elapsed_ms": 28494.27,
+  "opened_source_ids": [
+    "ad-limit_598",
+    "ad-limit_599",
+    "ad_71",
+    "ad_72",
+    "campaign_16",
+    "case_515",
+    "delivery_2445",
+    "delivery_2446",
+    "outcome-report_5126",
+    "outcome-report_5128",
+    "scope_1437",
+    "scope_1438",
+    "secondary-report_2456",
+    "secondary-report_2457"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.21
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4814,
+    "completion_tokens": 836,
+    "total_tokens": 6049,
+    "estimated_cost_usd": 0.001224,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_515",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1437"
+        },
+        "allocation_usd": 85
+      },
+      {
+        "allocation_usd": 65,
+        "scope": {
+          "scope_id": "scope_1438"
+        },
+        "ad_variant_id": "ad_71"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1437"
+        },
+        "spend_usd": 531.88,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1438"
+        },
+        "spend_usd": 531.88,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 132
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "varied": [
+          "ad_copy opening (parlour name first vs current)"
+        ],
+        "status": "proposed",
+        "comparison_id": null,
+        "held_fixed": [
+          "scope_1437 (Parbhani, google_display)",
+          "audience",
+          "CTA (Learn more)",
+          "media"
+        ],
+        "arms": [
+          "ad_72 (current copy)",
+          "ad_72 (parlour name first)"
+        ],
+        "finding": "Proposed single-variable test to evaluate whether leading with the correct parlour name reduces invalid_campaign_code_rate (location errors) while maintaining cost_per_outcome."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_515",
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase; budget $150, cutoff 2026-05-19, guardrail invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1437",
+        "detail": "Eligible placement in Parbhani. No scope spend cap."
+      },
+      {
+        "source_id": "scope_1438",
+        "detail": "Eligible placement in Nashik. Spend cap $150."
+      },
+      {
+        "source_id": "outcome-report_5126",
+        "detail": "Qualifying outcome report for ad_72 in scope_1437: count=104, cost_per_outcome=$5.11."
+      },
+      {
+        "detail": "invalid_campaign_code_rate for ad_72 was 24 of 300 (8.0%) <= 10%.",
+        "source_id": "secondary-report_2456"
+      },
+      {
+        "detail": "Ad limit $85 for ad_72 in scope_1437.",
+        "source_id": "ad-limit_598"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_71 in scope_1438: count=80, cost_per_outcome=$6.65.",
+        "source_id": "outcome-report_5128"
+      },
+      {
+        "source_id": "secondary-report_2457",
+        "detail": "invalid_campaign_code_rate for ad_71 was 12 of 132 (9.09%) <= 10%."
+      },
+      {
+        "detail": "Ad limit $65 for ad_71 in scope_1438.",
+        "source_id": "ad-limit_599"
+      }
+    ],
+    "rationale": "Allocate $85 to ad_72 in scope_1437 (Parbhani, $5.11 cost per outcome, 8.0% invalid_campaign_code_rate <= 10%) and $65 to ad_71 in scope_1438 (Nashik, $6.65 cost per outcome, 9.09% invalid_campaign_code_rate <= 10%), exhausting the $150 budget and respecting both active ad limits ($85 and $65). A single-variable test is proposed to evaluate whether leading with the correct parlour name reduces location errors (invalid_campaign_code_rate)."
+  }
+}

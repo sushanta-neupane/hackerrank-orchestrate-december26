@@ -1,0 +1,219 @@
+{
+  "case_id": "case_78",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 31169.57,
+  "opened_source_ids": [
+    "ab-test_78",
+    "ad-limit_927",
+    "ad-limit_928",
+    "ad_173",
+    "ad_218",
+    "ad_219",
+    "arm_01",
+    "arm_02",
+    "campaign_20",
+    "case_78",
+    "delivery_1992",
+    "delivery_1993",
+    "outcome-report_5270",
+    "outcome-report_5271",
+    "scope_1104",
+    "scope_1105",
+    "secondary-report_2056",
+    "secondary-report_2057"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_219"
+      },
+      "latency_ms": 1.33
+    },
+    {
+      "iteration": 2,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_218"
+      },
+      "latency_ms": 0.47
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 9617,
+    "completion_tokens": 989,
+    "total_tokens": 10606,
+    "estimated_cost_usd": 0.001358,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_78",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 399
+        }
+      },
+      {
+        "ad_variant_id": "ad_218",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 23,
+          "denominator": 322
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "ad_copy",
+        "reason": "Build on the winning performance of ad_219 while keeping all approved cues and assets fixed.",
+        "proposed_change": "Test a tighter call-out on sizing availability in the headline while maintaining the approved copy structure.",
+        "source_id": "campaign_20",
+        "reference": "See available sizes for the Nike Air Monarch IV before ordering.",
+        "ad_variant_id": "ad_219"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "ab-test_78",
+        "finding": "Variant ad_219 (media/nike/air-monarch-on-and-off-field-1362780035846833.jpg) outperformed ad_218 in cost per outcome (USD 5.57 vs USD 7.51) while maintaining a safe return rate (7.02% <= 10%), successfully matching the approved white SKU presentation with a light upper and contrasting Swoosh.",
+        "varied": [
+          "creative presentation / ad media variant"
+        ],
+        "status": "analyzed",
+        "held_fixed": [
+          "Same eligible randomized audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ]
+      },
+      {
+        "status": "proposed",
+        "varied": [
+          "ad copy headline/modifier"
+        ],
+        "finding": "Proposing a clean single-variable follow-up A/B test on rollout-ready creative ad_219 testing a minor copy refinement while holding media, audience, placement, offer, destination, and CTA fixed.",
+        "comparison_id": null,
+        "arms": [
+          "ad_219"
+        ],
+        "held_fixed": [
+          "media",
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Case ID case_78 dossier and objectives.",
+        "source_id": "case_78"
+      },
+      {
+        "source_id": "scope_1104",
+        "detail": "California scope_1104 ad limit and handoff requirements."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_219 (count 93).",
+        "source_id": "outcome-report_5270"
+      },
+      {
+        "source_id": "secondary-report_2056",
+        "detail": "Secondary report for ad_219 return rate 7.02% (28/399)."
+      },
+      {
+        "source_id": "ab-test_78",
+        "detail": "A/B test comparison record ab-test_78."
+      },
+      {
+        "detail": "Campaign brief for campaign_20.",
+        "source_id": "campaign_20"
+      }
+    ],
+    "rationale": "Ad variant ad_219 won the completed A/B test in California (scope_1104) with a superior cost per outcome of $5.57 and a return rate of 7.02%, satisfying the <= 10% guardrail. Inspection of media confirms ad_219 correctly presents the approved white SKU with a light upper and contrasting Swoosh (`media/nike/air-monarch-on-and-off-field-1362780035846833.jpg`), whereas ad_218 utilized a work-lifestyle still (`media/nike/air-monarch-work-3422506447952881.jpg`) with higher cost per outcome ($7.51). Therefore, ad_219 is allocated the full $125 budget for live rollout today, leaving $0 unallocated. A follow-up A/B test is proposed on ad_219 varying only the ad copy while keeping the approved cue, audience, placement, offer, destination, and CTA fixed."
+  }
+}

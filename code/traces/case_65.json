@@ -1,0 +1,145 @@
+{
+  "case_id": "case_65",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20548.12,
+  "opened_source_ids": [
+    "ad_58",
+    "ad_61",
+    "campaign_13",
+    "case_65",
+    "delivery_840",
+    "delivery_841",
+    "outcome-report_1686",
+    "outcome-report_1688",
+    "scope_347",
+    "scope_348",
+    "secondary-report_909",
+    "secondary-report_910"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4055,
+    "completion_tokens": 532,
+    "total_tokens": 4587,
+    "estimated_cost_usd": 0.000619,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_65",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "allocation_usd": 135,
+        "scope": {
+          "scope_id": "scope_347"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_347"
+        },
+        "spend_usd": 300.72,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 288
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_347"
+        },
+        "spend_usd": 300.72,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 258
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "source_id": "outcome-report_1686",
+        "reference": "ad_58 decision metrics and outcome reports",
+        "ad_variant_id": "ad_58",
+        "reason": "ad_58 achieved a lower cost per outcome ($4.36) compared to ad_61 ($5.90) while meeting the secondary guardrail (9.38% failure rate <= 12%).",
+        "proposed_change": "Maintain the headline and CTA focused on testing and calendar preview to sustain superior efficiency ($4.36 CPO).",
+        "element": "ad_copy"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_58 achieved cost_per_outcome of $4.36 with 69 qualifying outcomes in scope_347.",
+        "source_id": "outcome-report_1686"
+      },
+      {
+        "detail": "ad_58 met the secondary guardrail with a two_channel_publication_failure_rate of 9.38% (27/288), satisfying the <= 12% requirement.",
+        "source_id": "secondary-report_909"
+      },
+      {
+        "detail": "Scope scope_347 in US Eastern is eligible with a maximum spend cap of $135.",
+        "source_id": "scope_347"
+      }
+    ],
+    "rationale": "The next $135 budget is allocated entirely to ad_58 in scope_347 because it delivers superior efficiency with a cost per outcome of $4.36 compared to ad_61's $5.90, while comfortably meeting the two-channel publication failure rate guardrail (9.38% <= 12%). The discrepancy between scheduled announcements and final results is accounted for by publication failures (9.38% for ad_58, 9.30% for ad_61) where scheduled posts failed to publish on both channels. Scope_348 in Sydney is ineligible (eligible: 0). No unallocated budget remains."
+  }
+}

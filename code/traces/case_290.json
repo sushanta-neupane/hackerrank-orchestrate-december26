@@ -1,0 +1,142 @@
+{
+  "case_id": "case_290",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-06",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 20530.56,
+  "opened_source_ids": [
+    "ad-limit_253",
+    "ad-limit_255",
+    "ad_127",
+    "ad_128",
+    "campaign_27",
+    "case_290",
+    "delivery_1582",
+    "delivery_1583",
+    "outcome-report_3329",
+    "outcome-report_3331",
+    "scope_824",
+    "scope_825",
+    "secondary-report_1651",
+    "secondary-report_1652"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "case_id": "case_290"
+      },
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_27"
+      },
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4495,
+    "completion_tokens": 383,
+    "total_tokens": 4878,
+    "estimated_cost_usd": 0.000602,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_290",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_128",
+        "allocation_usd": 80,
+        "scope": {
+          "scope_id": "scope_825"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_824"
+        },
+        "spend_usd": 1167.48,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 423
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_825"
+        },
+        "spend_usd": 1167.48,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 88,
+          "denominator": 1160
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Ad limit $80 for ad_128 in scope_825: Approved local backup capacity.",
+        "source_id": "ad-limit_255"
+      },
+      {
+        "source_id": "ad-limit_253",
+        "detail": "Ad limit $0 for ad_127 in scope_824: Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "secondary-report_1652",
+        "detail": "featured_bar_substitution_rate was 88 of 1160 over 3 days (7.59%), meeting the <= 10% guardrail."
+      }
+    ],
+    "rationale": "Ad_128 is funded with the remaining $80 capacity in scope_825, as it meets the featured_bar_substitution_rate guardrail (7.59% <= 10%). Ad_127 in scope_824 is excluded due to a $0 spend limit resulting from local stock availability constraints. The remaining $80 of the $160 budget is left unallocated as no other eligible, non-capped placements exist."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "case_id": "case_76",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 4753.51,
+  "opened_source_ids": [
+    "ad_21",
+    "ad_23",
+    "campaign_04",
+    "case_76",
+    "delivery_850",
+    "delivery_851",
+    "outcome-report_1710",
+    "outcome-report_1712",
+    "scope_353",
+    "scope_354",
+    "secondary-report_2511",
+    "secondary-report_2512"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.08
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6760,
+    "completion_tokens": 332,
+    "total_tokens": 7092,
+    "estimated_cost_usd": 0.000809,
+    "calls": 3,
+    "retries": 1
+  },
+  "final_output": {
+    "case_id": "case_76",
+    "allocations": [
+      {
+        "allocation_usd": 135,
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_353"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "spend_usd": 1234.08,
+        "qualifying_outcomes": 288,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 83.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 88.0,
+          "meets_limit": false,
+          "numerator": 90,
+          "denominator": 108
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "spend_usd": 1234.08,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 88.18,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 88.0,
+          "meets_limit": true,
+          "numerator": 97,
+          "denominator": 110
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "approved_poster_share_of_qr_entries was 97 of 110 over 7 days.",
+        "source_id": "secondary-report_2512"
+      },
+      {
+        "source_id": "outcome-report_1712",
+        "detail": "Qualifying outcome report for ad_23 in scope_353: count=192."
+      },
+      {
+        "source_id": "secondary-report_2511",
+        "detail": "approved_poster_share_of_qr_entries was 90 of 108 over 7 days."
+      }
+    ],
+    "rationale": "Ad_23 is fully funded with $135 in scope_353 because it meets the secondary guardrail (approved_poster_share_of_qr_entries at 88.18% >= 88%). Ad_21 is excluded due to failing the secondary guardrail (83.33% < 88%). No unallocated budget remains, and no controlled A/B tests or creative changes are proposed."
+  }
+}

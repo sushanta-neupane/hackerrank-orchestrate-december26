@@ -1,0 +1,137 @@
+{
+  "case_id": "case_295",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 17644.13,
+  "opened_source_ids": [
+    "ad_01",
+    "ad_05",
+    "campaign_01",
+    "case_295",
+    "delivery_1586",
+    "delivery_1587",
+    "outcome-report_3337",
+    "outcome-report_3339",
+    "scope_828",
+    "scope_829",
+    "scope_830",
+    "secondary-report_1655",
+    "secondary-report_1656"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.13
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4187,
+    "completion_tokens": 382,
+    "total_tokens": 4569,
+    "estimated_cost_usd": 0.000572,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_295",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_828"
+        },
+        "ad_variant_id": "ad_01",
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_828"
+        },
+        "spend_usd": 441.21,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.24,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 77,
+          "denominator": 833
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_828"
+        },
+        "spend_usd": 441.21,
+        "qualifying_outcomes": 63,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 511
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_295",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_kit_request; budget $120, cutoff 2026-01-30, guardrail kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_01 in scope_828: cost_per_outcome $3.71, 119 outcomes.",
+        "source_id": "outcome-report_3337"
+      },
+      {
+        "detail": "kit_eligibility_rejection_rate for ad_01 was 9.24%, meeting the <= 12% guardrail.",
+        "source_id": "secondary-report_1655"
+      }
+    ],
+    "rationale": "Ad_01 is the most efficient performer with a cost_per_outcome of $3.71 compared to $7.00 for ad_05, while maintaining a kit_eligibility_rejection_rate of 9.24%, well within the 12% guardrail. The breakdown by cost_per_outcome is the critical factor for maximizing confirmed eligible kit requests within the $120 budget for scope_828. No other eligible scopes are available for investment."
+  }
+}

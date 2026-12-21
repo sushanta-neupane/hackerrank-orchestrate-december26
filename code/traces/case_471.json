@@ -1,0 +1,176 @@
+{
+  "case_id": "case_471",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19225.83,
+  "opened_source_ids": [
+    "ab-test_471",
+    "ad_153",
+    "ad_33",
+    "ad_34",
+    "arm_01",
+    "arm_02",
+    "campaign_07",
+    "case_471",
+    "delivery_561",
+    "delivery_562",
+    "outcome-report_1178",
+    "outcome-report_1180",
+    "scope_152",
+    "scope_153",
+    "secondary-report_651",
+    "secondary-report_652"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {
+        "case_id": "case_471"
+      },
+      "latency_ms": 0.21
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {
+        "campaign_id": "campaign_07"
+      },
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 5398,
+    "completion_tokens": 646,
+    "total_tokens": 6044,
+    "estimated_cost_usd": 0.000798,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_471",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_153",
+        "allocation_usd": 150,
+        "scope": {
+          "scope_id": "scope_152"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "spend_usd": 981.6,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 824
+        }
+      },
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "spend_usd": 981.6,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 9.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 696
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reason": "The treatment ad_153, which includes this opening line, demonstrated superior performance in cost_per_outcome compared to the control.",
+        "source_id": "ab-test_471",
+        "proposed_change": "Retain the current opening line: 'Check your iPhone model before choosing a Stack Leatherette color.'",
+        "element": "ad_copy",
+        "reference": "ab-test_471",
+        "ad_variant_id": "ad_153"
+      }
+    ],
+    "comparisons": [
+      {
+        "finding": "The treatment (ad_153) outperformed the control (ad_33) in cost_per_outcome (5.33 vs 8.76) while maintaining a return rate within the 10% guardrail (9.2% vs 8.74%).",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "comparison_id": "ab-test_471",
+        "status": "analyzed",
+        "varied": [
+          "opening line of ad copy"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "The treatment ad_153 achieved 184 qualifying outcomes with a cost_per_outcome of 5.33 USD, meeting the secondary guardrail of 9.2% return rate.",
+        "source_id": "outcome-report_1180"
+      },
+      {
+        "source_id": "outcome-report_1178",
+        "detail": "The control ad_33 achieved 112 qualifying outcomes with a cost_per_outcome of 8.76 USD."
+      },
+      {
+        "detail": "A/B test results confirm the effectiveness of the creative edit in Mumbai.",
+        "source_id": "ab-test_471"
+      }
+    ],
+    "rationale": "The A/B test (ab-test_471) confirms that the creative edit in ad_153 significantly improves cost_per_outcome (5.33 USD) compared to the control (8.76 USD) while remaining within the 10% return rate guardrail. Given this performance, the team should proceed with the creative edit in Mumbai. The full $150 budget is allocated to ad_153 to maximize qualifying outcomes in the eligible scope."
+  }
+}

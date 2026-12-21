@@ -1,0 +1,157 @@
+{
+  "case_id": "case_603",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 20043.65,
+  "opened_source_ids": [
+    "ad_67",
+    "ad_68",
+    "campaign_15",
+    "case_603",
+    "delivery_1911",
+    "delivery_1912",
+    "outcome-report_4018",
+    "outcome-report_4020",
+    "scope_1050",
+    "scope_1051",
+    "scope_1052",
+    "secondary-report_1980",
+    "secondary-report_1981"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.19
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4692,
+    "completion_tokens": 1443,
+    "total_tokens": 6135,
+    "estimated_cost_usd": 0.0,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_603",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1050"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1050"
+        },
+        "spend_usd": 430.25,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.06,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 935
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1050"
+        },
+        "spend_usd": 430.25,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 375
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_603",
+        "detail": "Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, guardrail stock_related_cancellation_rate <= 8%, cutoff 2026-12-19."
+      },
+      {
+        "source_id": "scope_1050",
+        "detail": "Only eligible scope (Greater London, facebook_feed); max_spend $145."
+      },
+      {
+        "source_id": "outcome-report_4018",
+        "detail": "ad_67 in scope_1050: 85 qualifying fulfilled featured multipack orders."
+      },
+      {
+        "source_id": "delivery_1911",
+        "detail": "ad_67 spent $430.25 in scope_1050, yielding cost_per_outcome of $5.06."
+      },
+      {
+        "source_id": "secondary-report_1980",
+        "detail": "ad_67 stock_related_cancellation_rate = 50/935 = 5.35%, meets <= 8% guardrail."
+      },
+      {
+        "source_id": "outcome-report_4020",
+        "detail": "ad_68 in scope_1050: 45 qualifying fulfilled featured multipack orders."
+      },
+      {
+        "source_id": "delivery_1912",
+        "detail": "ad_68 spent $430.25 in scope_1050, yielding cost_per_outcome of $9.56."
+      },
+      {
+        "source_id": "secondary-report_1981",
+        "detail": "ad_68 stock_related_cancellation_rate = 20/375 = 5.33%, meets <= 8% guardrail."
+      }
+    ],
+    "rationale": "ad_67 in scope_1050 is the most efficient qualified delivery at $5.06 per fulfilled featured multipack order versus ad_68's $9.56, a 47% cost advantage, while both meet the 8% stock-related cancellation guardrail (5.35% and 5.33% respectively). The full $145 budget is allocated to ad_67 in the only eligible scope (scope_1050, Greater London), which also matches the scope's $145 max-spend cap. ad_68 is excluded from funding because its higher cost per outcome makes it less efficient for the same objective, and no controlled A/B test or video-segment evidence supports a creative change at this cutoff."
+  }
+}

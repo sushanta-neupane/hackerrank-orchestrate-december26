@@ -1,0 +1,161 @@
+{
+  "case_id": "case_36",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 5002.71,
+  "opened_source_ids": [
+    "ad_09",
+    "ad_11",
+    "campaign_02",
+    "case_36",
+    "delivery_2372",
+    "delivery_2373",
+    "outcome-report_4980",
+    "outcome-report_4982",
+    "scope_1379",
+    "secondary-report_2383",
+    "secondary-report_2384"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.12
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.04
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 3,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 6677,
+    "completion_tokens": 679,
+    "total_tokens": 7356,
+    "estimated_cost_usd": 0.000939,
+    "calls": 3,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_36",
+    "allocations": [
+      {
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1379"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "spend_usd": 1340.64,
+        "qualifying_outcomes": 280,
+        "primary": {
+          "name": "net_value",
+          "value": 4819.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 1162
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "spend_usd": 1340.64,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "net_value",
+          "value": 4259.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 728
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "varied": [
+          "ad_09",
+          "ad_11"
+        ],
+        "comparison_id": null,
+        "finding": "ad_09 yields $22 per unit on 280 units ($6,160) versus ad_11 yielding $25 per unit on 224 units ($5,600). Both meet the late_gift_fulfillment_rate guardrail (ad_09 at 3.61% <= 6% and ad_11 at 3.85% <= 6%). Therefore, ad_09 delivers higher total signed contribution ($6,160 > $5,600) and should lead the $125 block.",
+        "arms": [
+          "ad_09",
+          "ad_11"
+        ],
+        "held_fixed": [
+          "scope_1379",
+          "budget_usd $125"
+        ],
+        "status": "proposed"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4980",
+        "detail": "Qualifying outcome report for ad_09 in scope_1379: count=280."
+      },
+      {
+        "source_id": "outcome-report_4982",
+        "detail": "Qualifying outcome report for ad_11 in scope_1379: count=224."
+      },
+      {
+        "source_id": "secondary-report_2383",
+        "detail": "late_gift_fulfillment_rate was 42 of 1162 over 3 days."
+      },
+      {
+        "detail": "late_gift_fulfillment_rate was 28 of 728 over 3 days.",
+        "source_id": "secondary-report_2384"
+      },
+      {
+        "detail": "Signed contribution per qualifying unit is $22 for ad_09 ($22 * 280 = $6,160) and $25 for ad_11 ($25 * 224 = $5,600).",
+        "source_id": "case_36"
+      }
+    ],
+    "rationale": "ad_09 is selected because its total signed contribution of $6,160 ($22 per unit across 280 qualifying units) exceeds ad_11's total contribution of $5,600 ($25 per unit across 224 qualifying units). Both variants comfortably satisfy the late_gift_fulfillment_rate guardrail of <= 6% (ad_09 at 3.61% and ad_11 at 3.85%). The full $125 budget block is allocated to ad_09 in scope_1379, leaving $0 unallocated."
+  }
+}

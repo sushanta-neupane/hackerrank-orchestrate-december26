@@ -1,0 +1,216 @@
+{
+  "case_id": "case_600",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "provider": "cerebras",
+  "model": "qwen-3.8-27b",
+  "elapsed_ms": 38926.97,
+  "opened_source_ids": [
+    "ad-limit_610",
+    "ad-limit_611",
+    "ad_164",
+    "ad_63",
+    "ad_64",
+    "campaign_14",
+    "case_600",
+    "delivery_2456",
+    "delivery_2457",
+    "delivery_2458",
+    "outcome-report_5148",
+    "outcome-report_5150",
+    "outcome-report_5152",
+    "scope_1445",
+    "scope_1446",
+    "secondary-report_2467",
+    "secondary-report_2468",
+    "secondary-report_2469"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.34
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.03
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 3,
+      "passed": false,
+      "diffs": [
+        "comparisons must be a JSON array"
+      ]
+    },
+    {
+      "iteration": 4,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 16151,
+    "completion_tokens": 5334,
+    "total_tokens": 21485,
+    "estimated_cost_usd": 0.0,
+    "calls": 4,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_600",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "allocation_usd": 50
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1446"
+        },
+        "allocation_usd": 80
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 325,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 749
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1446"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 234,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 678
+        }
+      },
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 429,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 9.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": false,
+          "numerator": 45,
+          "denominator": 470
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_600",
+        "detail": "Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, guardrail install_eligibility_rejection_rate <= 5%, cutoff 2026-09-15."
+      },
+      {
+        "source_id": "ad-limit_610",
+        "detail": "ad_63 in scope_1445 capped at $50 (signed spend clearance, reported 2026-09-14)."
+      },
+      {
+        "source_id": "ad-limit_611",
+        "detail": "ad_64 in scope_1446 capped at $80 (signed spend clearance, reported 2026-09-14)."
+      },
+      {
+        "source_id": "outcome-report_5148",
+        "detail": "ad_63 in scope_1445: 325 qualifying outcomes, CPO $3.03 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2467",
+        "detail": "ad_63 rejection rate 21/749 = 2.8% (passes <= 5%)."
+      },
+      {
+        "source_id": "outcome-report_5150",
+        "detail": "ad_64 in scope_1446: 234 qualifying outcomes, CPO $4.20 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2468",
+        "detail": "ad_64 rejection rate 18/678 = 2.65% (passes <= 5%)."
+      },
+      {
+        "source_id": "secondary-report_2469",
+        "detail": "ad_164 rejection rate 45/470 = 9.57% (FAILS <= 5% guardrail; disqualified)."
+      },
+      {
+        "source_id": "scope_1445",
+        "detail": "Eligible scope, designated area A, max spend $140."
+      },
+      {
+        "source_id": "scope_1446",
+        "detail": "Eligible scope, designated area B, no scope-level cap."
+      }
+    ],
+    "rationale": "ad_63 (scope_1445) and ad_64 (scope_1446) are the only placements that pass both the cost_per_outcome objective and the install_eligibility_rejection_rate <= 5% guardrail; ad_164 is disqualified at 9.57% rejection. Each is capped by its signed ad-limit ($50 and $80 respectively), so total funded spend is $130 with $10 unallocated. The proposed first-session copy comparison is awaiting approval and has no outcome data, so it does not alter today's allocation; once approved, a single-variable copy test on ad_64 (plainer first-session explanation vs. current copy, holding media/CTA/targeting fixed) would directly address the draft question."
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "case_id": "case_370",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 19042.41,
+  "opened_source_ids": [
+    "ad-limit_309",
+    "ad-limit_311",
+    "ad_41",
+    "ad_42",
+    "campaign_09",
+    "case_370",
+    "delivery_1668",
+    "delivery_1669",
+    "outcome-report_3507",
+    "outcome-report_3509",
+    "scope_883",
+    "scope_884",
+    "secondary-report_1737",
+    "secondary-report_1738"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.01
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4421,
+    "completion_tokens": 286,
+    "total_tokens": 4707,
+    "estimated_cost_usd": 0.000556,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_370",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_884"
+        },
+        "allocation_usd": 80
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_883"
+        },
+        "spend_usd": 679.84,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 315
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_884"
+        },
+        "spend_usd": 679.84,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 4.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 328
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_311",
+        "detail": "Ad limit $80 for ad_42 in scope_884: Approved local backup capacity."
+      },
+      {
+        "source_id": "secondary-report_1738",
+        "detail": "eligible_fold8_return_rate was 16 of 328 over 7 days (4.88%), meeting the <= 10% guardrail."
+      }
+    ],
+    "rationale": "Ad_42 in scope_884 is funded with the remaining $80 capacity limit, as it meets the return rate guardrail (4.88% <= 10%). Ad_41 in scope_883 is excluded due to a $0 spend limit imposed by current inventory operations. The remaining $80 of the $160 budget is left unallocated."
+  }
+}

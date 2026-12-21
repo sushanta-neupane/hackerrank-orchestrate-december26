@@ -1,0 +1,170 @@
+{
+  "case_id": "case_499",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "elapsed_ms": 63900.45,
+  "opened_source_ids": [
+    "ad-limit_393",
+    "ad-limit_395",
+    "ad_41",
+    "ad_42",
+    "campaign_09",
+    "case_499",
+    "delivery_1792",
+    "delivery_1793",
+    "outcome-report_3765",
+    "outcome-report_3767",
+    "scope_970",
+    "scope_971",
+    "secondary-report_1861",
+    "secondary-report_1862"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.19
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.05
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4441,
+    "completion_tokens": 729,
+    "total_tokens": 5170,
+    "estimated_cost_usd": 0.001103,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_499",
+    "allocations": [
+      {
+        "scope": {
+          "scope_id": "scope_970"
+        },
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_41"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_970"
+        },
+        "spend_usd": 1212.64,
+        "qualifying_outcomes": 273,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 819
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_971"
+        },
+        "spend_usd": 1212.64,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 4.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 533
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_499",
+        "detail": "Objective cost_per_outcome on retained_eligible_fold8_switcher_order; budget $160, cutoff 2026-03-25, guardrail eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "detail": "Eligible placement in California. Spend cap $160.",
+        "source_id": "scope_970"
+      },
+      {
+        "detail": "Eligible placement in Texas. No scope spend cap.",
+        "source_id": "scope_971"
+      },
+      {
+        "source_id": "outcome-report_3765",
+        "detail": "Qualifying outcome report for ad_41 in scope_970: count=273."
+      },
+      {
+        "source_id": "secondary-report_1861",
+        "detail": "eligible_fold8_return_rate was 65 of 819 over 7 days."
+      },
+      {
+        "source_id": "ad-limit_393",
+        "detail": "Ad limit $160 for ad_41 in scope_970: Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred."
+      },
+      {
+        "detail": "ad_41 ran in scope_970 on 2026-02-12 and spent $1212.64.",
+        "source_id": "delivery_1792"
+      },
+      {
+        "detail": "Qualifying outcome report for ad_42 in scope_971: count=195.",
+        "source_id": "outcome-report_3767"
+      },
+      {
+        "source_id": "secondary-report_1862",
+        "detail": "eligible_fold8_return_rate was 26 of 533 over 7 days."
+      },
+      {
+        "source_id": "ad-limit_395",
+        "detail": "Ad limit $80 for ad_42 in scope_971: Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1793",
+        "detail": "ad_42 ran in scope_971 on 2026-02-12 and spent $1212.64."
+      }
+    ],
+    "rationale": "ad_41 in scope_970 achieves the lowest cost per outcome at $4.44 while satisfying the return rate guardrail at 7.94% (below the 10% maximum). It is allocated the full $160 budget, which fully saturates its $160 ad limit and scope cap. ad_42 in scope_971 also satisfies guardrails with a 4.88% return rate, but exhibits a higher cost per outcome ($6.22) and receives no allocation because all available budget is efficiently captured by ad_41."
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "case_id": "case_480",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-08",
+  "provider": "gemini",
+  "model": "gemma-4-31b-it",
+  "elapsed_ms": 78085.74,
+  "opened_source_ids": [
+    "ad-limit_379",
+    "ad-limit_381",
+    "ad_58",
+    "ad_61",
+    "campaign_13",
+    "case_480",
+    "delivery_1773",
+    "delivery_1774",
+    "outcome-report_3726",
+    "outcome-report_3728",
+    "scope_955",
+    "scope_956",
+    "secondary-report_1842",
+    "secondary-report_1843"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.14
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4629,
+    "completion_tokens": 458,
+    "total_tokens": 6491,
+    "estimated_cost_usd": 0.000969,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_480",
+    "allocations": [
+      {
+        "allocation_usd": 135,
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_955"
+        }
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_955"
+        },
+        "spend_usd": 392.72,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 320
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_956"
+        },
+        "spend_usd": 392.72,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.21,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 304
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Objective cost_per_outcome on first_confirmed_two_channel_cross_post; budget $135, cutoff 2026-04-08, guardrail two_channel_publication_failure_rate <= 12%.",
+        "source_id": "case_480"
+      },
+      {
+        "source_id": "scope_955",
+        "detail": "Eligible placement in US Eastern. Spend cap $135."
+      },
+      {
+        "source_id": "ad-limit_379",
+        "detail": "Ad limit $135 for ad_58 in scope_955: Updated operations approval for workspaces that can connect both assigned test channels."
+      },
+      {
+        "detail": "Qualifying outcome report for ad_58 in scope_955: count=76, CPO=$5.17.",
+        "source_id": "outcome-report_3726"
+      },
+      {
+        "detail": "two_channel_publication_failure_rate for ad_58 in scope_955 was 8.75% (28 of 320), meeting the <= 12% guardrail.",
+        "source_id": "secondary-report_1842"
+      }
+    ],
+    "rationale": "ad_58 in scope_955 is the most efficient placement with a CPO of $5.17 and satisfies the secondary guardrail (8.75% <= 12%). The allocation is capped at $135 by the ad limit and total budget. ad_61 in scope_956 is less efficient ($7.55 CPO) and receives no funding."
+  }
+}

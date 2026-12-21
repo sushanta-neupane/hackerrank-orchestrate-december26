@@ -1,0 +1,172 @@
+{
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 20493.01,
+  "opened_source_ids": [
+    "ab-test_112",
+    "ad_172",
+    "ad_85",
+    "ad_86",
+    "arm_01",
+    "arm_02",
+    "campaign_19",
+    "case_112",
+    "delivery_640",
+    "delivery_641",
+    "outcome-report_1336",
+    "outcome-report_1338",
+    "scope_204",
+    "scope_205",
+    "secondary-report_734",
+    "secondary-report_735"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 1,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.02
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 2,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 4942,
+    "completion_tokens": 720,
+    "total_tokens": 5662,
+    "estimated_cost_usd": 0.000782,
+    "calls": 2,
+    "retries": 0
+  },
+  "final_output": {
+    "case_id": "case_112",
+    "allocations": [
+      {
+        "allocation_usd": 120,
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "ad_variant_id": "ad_172"
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 605
+        }
+      },
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 904
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "reference": "Added opening line 'Check delivery for your PIN code before browsing the first-order offer.' and changed CTA from 'Shop Now' to 'Learn More'.",
+        "reason": "Controlled A/B testing demonstrated that adding the PIN-code delivery opening line and changing the CTA to Learn More significantly improved efficiency (CPO $3.85 vs $7.71) and outcome volume.",
+        "ad_variant_id": "ad_172",
+        "source_id": "ab-test_112",
+        "element": "caption and CTA",
+        "proposed_change": "Repeat the opening prompt to check PIN code delivery before browsing the first-order offer and use the Learn More call-to-action in future app-order campaigns."
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "ab-test_112",
+        "finding": "Ad_172 (treatment with added opening line 'Check delivery for your PIN code before browsing the first-order offer.' and CTA 'Learn More') achieved a lower cost per outcome ($3.85 vs $7.71) and higher outcome count (224 vs 112) while successfully meeting the delivery failure rate guardrail (8.85% <= 10%).",
+        "held_fixed": [
+          "Audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "varied": [
+          "Added opening line to caption",
+          "CTA changed from Shop Now to Learn More"
+        ],
+        "status": "analyzed",
+        "arms": [
+          "ad_85",
+          "ad_172"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1338",
+        "detail": "ad_172 achieved cost_per_outcome of $3.85 with 224 qualifying outcomes and delivery failure rate of 8.85% in scope_204."
+      },
+      {
+        "source_id": "secondary-report_735",
+        "detail": "ad_172 delivered in scope_204 and met guardrail <= 10%."
+      },
+      {
+        "source_id": "ab-test_112",
+        "detail": "Controlled A/B test ab-test_112 comparing control ad_85 and treatment ad_172 in Hyderabad."
+      }
+    ],
+    "rationale": "Ad_172 is fully funded at $120 in scope_204 as it delivers superior cost efficiency ($3.85 per outcome) and successfully satisfies the delivery failure rate guardrail (8.85% <= 10%). Controlled A/B testing confirms that the creative edits—adding an opening line about checking PIN code delivery and changing the CTA from 'Shop Now' to 'Learn More'—drove the performance improvement. This winning creative edit can be repeated across eligible regional app-order campaigns targeting new shoppers."
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "case_id": "case_119",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "elapsed_ms": 14107.37,
+  "opened_source_ids": [
+    "ad-limit_82",
+    "ad_54",
+    "ad_55",
+    "campaign_12",
+    "case_119",
+    "delivery_887",
+    "delivery_888",
+    "outcome-report_1797",
+    "outcome-report_1799",
+    "scope_377",
+    "scope_378",
+    "secondary-report_956",
+    "secondary-report_957"
+  ],
+  "tool_calls": [
+    {
+      "iteration": 1,
+      "tool": "get_case_dossier",
+      "arguments": {},
+      "latency_ms": 0.15
+    },
+    {
+      "iteration": 2,
+      "tool": "get_creative_context",
+      "arguments": {},
+      "latency_ms": 0.05
+    },
+    {
+      "iteration": 3,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_54"
+      },
+      "latency_ms": 0.78
+    },
+    {
+      "iteration": 4,
+      "tool": "inspect_ad_media",
+      "arguments": {
+        "ad_id": "ad_55"
+      },
+      "latency_ms": 0.64
+    }
+  ],
+  "gate_attempts": [
+    {
+      "iteration": 5,
+      "passed": true,
+      "diffs": []
+    }
+  ],
+  "gate_passed": true,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "usage": {
+    "prompt_tokens": 13004,
+    "completion_tokens": 616,
+    "total_tokens": 13620,
+    "estimated_cost_usd": 0.001548,
+    "calls": 5,
+    "retries": 3
+  },
+  "final_output": {
+    "case_id": "case_119",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "spend_usd": 268.44,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 153
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "spend_usd": 318.78,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 216
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_54",
+        "proposed_change": "Revise ad_54 copy to emphasize giving finance a clearer view of connected AI spend across supported providers, matching the framing of winning ad_55.",
+        "element": "ad_copy",
+        "source_id": "outcome-report_1799",
+        "reference": "Ad 54 copy focuses on owning AI spend and tracing costs, while ad_55 focuses on giving Finance a clearer view of connected AI spend and requesting a demo.",
+        "reason": "ad_54 generated 0 qualifying outcomes with a settled count of zero, whereas ad_55 achieved 30 qualifying outcomes at $10.63 cost per outcome and met the guardrail."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "ad_55 achieved 30 qualifying outcomes at $10.63 cost per outcome in scope_377 and met the qualified_demo_no_show_rate guardrail (18.06% <= 20%).",
+        "source_id": "outcome-report_1797"
+      },
+      {
+        "source_id": "outcome-report_1799",
+        "detail": "ad_54 achieved 0 qualifying outcomes in scope_377 (settled count of zero)."
+      },
+      {
+        "source_id": "ad-limit_82",
+        "detail": "Ad limit $65 for ad_55 in scope_377."
+      },
+      {
+        "source_id": "case_119",
+        "detail": "ad_54 ad copy and ad_55 ad copy comparison from campaign context."
+      }
+    ],
+    "rationale": "Fund ad_55 in scope_377 with $65, fully exhausting its active ad limit while meeting the secondary guardrail (qualified_demo_no_show_rate of 18.06% <= 20%) and producing 30 qualifying outcomes at $10.63 cost per outcome. Exclude ad_54 because its qualifying outcome count is settled at zero. Recommend a follow-up creative revision for ad_54 to align its framing with winning ad_55, leaving the remaining $65 unallocated."
+  }
+}
